@@ -1,157 +1,148 @@
-// Modal Management
-let lastFocusedElement = null;
-let previousBodyOverflowY = '';
+// Native <dialog> Top-Layer Exit Feature Detection & Helpers
+let supportsDisplayTransition;
 
-function getFocusableElements(container) {
-    if (!container) return [];
-    return Array.from(container.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    )).filter(el => {
-        if (el.hasAttribute('disabled')) return false;
-        if (typeof el.checkVisibility === 'function') {
-            return el.checkVisibility();
-        }
-        return el.offsetParent !== null || el.getClientRects().length > 0;
-    });
+function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
 }
 
 function openModal(modalId) {
     const targetId = typeof modalId === 'string' ? modalId : 'featureModal';
-    const modal = document.getElementById(targetId);
-    if (!modal) return;
+    const dialog = document.getElementById(targetId);
+    if (!dialog || typeof dialog.showModal !== 'function') return;
 
-    lastFocusedElement = document.activeElement;
-    const anyOpen = Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'flex');
-    if (!anyOpen) {
-        previousBodyOverflowY = document.body.style.overflowY;
-        document.body.style.overflowY = 'hidden';
+    dialog.removeAttribute('data-closing');
+    if (!dialog.open) {
+        dialog.showModal();
     }
-    modal.style.display = 'flex';
-    modal.setAttribute('aria-hidden', 'false');
-    modal.scrollTop = 0;
+    dialog.scrollTop = 0;
+}
 
-    // Focus the close button or first focusable element
-    const focusables = getFocusableElements(modal);
-    if (focusables.length > 0) {
-        focusables[0].focus();
+async function closeTopLayer(dialog) {
+    if (!dialog || !dialog.open) return;
+
+    if (!supportsTopLayerExit()) {
+        dialog.setAttribute('data-closing', '');
+        const animations = typeof dialog.getAnimations === 'function'
+            ? dialog.getAnimations({ subtree: true })
+            : [];
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((animation) => animation.finished)),
+                new Promise((resolve) => setTimeout(resolve, 1000)),
+            ]);
+        }
+        if (!dialog.hasAttribute('data-closing')) return;
+        dialog.removeAttribute('data-closing');
+    }
+
+    if (dialog.open) {
+        dialog.close();
     }
 }
 
 function closeModal(modalId) {
-    const wasAnyOpen = Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'flex');
-    const modals = modalId ? [document.getElementById(modalId)] : document.querySelectorAll('.modal');
-    modals.forEach(modal => {
-        if (modal && modal.style.display === 'flex') {
-            modal.style.display = 'none';
-            modal.setAttribute('aria-hidden', 'true');
+    const dialogs = modalId
+        ? [document.getElementById(modalId)]
+        : Array.from(document.querySelectorAll('dialog.modal'));
+    dialogs.forEach((dialog) => {
+        if (dialog && dialog.open) {
+            closeTopLayer(dialog);
         }
     });
-
-    const anyOpen = Array.from(document.querySelectorAll('.modal')).some(m => m.style.display === 'flex');
-    if (wasAnyOpen && !anyOpen) {
-        if (previousBodyOverflowY) {
-            document.body.style.overflowY = previousBodyOverflowY;
-        } else {
-            document.body.style.removeProperty('overflow-y');
-        }
-        previousBodyOverflowY = '';
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
-            lastFocusedElement = null;
-        }
-    }
-}
-
-function openEcosystemModal() {
-    openModal('ecosystemModal');
-}
-
-function closeEcosystemModal() {
-    closeModal('ecosystemModal');
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Wire Modal Open Buttons
-    const openEcosystemBtn = document.getElementById('openEcosystemModalBtn');
-    if (openEcosystemBtn) {
-        openEcosystemBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            openEcosystemModal();
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const dialogs = Array.from(document.querySelectorAll('dialog.modal'));
+
+    // Fallback for browsers without native Invoker Commands (command / commandfor)
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+        document.querySelectorAll('button[command="show-modal"][commandfor]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const targetId = trigger.getAttribute('commandfor');
+                if (targetId) openModal(targetId);
+            });
+        });
+
+        document.querySelectorAll('button[command="close"][commandfor]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const targetId = trigger.getAttribute('commandfor');
+                if (targetId) closeModal(targetId);
+            });
         });
     }
 
-    const openFeatureBtn = document.getElementById('openFeatureModalBtn');
-    if (openFeatureBtn) {
-        openFeatureBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            openModal('featureModal');
-        });
-    }
-
-    // Generic data-modal-target buttons
-    document.querySelectorAll('[data-modal-target]').forEach(trigger => {
-        trigger.addEventListener('click', function (e) {
-            e.preventDefault();
+    // Generic data-modal-target triggers
+    document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
             const targetId = trigger.getAttribute('data-modal-target');
             if (targetId) openModal(targetId);
         });
     });
 
-    // Modal Close Buttons
-    const closeFeatureBtn = document.getElementById('closeFeatureModalBtn');
-    if (closeFeatureBtn) {
-        closeFeatureBtn.addEventListener('click', () => closeModal('featureModal'));
-    }
-
-    const closeEcosystemBtn = document.getElementById('closeEcosystemModalBtn');
-    if (closeEcosystemBtn) {
-        closeEcosystemBtn.addEventListener('click', () => closeModal('ecosystemModal'));
-    }
-
-    document.querySelectorAll('.modal .close-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const parentModal = btn.closest('.modal');
-            if (parentModal) closeModal(parentModal.id);
+    // Reset returnValue on close and animate exits in browsers without overlay/discrete display transitions
+    dialogs.forEach((dialog) => {
+        dialog.addEventListener('close', () => {
+            dialog.removeAttribute('data-closing');
+            dialog.returnValue = '';
         });
-    });
 
-    // Close on outside backdrop click
-    window.addEventListener('click', function (event) {
-        if (event.target && event.target.classList && event.target.classList.contains('modal')) {
-            closeModal(event.target.id);
+        if (!supportsTopLayerExit()) {
+            dialog.addEventListener('cancel', (event) => {
+                event.preventDefault();
+                closeTopLayer(dialog);
+            });
+
+            dialog.querySelectorAll('form[method="dialog"]').forEach((form) => {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    closeTopLayer(dialog);
+                });
+            });
         }
     });
 
-    // Modal Keyboard Trap & Escape handling
-    document.addEventListener('keydown', function (e) {
-        const activeModal = Array.from(document.querySelectorAll('.modal')).find(m => m.style.display === 'flex');
+    // Fallback for browsers without native <dialog closedby="any"> light-dismiss support (e.g., Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (event, dialog) => {
+            const rect = dialog.getBoundingClientRect();
+            return (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            );
+        };
 
-        if (e.key === 'Escape' && activeModal) {
-            closeModal(activeModal.id);
-            return;
-        }
-
-        if (e.key === 'Tab' && activeModal) {
-            const focusables = getFocusableElements(activeModal);
-            if (focusables.length === 0) {
-                e.preventDefault();
-                return;
-            }
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-
-            if (!activeModal.contains(document.activeElement)) {
-                e.preventDefault();
-                (e.shiftKey ? last : first).focus();
-            } else if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        }
-    });
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (event) => {
+                pressedOutside = isOutsideDialog(event, dialog);
+            });
+            dialog.addEventListener('pointerup', (event) => {
+                if (pressedOutside && isOutsideDialog(event, dialog)) {
+                    closeTopLayer(dialog);
+                }
+                pressedOutside = false;
+            });
+        });
+    }
 
     // Screenshot Carousel Logic
     const carouselWrapper = document.querySelector('.carousel-wrapper') || document.getElementById('carouselTrack')?.parentElement;
@@ -162,22 +153,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const nextBtn = document.querySelector('.carousel-nav.next');
 
     if (track && slides.length > 0) {
-        // Create dot indicators if dotsContainer exists
+        // Create dot indicators atomically via replaceChildren() (no innerHTML parsing)
         if (dotsContainer) {
-            dotsContainer.innerHTML = '';
-            slides.forEach((_, index) => {
-                const slide = slides[index];
+            const dotButtons = Array.from(slides, (slide, index) => {
                 slide.setAttribute('role', 'group');
                 slide.setAttribute('aria-roledescription', 'slide');
                 slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
+
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
                 dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
                 if (index === 0) dot.setAttribute('aria-current', 'true');
                 dot.addEventListener('click', () => scrollToSlide(index));
-                dotsContainer.appendChild(dot);
+                return dot;
             });
+            dotsContainer.replaceChildren(...dotButtons);
         }
 
         const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
@@ -207,7 +198,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const trackRect = track.getBoundingClientRect();
                 const slideRect = slide.getBoundingClientRect();
                 const scrollPos = track.scrollLeft + slideRect.left - trackRect.left - (trackRect.width - slideRect.width) / 2;
-                track.scrollTo({ left: scrollPos, behavior: 'smooth' });
+                track.scrollTo({
+                    left: scrollPos,
+                    behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+                });
             }
         }
 
@@ -277,16 +271,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const revealElements = document.querySelectorAll('.reveal');
 
     if (revealElements.length > 0) {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (prefersReducedMotion) {
-            revealElements.forEach(el => {
+        const revealAllImmediately = () => {
+            revealElements.forEach((el) => {
+                el.classList.add('revealed');
                 el.style.opacity = '1';
                 el.style.transform = 'none';
             });
+        };
+
+        if (reducedMotionQuery.matches) {
+            revealAllImmediately();
         } else {
             const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
+                entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('revealed');
                         observer.unobserve(entry.target);
@@ -297,18 +294,42 @@ document.addEventListener('DOMContentLoaded', function () {
                 rootMargin: '0px 0px -50px 0px'
             });
 
-            revealElements.forEach(el => observer.observe(el));
+            revealElements.forEach((el) => observer.observe(el));
+
+            reducedMotionQuery.addEventListener('change', (event) => {
+                if (event.matches) {
+                    observer.disconnect();
+                    revealAllImmediately();
+                }
+            });
         }
     }
 
-    // Initialize Medium Zoom
-    if (typeof mediumZoom === 'function') {
-        mediumZoom('.carousel-slide img:not(.no-zoom)', {
-            margin: 0,
-            background: '#100b20',
-            scrollOffset: 0,
+    // Native <dialog> Screenshot Lightbox (replaces external medium-zoom dependency)
+    const lightbox = document.getElementById('imageLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    if (lightbox && lightboxImage && typeof lightbox.showModal === 'function') {
+        document.querySelectorAll('.carousel-zoom-btn').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const img = trigger.querySelector('img');
+                if (!img) return;
+                const slide = trigger.closest('.carousel-slide');
+                const heading = slide?.querySelector('.slide-caption h3, .slide-caption h4');
+                const captionText = heading ? heading.textContent.trim() : img.alt;
+
+                lightboxImage.src = img.currentSrc || img.src;
+                lightboxImage.alt = img.alt || captionText;
+                if (img.naturalWidth && img.naturalHeight) {
+                    lightboxImage.width = img.naturalWidth;
+                    lightboxImage.height = img.naturalHeight;
+                }
+                if (lightboxCaption) {
+                    lightboxCaption.textContent = captionText;
+                }
+                openModal('imageLightbox');
+            });
         });
-    } else {
-        console.warn('Medium Zoom library not loaded.');
     }
 });

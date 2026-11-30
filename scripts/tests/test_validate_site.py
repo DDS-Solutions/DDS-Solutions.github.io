@@ -213,6 +213,58 @@ class SiteValidatorTests(unittest.TestCase):
 
         self.assertTrue(any("Misleading pricing phrase found" in error for error in validate_site.errors))
 
+    def test_skipped_heading_level_is_flagged(self):
+        page = self.root / "index.html"
+        page.write_text(
+            '<!doctype html><html><head>'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'">'
+            '<title>Test</title>'
+            '<meta name="description" content="Desc">'
+            '<link rel="canonical" href="https://dds-solutions.github.io/">'
+            '</head><body><main id="main-content"><h1>Title</h1><h2>Section</h2><h4>Skipped</h4></main></body></html>',
+            encoding="utf-8",
+        )
+
+        validate_site.validate_html_file(page, self.root)
+
+        self.assertTrue(any("Skipped heading level: <h2> followed by <h4>" in error for error in validate_site.errors))
+
+    def test_img_without_dimensions_is_flagged(self):
+        (self.root / "pic.png").write_bytes(b"png")
+        page = self.root / "index.html"
+        page.write_text(
+            '<!doctype html><html><head>'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'">'
+            '<title>Test</title>'
+            '<meta name="description" content="Desc">'
+            '<link rel="canonical" href="https://dds-solutions.github.io/">'
+            '</head><body><main id="main-content"><img src="pic.png" alt="Demo"></main></body></html>',
+            encoding="utf-8",
+        )
+
+        validate_site.validate_html_file(page, self.root)
+
+        self.assertTrue(any("missing explicit 'width' or 'height'" in error for error in validate_site.errors))
+
+    def test_missing_picture_source_asset_is_flagged(self):
+        (self.root / "pic.png").write_bytes(b"png")
+        page = self.root / "index.html"
+        page.write_text(
+            '<!doctype html><html><head>'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'">'
+            '<title>Test</title>'
+            '<meta name="description" content="Desc">'
+            '<link rel="canonical" href="https://dds-solutions.github.io/">'
+            '</head><body><main id="main-content">'
+            '<picture><source type="image/webp" srcset="missing.webp"><img src="pic.png" alt="Demo" width="100" height="100"></picture>'
+            '</main></body></html>',
+            encoding="utf-8",
+        )
+
+        validate_site.validate_html_file(page, self.root)
+
+        self.assertTrue(any("missing.webp" in error for error in validate_site.errors))
+
 
 if __name__ == "__main__":
     unittest.main()

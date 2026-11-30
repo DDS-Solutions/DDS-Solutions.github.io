@@ -20,13 +20,27 @@ const PUBLIC_PAGES = [
     '/wildlife-monitor.html',
 ];
 
-test('every public page exposes one main landmark, a skip link, and main navigation', async ({ page }) => {
+test('every public page exposes one main landmark, a skip link, main navigation, and dark color-scheme without console warnings', async ({ page }) => {
+    const consoleIssues = [];
+    page.on('console', (msg) => {
+        if (msg.type() === 'error' || msg.type() === 'warning') {
+            consoleIssues.push(`${msg.type()}: ${msg.text()}`);
+        }
+    });
+    page.on('pageerror', (err) => {
+        consoleIssues.push(`pageerror: ${err.message}`);
+    });
+
     for (const path of PUBLIC_PAGES) {
         await page.goto(path);
         await expect(page.locator('main#main-content')).toHaveCount(1);
         await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
         await expect(page.locator('nav.site-nav')).toHaveCount(1);
+        await expect(page.locator('nav.site-nav .nav-container > .nav-cta')).toHaveCount(1);
+        await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
     }
+
+    expect(consoleIssues).toEqual([]);
 });
 
 test('homepage reveals content and exposes accessible carousel state and arrow navigation', async ({ page }) => {
@@ -54,11 +68,11 @@ test('homepage reveals content and exposes accessible carousel state and arrow n
     await expect(dots.nth(15)).toHaveAttribute('aria-current', 'true');
 });
 
-test('modal restores focus and body overflow state on close button and Escape key', async ({ page }) => {
+test('native dialog modal opens, light-dismisses, closes via button and Escape, restores focus, and leaves body overflow untouched', async ({ page }) => {
     await page.goto('/');
 
     const trigger = page.locator('#openFeatureModalBtn');
-    const modal = page.locator('#featureModal');
+    const modal = page.locator('dialog#featureModal');
     const originalOverflow = await page.locator('body').evaluate((body) => ({
         inlineY: body.style.overflowY,
         computedX: getComputedStyle(body).overflowX,
@@ -66,24 +80,32 @@ test('modal restores focus and body overflow state on close button and Escape ke
 
     await trigger.click();
     await expect(modal).toBeVisible();
-    await expect(modal).toHaveAttribute('aria-hidden', 'false');
-    await expect(page.locator('body')).toHaveCSS('overflow-y', 'hidden');
+    await expect(modal).toHaveAttribute('open', '');
+    await expect(modal.evaluate((el) => el.matches(':modal'))).resolves.toBe(true);
 
-    await page.locator('#closeFeatureModalBtn').click();
-    await expect(modal).toBeHidden();
-    await expect(modal).toHaveAttribute('aria-hidden', 'true');
-    await expect(trigger).toBeFocused();
-
-    const restoredOverflow = await page.locator('body').evaluate((body) => ({
+    // Body overflow must remain untouched (scroll containment is handled via CSS overscroll-behavior)
+    const openOverflow = await page.locator('body').evaluate((body) => ({
         inlineY: body.style.overflowY,
         computedX: getComputedStyle(body).overflowX,
     }));
-    expect(restoredOverflow).toEqual(originalOverflow);
+    expect(openOverflow).toEqual(originalOverflow);
 
-    // Also verify Escape key closes modal and restores focus
+    await page.locator('#closeFeatureModalBtn').click();
+    await expect(modal).toBeHidden();
+    await expect(modal).not.toHaveAttribute('open', '');
+    await expect(trigger).toBeFocused();
+
+    // Verify Escape key closes native dialog and restores focus
     await trigger.click();
     await expect(modal).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    // Verify light-dismiss on backdrop click outside dialog bounds
+    await trigger.click();
+    await expect(modal).toBeVisible();
+    await page.mouse.click(5, 5);
     await expect(modal).toBeHidden();
     await expect(trigger).toBeFocused();
 });
@@ -93,4 +115,37 @@ test('paid product messaging is consistent on the pet monitor page', async ({ pa
 
     await expect(page.locator('body')).not.toContainText('Free pet monitor app');
     await expect(page.getByRole('link', { name: 'Get the App — One-Time Purchase' })).toBeVisible();
+});
+
+test('native screenshot lightbox opens from carousel button, renders WebP image, and restores focus', async ({ page }) => {
+    await page.goto('/');
+
+    const firstZoomTrigger = page.locator('.carousel-zoom-btn').first();
+    await firstZoomTrigger.scrollIntoViewIfNeeded();
+    await firstZoomTrigger.click();
+
+    const lightbox = page.locator('dialog#imageLightbox');
+    const lightboxImg = page.locator('#lightboxImage');
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox).toHaveAttribute('open', '');
+    await expect(page.locator('#lightboxCaption')).toHaveText('App Start Up Screen');
+    await expect(lightboxImg).toHaveAttribute('src', /\.webp$/);
+    await expect(lightboxImg.evaluate((img) => img.naturalWidth > 0)).resolves.toBe(true);
+
+    await page.locator('#closeLightboxBtn').click();
+    await expect(lightbox).toBeHidden();
+    await expect(firstZoomTrigger).toBeFocused();
+});
+
+test('no public page overflows horizontally on a 375px mobile viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    for (const path of PUBLIC_PAGES) {
+        await page.goto(path);
+        const overflow = await page.evaluate(() => ({
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+        }));
+        expect(overflow.scrollWidth, `Horizontal overflow on ${path}`).toBeLessThanOrEqual(overflow.innerWidth);
+    }
 });

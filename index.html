@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#100b20">
+    <meta name="color-scheme" content="dark">
     <meta name="google-site-verification" content="google63801b77e053c16e" />
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Pro Wifi Camera Remote | Secure Local Monitoring</title>
@@ -58,12 +59,12 @@
     <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/home-screen.png">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://dds-solutions.github.io/">
-    <meta property="twitter:title" content="Pro Wifi Camera Remote | Secure Local Monitoring">
-    <meta property="twitter:description"
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dds-solutions.github.io/">
+    <meta name="twitter:title" content="Pro Wifi Camera Remote | Secure Local Monitoring">
+    <meta name="twitter:description"
         content="Turn your old phone into a secure, local security camera. No internet required, no cloud fees. 100% local and private.">
-    <meta property="twitter:image" content="https://dds-solutions.github.io/images/screenshots/home-screen.png">
+    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/home-screen.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <!-- Custom CSS -->
@@ -112,14 +113,14 @@
                 <span class="hero-badge">🚫 No Cloud or Ads</span>
                 <span class="hero-badge">🤖 Android 12+</span>
             </div>
-            <p class="hero-secondary-link">
-                <a href="#" id="openFeatureModalBtn" class="feature-guide-link" style="margin-right: 15px;">
+            <div class="hero-secondary-link">
+                <button type="button" id="openFeatureModalBtn" class="feature-guide-link" command="show-modal" commandfor="featureModal">
                     How it works overview →
-                </a>
-                <a href="#" id="openEcosystemModalBtn" class="feature-guide-link">
+                </button>
+                <button type="button" id="openEcosystemModalBtn" class="feature-guide-link" command="show-modal" commandfor="ecosystemModal">
                     Multi-device support →
-                </a>
-            </p>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -141,7 +142,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Motion Zone Detection</h4>
+                        <h3>Motion Zone Detection</h3>
                         <p>Configure targeted motion zones in your camera's field of view and receive instant alerts when movement occurs.</p>
                     </div>
                 </div>
@@ -154,7 +155,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Custom Alert Sounds</h4>
+                        <h3>Custom Alert Sounds</h3>
                         <p>Pick your own audio files for alerts. Set duration, enable looping, and configure from either
                             device.</p>
                     </div>
@@ -169,7 +170,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Black Screen Mode</h4>
+                        <h3>Black Screen Mode</h3>
                         <p>Stealth monitoring — turn off the camera device's screen while it continues to stream
                             securely.</p>
                     </div>
@@ -182,7 +183,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Remote Start</h4>
+                        <h3>Remote Start</h3>
                         <p>Start a camera remotely from your monitor device. No need to physically press start on the
                             camera.</p>
                     </div>
@@ -197,7 +198,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Front / Back Camera</h4>
+                        <h3>Front / Back Camera</h3>
                         <p>Choose between front-facing and rear camera. Perfect for different mounting positions and use
                             cases.</p>
                     </div>
@@ -214,7 +215,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Web Interface</h4>
+                        <h3>Web Interface</h3>
                         <p>Access your camera stream from any browser on your network — laptop, tablet, or any device.
                         </p>
                     </div>
@@ -229,7 +230,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Customizable Appearance & Themes</h4>
+                        <h3>Customizable Appearance & Themes</h3>
                         <p>Personalize the app interface with customizable theme profiles, dynamic Material You colors,
                             and dark mode options.</p>
                     </div>
@@ -253,152 +254,235 @@
                 <div class="carousel-track" id="carouselTrack" role="region" aria-label="Application screenshots" tabindex="0">
                     <!-- Slide: App Start Up Screen -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/app-startup.png" alt="App Start Up Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Start Up Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/app-startup.webp">
+                                <img src="images/screenshots/app-startup.png" alt="App Start Up Screen" width="280" height="498" loading="lazy">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>App Start Up Screen</h4>
+                            <h3>App Start Up Screen</h3>
                             <p>Initialize your remote camera experience</p>
                         </div>
                     </div>
                     <!-- Slide: Home Screen -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/home-screen.png" alt="Home Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Home Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/home-screen.webp">
+                                <img src="images/screenshots/home-screen.png" alt="Home Screen" width="280" height="498" loading="lazy">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Home Screen</h4>
+                            <h3>Home Screen</h3>
                             <p>Choose Camera or Monitor mode</p>
                         </div>
                     </div>
 
                     <!-- Slide: App Menu -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/app-menu.png" alt="App Menu" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Menu screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/app-menu.webp">
+                                <img src="images/screenshots/app-menu.png" alt="App Menu" width="280" height="498" loading="lazy">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>App Menu</h4>
+                            <h3>App Menu</h3>
                             <p>Easy navigation to all features</p>
                         </div>
                     </div>
 
                     <!-- Slide: Camera Mode -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/camera-mode.png" alt="Camera Mode" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Camera Mode screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/camera-mode.webp">
+                                <img src="images/screenshots/camera-mode.png" alt="Camera Mode" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Camera Mode</h4>
+                            <h3>Camera Mode</h3>
                             <p>Stream live video from your device</p>
                         </div>
                     </div>
 
                     <!-- Slide: Monitor Screen -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/monitor-screen.png" alt="Monitor Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Monitor Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/monitor-screen.webp">
+                                <img src="images/screenshots/monitor-screen.png" alt="Monitor Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Monitor Screen</h4>
+                            <h3>Monitor Screen</h3>
                             <p>Watch live feeds in HD</p>
                         </div>
                     </div>
 
                     <!-- Slide: Motion Detection -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/motion-detection.png" alt="Motion Detection" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Motion Detection screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/motion-detection.webp">
+                                <img src="images/screenshots/motion-detection.png" alt="Motion Detection" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Motion Detection</h4>
+                            <h3>Motion Detection</h3>
                             <p>Get alerted when movement is detected</p>
                         </div>
                     </div>
 
                     <!-- Slide: Camera Selection -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/camera-selection.png" alt="Camera Selection" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Camera Selection screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/camera-selection.webp">
+                                <img src="images/screenshots/camera-selection.png" alt="Camera Selection" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Camera Selection</h4>
+                            <h3>Camera Selection</h3>
                             <p>Select a camera to monitor</p>
                         </div>
                     </div>
 
                     <!-- Slide: Settings -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/app-settings.png" alt="App Settings" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Settings screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/app-settings.webp">
+                                <img src="images/screenshots/app-settings.png" alt="App Settings" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Settings</h4>
+                            <h3>Settings</h3>
                             <p>Customize your experience</p>
                         </div>
                     </div>
 
                     <!-- Slide: Front/Back Camera Selection -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/front-back-camera.png" alt="Front/Back Camera Selection" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Front/Back Camera Selection screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/front-back-camera.webp">
+                                <img src="images/screenshots/front-back-camera.png" alt="Front/Back Camera Selection" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Camera Selection <span class="feature-badge-new">New</span></h4>
+                            <h3>Camera Selection <span class="feature-badge-new">New</span></h3>
                             <p>Choose front or back camera</p>
                         </div>
                     </div>
 
                     <!-- Slide: Remote Start -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/remote-start.png" alt="Remote Start Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Remote Start Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/remote-start.webp">
+                                <img src="images/screenshots/remote-start.png" alt="Remote Start Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Remote Start <span class="feature-badge-new">New</span></h4>
+                            <h3>Remote Start <span class="feature-badge-new">New</span></h3>
                             <p>Start cameras remotely</p>
                         </div>
                     </div>
 
                     <!-- Slide: Custom Sound Picker -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/custom-sound-picker.png" alt="Custom Sound Picker" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Custom Sound Picker screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/custom-sound-picker.webp">
+                                <img src="images/screenshots/custom-sound-picker.png" alt="Custom Sound Picker" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Custom Alerts <span class="feature-badge-new">New</span></h4>
+                            <h3>Custom Alerts <span class="feature-badge-new">New</span></h3>
                             <p>Pick your own alert sounds</p>
                         </div>
                     </div>
 
                     <!-- Slide: Instructions -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/instructions-screen.png" alt="Instructions Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Instructions Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/instructions-screen.webp">
+                                <img src="images/screenshots/instructions-screen.png" alt="Instructions Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Instructions</h4>
+                            <h3>Instructions</h3>
                             <p>How to use the app</p>
                         </div>
                     </div>
 
                     <!-- Slide: Feature Definitions -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/feature-definitions.png" alt="Feature Definitions Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Feature Definitions Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/feature-definitions.webp">
+                                <img src="images/screenshots/feature-definitions.png" alt="Feature Definitions Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Feature Definitions</h4>
+                            <h3>Feature Definitions</h3>
                             <p>Understand the app symbols</p>
                         </div>
                     </div>
 
                     <!-- Slide: Privacy Policy -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/privacy-policy.png" alt="Privacy Policy Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Privacy Policy Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/privacy-policy.webp">
+                                <img src="images/screenshots/privacy-policy.png" alt="Privacy Policy Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Privacy Policy</h4>
+                            <h3>Privacy Policy</h3>
                             <p>Your data stays local</p>
                         </div>
                     </div>
 
                     <!-- Slide: About -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/about-screen.png" alt="About Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge About Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/about-screen.webp">
+                                <img src="images/screenshots/about-screen.png" alt="About Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>About</h4>
+                            <h3>About</h3>
                             <p>App info and support options</p>
                         </div>
                     </div>
 
                     <!-- Slide: Website Screen -->
                     <div class="carousel-slide">
-                        <img src="images/screenshots/website-screen.png" alt="Website Screen" width="280" height="498" loading="lazy">
+                        <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Website Screen screenshot">
+                            <picture>
+                                <source type="image/webp" srcset="images/screenshots/website-screen.webp">
+                                <img src="images/screenshots/website-screen.png" alt="Website Screen" width="280" height="498" loading="lazy" fetchpriority="low">
+                            </picture>
+                        </button>
                         <div class="slide-caption">
-                            <h4>Website Screen</h4>
+                            <h3>Website Screen</h3>
                             <p>Access via web browser</p>
                         </div>
                     </div>
 
                     <!-- Slide: PC Browser Screen -->
                     <div class="carousel-slide landscape">
-                        <img src="images/screenshots/pc-browser.png" alt="PC Browser Screen" class="no-zoom" width="600" height="338" loading="lazy">
+                        <picture>
+                            <source type="image/webp" srcset="images/screenshots/pc-browser.webp">
+                            <img src="images/screenshots/pc-browser.png" alt="PC Browser Screen" class="no-zoom" width="600" height="338" loading="lazy" fetchpriority="low">
+                        </picture>
                         <div class="slide-caption">
-                            <h4>PC Browser Screen</h4>
+                            <h3>PC Browser Screen</h3>
                             <p>View on your desktop</p>
                         </div>
                     </div>
@@ -685,7 +769,7 @@
                             <line x1="1" y1="15" x2="4" y2="15"></line>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #7b2cbf;">Background Service</h3>
+                    <h3 class="feature-title" style="color: var(--accent-purple-text);">Background Service</h3>
                     <p class="feature-desc">
                         Utilizing Android's <strong>Foreground Service</strong> architecture, the camera continues to
                         stream securely even when your screen is off or the app is minimized, saving battery life.
@@ -768,7 +852,7 @@
                             <line x1="12" y1="22.08" x2="12" y2="12"></line>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #7b2cbf; font-size: 1.25rem;">Accessories</h3>
+                    <h3 class="feature-title" style="color: var(--accent-purple-text); font-size: 1.25rem;">Accessories</h3>
                     <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted);">
                         <li style="margin-bottom: 5px;">3D Printed Mounting Accessories</li>
                         <li style="margin-bottom: 5px;">USB Cables</li>
@@ -804,9 +888,11 @@
     </footer>
 
     <!-- Modal for Remote Camera System Overview -->
-    <div id="featureModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="featureModalTitle">
+    <dialog id="featureModal" class="modal" closedby="any" aria-labelledby="featureModalTitle">
         <div class="modal-content">
-            <button type="button" class="close-btn" id="closeFeatureModalBtn" aria-label="Close feature overview modal">&times;</button>
+            <form method="dialog">
+                <button type="submit" class="close-btn" id="closeFeatureModalBtn" aria-label="Close feature overview modal" autofocus>&times;</button>
+            </form>
 
             <!-- Modal Header -->
             <div class="modal-header">
@@ -823,14 +909,14 @@
                     <div class="device-tagline">Place your old phone where you need to see.</div>
                     <div class="device-frame">
                         <div class="camera-preview-label">Camera Preview</div>
-                        <img src="images/3d-printer-icon.svg"
-                            style="width: 50%; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
+                        <img src="images/3d-printer-icon.svg" width="120" height="120"
+                            style="width: 50%; height: auto; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
                         <!-- Placeholder for visual representation of printer -->
                     </div>
                 </div>
 
                 <div class="workflow-connector">
-                    <img src="images/wifi-custom-icon.svg" alt="Secure Network" class="wifi-icon">
+                    <img src="images/wifi-custom-icon.svg" width="60" height="60" alt="Secure Network" class="wifi-icon">
                     <div class="connector-text">
                         <strong>Secure Local Network</strong><br>
                         <small>Direct connection. No internet required.</small>
@@ -841,8 +927,8 @@
                     <div class="device-label">Device B: Monitor Mode</div>
                     <div class="device-tagline">Watch live from anywhere in your home.</div>
                     <div class="device-frame">
-                        <img src="images/3d-printer-icon.svg"
-                            style="width: 50%; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
+                        <img src="images/3d-printer-icon.svg" width="120" height="120"
+                            style="width: 50%; height: auto; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
                         <div class="monitor-controls">
                             <span class="control-dot"></span>
                             <span class="control-dot red"></span>
@@ -931,12 +1017,14 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal for Multi-Device Ecosystem -->
-    <div id="ecosystemModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ecosystemModalTitle">
+    <dialog id="ecosystemModal" class="modal" closedby="any" aria-labelledby="ecosystemModalTitle">
         <div class="modal-content">
-            <button type="button" class="close-btn" id="closeEcosystemModalBtn" aria-label="Close multi-device ecosystem modal">&times;</button>
+            <form method="dialog">
+                <button type="submit" class="close-btn" id="closeEcosystemModalBtn" aria-label="Close multi-device ecosystem modal" autofocus>&times;</button>
+            </form>
             <div class="modal-header">
                 <h2 class="modal-main-title" id="ecosystemModalTitle">Multi-Device Ecosystem</h2>
                 <p class="modal-subtitle">Flexible monitoring solutions for every screen.</p>
@@ -945,16 +1033,19 @@
             <div class="modal-features-grid" style="grid-template-columns: 1fr; gap: 30px;">
                 <!-- System Architecture Image -->
                 <div style="width: 100%; margin-bottom: 10px;">
-                    <img src="images/system_architecture.jpg" alt="Multi-Device Ecosystem Architecture" width="800" height="450" loading="lazy"
-                        style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <picture>
+                        <source type="image/webp" srcset="images/system_architecture.webp">
+                        <img src="images/system_architecture.jpg" alt="Multi-Device Ecosystem Architecture" width="1024" height="1024" loading="lazy"
+                            style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    </picture>
                 </div>
 
                 <!-- Share App Section -->
                 <div class="m-feature"
                     style="background: rgba(123, 44, 191, 0.05); padding: 20px; border-radius: 15px; border: 1px dashed rgba(123, 44, 191, 0.3);">
-                    <span class="m-feature-icon" style="font-size: 2.5rem;">📱</span>
+                    <span class="m-feature-icon" style="font-size: 2.5rem;" aria-hidden="true">📱</span>
                     <div>
-                        <h3 style="margin-bottom: 10px; color: #7b2cbf;">Share Application (Clones)</h3>
+                        <h3 style="margin-bottom: 10px; color: var(--accent-purple-text);">Share Application (Clones)</h3>
                         <p style="color: var(--text-muted); margin-bottom: 15px;">
                             Transform as many devices as you need. Use the <strong>"Share Application"</strong> feature
                             within the app to generate a local download link. <strong>(Share Application Button will
@@ -973,7 +1064,7 @@
                 <!-- Web Browser Section -->
                 <div class="m-feature"
                     style="background: rgba(76, 201, 240, 0.05); padding: 20px; border-radius: 15px; border: 1px dashed rgba(76, 201, 240, 0.3);">
-                    <span class="m-feature-icon" style="font-size: 2.5rem;">🌐</span>
+                    <span class="m-feature-icon" style="font-size: 2.5rem;" aria-hidden="true">🌐</span>
                     <div>
                         <h3 style="margin-bottom: 10px; color: #4cc9f0;">View on Web Browser</h3>
                         <p style="color: var(--text-muted); margin-bottom: 15px;">
@@ -994,10 +1085,21 @@
                     be on the same local Wi-Fi or Hotspot network.</p>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.2/dist/medium-zoom.min.js"
-        integrity="sha256-os+p9pyMbLBigtha9U737LKeL9lzjHMtPiQ4HPmmoaI=" crossorigin="anonymous" defer></script>
+    <!-- Native <dialog> Screenshot Lightbox -->
+    <dialog id="imageLightbox" class="modal lightbox-modal" closedby="any" aria-labelledby="lightboxCaption">
+        <div class="lightbox-content">
+            <form method="dialog">
+                <button type="submit" class="close-btn" id="closeLightboxBtn" aria-label="Close screenshot preview" autofocus>&times;</button>
+            </form>
+            <figure class="lightbox-figure">
+                <img id="lightboxImage" alt="Enlarged application screenshot" width="720" height="1600">
+                <figcaption id="lightboxCaption"></figcaption>
+            </figure>
+        </div>
+    </dialog>
+
     <script src="js/app.js" defer></script>
 
 </body>

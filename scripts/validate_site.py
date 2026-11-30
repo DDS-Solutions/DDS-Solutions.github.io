@@ -47,6 +47,7 @@ class SiteHTMLParser(HTMLParser):
         self.has_canonical = False
         self.main_count = 0
         self.ids = set()
+        self.headings = []         # List of (level, line)
         self.current_tag = None
         self.current_attrs = {}
         self.in_script = False
@@ -88,6 +89,9 @@ class SiteHTMLParser(HTMLParser):
         if tag.lower() == 'main':
             self.main_count += 1
 
+        if re.fullmatch(r'h[1-6]', tag.lower()):
+            self.headings.append((int(tag[1]), line_num))
+
         # Single-pass check for inline event handlers and javascript: URIs
         for attr_name, attr_val in attrs:
             attr_name_lower = attr_name.lower()
@@ -97,8 +101,16 @@ class SiteHTMLParser(HTMLParser):
                 log_error(self.file_path, line_num, f"Forbidden 'javascript:' URI found in attribute '{attr_name}'")
 
         # Collect local assets and check SRI on external assets
-        if tag.lower() == 'img' and 'src' in attr_dict:
-            self.assets_to_check.append(('src', attr_dict['src'], line_num))
+        if tag.lower() == 'img':
+            if 'src' in attr_dict:
+                self.assets_to_check.append(('src', attr_dict['src'], line_num))
+            if not (attr_dict.get('width') or '').strip() or not (attr_dict.get('height') or '').strip():
+                log_error(self.file_path, line_num, "<img> element missing explicit 'width' or 'height' attribute")
+        elif tag.lower() == 'source' and 'srcset' in attr_dict:
+            for candidate in attr_dict['srcset'].split(','):
+                candidate_url = candidate.strip().split()[0] if candidate.strip() else ''
+                if candidate_url:
+                    self.assets_to_check.append(('srcset', candidate_url, line_num))
         elif tag.lower() == 'script' and 'src' in attr_dict:
             src_val = attr_dict['src']
             self.assets_to_check.append(('src', src_val, line_num))
@@ -193,6 +205,13 @@ def validate_html_file(file_path, root_dir):
     # Each page must expose exactly one primary-content landmark.
     if parser.main_count != 1:
         log_error(rel_path, 1, f"Expected exactly one <main> landmark, found {parser.main_count}")
+
+    # Heading hierarchy must not skip levels (e.g., h2 -> h4).
+    for prev, curr in zip(parser.headings, parser.headings[1:]):
+        prev_level, _ = prev
+        curr_level, curr_line = curr
+        if curr_level - prev_level > 1:
+            log_error(rel_path, curr_line, f"Skipped heading level: <h{prev_level}> followed by <h{curr_level}>")
 
     # 3. Asset Existence Check
     for attr, target, line_num in parser.assets_to_check:
