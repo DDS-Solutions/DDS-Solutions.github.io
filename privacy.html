@@ -69,7 +69,7 @@
         <div class="container">
             <div class="privacy-content">
                 <h1>Privacy Policy</h1>
-                <p><strong>Last updated: October 2026 (v1.2 Release)</strong></p>
+                <p><strong>Last updated: December 2026 (v1.2.2 Release)</strong></p>
 
                 <p>This Privacy Policy applies to the <strong>Pro Wifi Camera Remote App</strong>, developed and distributed by
                     <strong>Delaware Distribution Services LLC</strong> (operating as <strong>DDS Solutions</strong>). We believe in
@@ -91,16 +91,19 @@
                     <li>This data is <strong>not</strong> accessible to the developers.</li>
                 </ul>
 
-                <h2>2. Local Storage</h2>
+                <h2>2. Local Storage &amp; Custom Folders</h2>
                 <p>If you choose to capture photos or record videos using the app, these files are saved directly to
-                    your device's internal local storage.</p>
+                    your device's local storage or to a custom folder you explicitly choose via Android's Storage Access
+                    Framework (SAF).</p>
                 <ul>
-                    <li>You have full control over these files.</li>
-                    <li>We do not have access to view or delete these files.</li>
+                    <li>You have full control over these files and can reset your custom folder at any time in App Settings.</li>
+                    <li>If you opt in to <strong>Circular Storage Guard</strong>, the app deletes only the oldest app-recorded
+                        clips (<code>VID_*.mp4</code>) when free storage drops below your configured floor.</li>
+                    <li>We do not have access to view, upload, or delete your files.</li>
                 </ul>
 
-                <h2>3. Location Data (Wi-Fi Discovery)</h2>
-                <p>This app <strong>does not</strong> collect, track, or store your GPS location.</p>
+                <h2>3. Location Data</h2>
+                <p>This app <strong>does not</strong> request location permissions or collect, track, or store your GPS location.</p>
 
                 <h2>4. No Third-Party Tracking</h2>
                 <p>We do not use any third-party analytics, advertising frameworks, or tracking services (such as Google
@@ -112,19 +115,37 @@
                     servers, no child data is ever collected by us.</p>
 
                 <h2>6. Audio File Access</h2>
-                <p>The app requests permission to access audio files on your device (<strong>READ_MEDIA_AUDIO</strong>)
-                    solely for the purpose of selecting custom alert sounds. This data is:</p>
+                <p>The app requests permission to access audio files on your device (<strong>READ_MEDIA_AUDIO</strong> on
+                    Android 13+ or <strong>READ_EXTERNAL_STORAGE</strong> on Android 12, capped at
+                    <code>maxSdkVersion="32"</code>) solely for the purpose of selecting custom alert sounds. This data is:</p>
                 <ul>
                     <li>Used <strong>only</strong> locally to play your selected alert sounds.</li>
                     <li><strong>Never</strong> uploaded, transmitted, or shared with any external service.</li>
                 </ul>
 
-                <h2>7. Foreground Service</h2>
+                <h2>7. Foreground Service &amp; Least-Privilege Permissions</h2>
                 <p>The app uses Android's <strong>Foreground Service</strong> with Camera and Microphone types to
                     continue streaming video and audio when the app is in the background or the screen is off. This
                     service runs entirely on your local device and does not transmit data to external servers.</p>
+                <ul>
+                    <li><strong>Monitor-Only Mode:</strong> Requires zero runtime permissions.</li>
+                    <li><strong>Graceful Degradation:</strong> Camera Mode continues operating even if optional
+                        microphone or notification permissions are declined.</li>
+                </ul>
 
-                <h2>8. Contact Us</h2>
+                <h2>8. Local Security, Pairing PIN &amp; Cloud Backup Opt-Out</h2>
+                <p>App preferences—including your optional <strong>6-digit Pairing PIN</strong> and opt-in
+                    <strong>Remote Start</strong> setting—remain strictly on your device:</p>
+                <ul>
+                    <li>Android cloud backup is explicitly disabled (<code>android:allowBackup="false"</code>) so PINs
+                        and local settings are never uploaded to cloud backup providers.</li>
+                    <li>Deep links validate RFC-1918 / RFC-4193 IPv6 ULA / link-local LAN addresses and require explicit
+                        user confirmation before connecting.</li>
+                    <li>The embedded local web interface enforces Cross-Site WebSocket Hijacking (CSWSH) origin checks,
+                        strict security headers, and per-client PIN rate limiting.</li>
+                </ul>
+
+                <h2>9. Contact Us</h2>
                 <p>If you have any questions about this Privacy Policy, please contact us at:</p>
                 <p><strong>Email:</strong> <a href="mailto:prowificameraremote@gmail.com"
                         style="color: #f72585;">prowificameraremote@gmail.com</a></p>

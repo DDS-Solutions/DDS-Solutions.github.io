@@ -1188,14 +1188,14 @@ dialog.modal::backdrop {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 9/16;
+    aspect-ratio: 9/20;
     object-fit: cover;
     background: #1a1530;
 }
 
 /* Native <dialog> Screenshot Lightbox */
 dialog.lightbox-modal {
-    max-width: min(92vw, 540px);
+    max-width: min(92vw, 1040px);
     width: fit-content;
     max-height: 92vh;
     max-height: 92dvh;
@@ -1872,6 +1872,32 @@ dialog.lightbox-modal {
     outline-offset: 3px;
 }
 
+/* Real-World Use Case Showcase Figure */
+.use-case-showcase {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.use-case-showcase img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.use-case-showcase figcaption {
+    padding: 16px 22px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(16, 11, 32, 0.72);
+}
+
 /* Forced Colors / High Contrast Mode support */
 @media (forced-colors: active) {
     .gradient-text,
@@ -1889,6 +1915,7 @@ dialog.lightbox-modal {
     .product-card,
     .cta-card,
     .changelog-entry,
+    .use-case-showcase,
     dialog.modal,
     .skip-link {
         border: 1px solid CanvasText;

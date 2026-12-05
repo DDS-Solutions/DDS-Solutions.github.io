@@ -15,7 +15,7 @@
     <meta property="og:title" content="3D Printer Monitor | Remote Print Watcher">
     <meta property="og:description"
         content="Watch your 3D prints remotely. Catch spaghetti failures early. Save filament with one-time-purchase Android monitoring.">
-    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="3D Printer Monitor | Remote Print Watcher">
     <meta name="twitter:description"
         content="Watch your 3D prints remotely. Catch spaghetti failures early. Save filament with one-time-purchase Android monitoring.">
-    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
     <meta name="description"
         content="Monitor your 3D prints remotely using an old Android phone. Catch spaghetti failures early. Save filament. A simple OctoPrint alternative for monitoring.">
     <meta name="keywords"
@@ -50,6 +50,7 @@
                 "description": "Monitor your 3D prints remotely using an old Android phone. Catch spaghetti failures early and save filament.",
                 "url": "https://dds-solutions.github.io/3d-printer-monitor.html",
                 "downloadUrl": "https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera",
+                "softwareVersion": "1.2.2",
                 "author": {
                     "@type": "Organization",
                     "name": "DDS Solutions"
@@ -79,7 +80,7 @@
                         "name": "Is there a monthly fee?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Never. Avoid expensive hardware and subscriptions. For a one-time price of just $1.99, you get the ability to install the app to other Android devices as many times as you need."
+                            "text": "Never. Avoid expensive hardware and subscriptions. For a one-time price of $1.99 on Google Play, you can install the app across your compatible Android 12+ devices with zero per-camera fees."
                         }
                     }
                 ]
@@ -152,6 +153,14 @@
     <!-- Problem / Solution Section -->
     <section class="problem-solution-section">
         <div class="container">
+            <figure class="use-case-showcase reveal">
+                <picture>
+                    <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
+                    <img src="images/screenshots/workshop-use-case.png" alt="Repurposed Android smartphone on a gooseneck clamp monitoring a 3D printer while streaming live over local Wi-Fi to a foreground phone and laptop" width="1200" height="675" loading="lazy">
+                </picture>
+                <figcaption><strong>Real-World 3D Printer Setup:</strong> Mount any spare Android 12+ phone next to your printer in Black Screen Mode and watch live from your phone or desktop browser over local Wi-Fi.</figcaption>
+            </figure>
+
             <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Why Set Up a Dedicated Pi?</h2>
             <div class="comparison-grid reveal reveal-stagger">
 
@@ -226,9 +235,10 @@
                             <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Thermal Monitoring</h3>
-                    <p class="feature-desc">Point the camera at your printer's screen to keep an eye on nozzle and bed
-                        temperatures remotely.</p>
+                    <h3 class="feature-title">Thermal &amp; Device Protection</h3>
+                    <p class="feature-desc">Watch your printer's nozzle/bed screen while built-in <strong>Device Health
+                        Guard</strong> monitors the camera phone's own battery temperature (°C/°F) and auto-throttles
+                        FPS near warm enclosures.</p>
                 </div>
             </div>
         </div>
@@ -277,8 +287,8 @@
             <div class="faq-item reveal">
                 <h3 class="faq-question">Is there a monthly fee?</h3>
                 <p class="faq-answer">Never. Avoid expensive hardware and subscriptions. For a <strong>one-time price of
-                        just $1.99</strong>, you get the ability to install the app to other Android devices as many
-                    times as you need.</p>
+                        $1.99</strong> on Google Play, you can install the app across your compatible Android 12+
+                    devices with zero per-camera fees.</p>
             </div>
 
             <div class="faq-item reveal">
@@ -391,7 +401,7 @@
                         </svg>
                     </div>
                     <h3 class="feature-title">Wildlife Monitor</h3>
-                    <p class="feature-desc">Watch birds at the feeder or wild life in action from a safe distance.</p>
+                    <p class="feature-desc">Watch birds at the feeder or wildlife in action from a safe distance.</p>
                 </a>
 
                 <!-- Laser Cutter & CNC Monitor -->

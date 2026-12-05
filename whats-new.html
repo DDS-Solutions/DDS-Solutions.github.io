@@ -10,7 +10,7 @@
     <meta name="color-scheme" content="dark">
     <title>What's New | Pro Wifi Camera Remote</title>
     <meta name="description"
-        content="See what's new in Pro Wifi Camera Remote. Version history, new features, and improvements for your secure local monitoring app.">
+        content="See what's new in Pro Wifi Camera Remote v1.2.2: Camera Health HUD, thermal Device Health Guard, optional 6-digit Pairing PIN with rate limiting, interactive motion zones, and custom SAF save folders.">
     <link rel="canonical" href="https://dds-solutions.github.io/whats-new.html">
 
     <!-- Open Graph / Facebook -->
@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://dds-solutions.github.io/whats-new.html">
     <meta property="og:title" content="What's New | Pro Wifi Camera Remote">
     <meta property="og:description"
-        content="See what's new in Pro Wifi Camera Remote. Version history, new features, and improvements.">
+        content="Pro Wifi Camera Remote v1.2.2 changelog: Camera Health HUD, Device Health Guard, 6-digit Pairing PIN &amp; rate limiting, interactive motion zones, and custom save folders.">
     <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/home-screen.png">
 
     <!-- Twitter -->
@@ -26,7 +26,7 @@
     <meta name="twitter:url" content="https://dds-solutions.github.io/whats-new.html">
     <meta name="twitter:title" content="What's New | Pro Wifi Camera Remote">
     <meta name="twitter:description"
-        content="See what's new in Pro Wifi Camera Remote. Version history, new features, and improvements.">
+        content="Pro Wifi Camera Remote v1.2.2 changelog: Camera Health HUD, Device Health Guard, 6-digit Pairing PIN &amp; rate limiting, interactive motion zones, and custom save folders.">
     <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/home-screen.png">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -91,31 +91,92 @@
     <section style="padding: 60px 0;">
         <div class="container" style="max-width: 800px;">
 
-            <!-- Version 1.2 -->
+            <!-- Version 1.2.2 -->
             <div class="changelog-entry reveal">
-                <h2 class="changelog-version gradient-text">Version 1.2</h2>
-                <p class="changelog-date">August 2026</p>
+                <h2 class="changelog-version gradient-text">Version 1.2.2</h2>
+                <p class="changelog-date">December 5, 2026</p>
 
                 <div class="changelog-category">
                     <h3>✨ Added</h3>
                     <ul>
-                        <li><strong>Remote Start</strong> — Start a camera device remotely from your monitor. No need to
-                            physically interact with the camera device.</li>
-                        <li><strong>Front / Back Camera Selection</strong> — Choose between front-facing and rear camera
-                            before starting. Ideal for different mounting positions.</li>
-                        <li><strong>Customizable Appearance & Themes</strong> — Customize app interface appearance with
-                            dynamic Material You color profiles and dark mode settings.</li>
-                        <li><strong>Remote Settings</strong> — Configure camera settings remotely from the monitor
-                            device, including alert sounds and motion detection.</li>
+                        <li><strong>Per-Client PIN Brute-Force Rate Limiting</strong> — Sliding-window lockout protects TCP Monitor streams, Web Browser PWA WebSocket sessions, and Remote Start against repeated invalid PIN attempts.</li>
+                        <li><strong>Real-Hardware Multi-Device Verification</strong> — Validated across 3 physical Android phones with 114/114 end-to-end device-to-device checks, 83/83 Android 16 AVD UI tests, 243 unit tests, and 14 Playwright Web PWA specs.</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h3>🔧 Changed</h3>
+                    <ul>
+                        <li><strong>Android 17 (API 37) &amp; 16 KB Page Alignment</strong> — Aligned <code>targetSdk = 37</code> with <code>compileSdk = 37</code>, verified 100% 16 KB ELF page alignment across all 64-bit native libraries, and resolved all Android Lint and Kotlin compiler warnings.</li>
+                        <li><strong>Protocol &amp; Security Hardening</strong> — Upgraded incoming file transfer sizes to 64-bit, added a 64 KB control-packet cap, explicit start/stop recording actions, and secure masked PIN entry fields.</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h3>🐛 Fixed</h3>
+                    <ul>
+                        <li><strong>Motion, Media &amp; Audio Reliability</strong> — Fixed rotation-aware motion zones, post-stop motion cooldown, malformed JPEG header/dimension guards, audio dead-object recovery, and foreground WakeLock renewal.</li>
+                        <li><strong>Network &amp; Web PWA Stability</strong> — Fixed IPv6 ULA LAN detection, WebSocket keepalive &amp; auth timeouts, Web PWA image memory revocation, and Android 14 file-save cleanup.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 1.2.1 -->
+            <div class="changelog-entry reveal">
+                <h2 class="changelog-version gradient-text">Version 1.2.1</h2>
+                <p class="changelog-date">December 3, 2026</p>
+
+                <div class="changelog-category">
+                    <h3>✨ Added</h3>
+                    <ul>
+                        <li><strong>Camera Health HUD (Android Monitor + Web Browser PWA)</strong> — Live glassmorphic HUD displaying camera battery %, charging state, battery temperature (°C/°F toggle), Wi-Fi signal strength (dBm), free storage, and stream FPS/bitrate with Smart Auto-Hide.</li>
+                        <li><strong>Health Details Sheet &amp; Device Health Guard</strong> — Expandable 2×2 metric sheet with a 30-minute temperature sparkline, hysteresis-controlled thermal FPS throttling (10 FPS warm / 2 FPS + torch shutoff on critical heat), charger-unplugged &amp; low-battery alerts, and opt-in circular storage pruning.</li>
+                        <li><strong>Optional 6-Digit Pairing PIN &amp; Opt-In Remote Start</strong> — New <strong>Security &amp; Remote Access</strong> settings card with optional 6-digit PIN enforcement across Monitor, Web PWA (with PIN modal), and opt-in Remote Start.</li>
+                        <li><strong>Interactive Motion Zone UI</strong> — Draggable 16:9 visual zone preview in Motion Detection settings with quick presets (Full, Center, Top, Bottom), edge sliders, persistence, and live remote sync.</li>
+                        <li><strong>End-to-End Custom Save Folders (SAF)</strong> — Pick and reset custom storage folders via Android's Storage Access Framework across photo capture, video recording, monitor saves, and circular pruning.</li>
+                        <li><strong>Material You Dynamic Colors &amp; Light Mode Polish</strong> — Android 12+ wallpaper-adaptive dynamic theming alongside Cyber, Ocean, OLED, and 3 custom accent themes, with full Light and Dark glass surfaces.</li>
+                        <li><strong>Web &amp; Deep-Link Hardening</strong> — Cross-site WebSocket (CSWSH) <code>Origin</code> rejection (HTTP 403), CSP / <code>X-Frame-Options: DENY</code> / <code>nosniff</code> headers, LAN-only deep links with user confirmation, and cloud backup opt-out (<code>allowBackup="false"</code>).</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h3>🔧 Changed</h3>
+                    <ul>
+                        <li><strong>Native Orientation &amp; Edge-to-Edge</strong> — Native Android portrait/landscape rotation (respecting Auto-Rotate lock and foldables/tablets) and full system-bar inset handling across all screens.</li>
+                        <li><strong>Least-Privilege Permissions &amp; Decoupled Share Screen</strong> — Monitor-only users require zero runtime permissions, Camera Mode degrades gracefully without mic/notification access, and Share Application runs standalone with Google Play App Bundle guidance.</li>
+                        <li><strong>Modern Toolchain Upgrade</strong> — Upgraded to CameraX 1.7.0, Jetpack Compose BOM 2026.12.00, Material 3 1.5.0, Ktor 3.6.2, Koin 4.2.2, Kotlin 2.5.0, and Gradle 9.9.3.</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h3>🐛 Fixed</h3>
+                    <ul>
+                        <li>Fixed Manual Connection port handling (TCP stream port <code>8889</code> with editable Port field), separated stream (<code>8888</code>) and control (<code>8887</code>) UDP discovery ports, and fixed packet truncation.</li>
+                        <li>Eliminated Web PWA JPEG blob URL memory leaks, preserved audio mute state during capture/recording, and hardened concurrent TCP/WebSocket streaming &amp; file transfers.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 1.2 -->
+            <div class="changelog-entry reveal">
+                <h2 class="changelog-version gradient-text">Version 1.2</h2>
+                <p class="changelog-date">August 25, 2026</p>
+
+                <div class="changelog-category">
+                    <h3>✨ Added</h3>
+                    <ul>
+                        <li><strong>Remote Camera Switching</strong> — Toggle between front-facing and rear cameras remotely from the monitor device or web browser.</li>
+                        <li><strong>UDP Discovery Fallback</strong> — Added UDP broadcast discovery alongside Android NSD for more reliable auto-discovery across complex Wi-Fi networks.</li>
+                        <li><strong>In-App Review Integration</strong> — Integrated Google Play In-App Review API for non-intrusive feedback prompts.</li>
+                        <li><strong>Automated 5-Language Localization Parity</strong> — Verified 100% translation coverage across English, German, Spanish, French, and Portuguese.</li>
                     </ul>
                 </div>
 
                 <div class="changelog-category">
                     <h3>🔧 Improved</h3>
                     <ul>
-                        <li>Updated to latest Android SDK (targetSdk 35, compileSdk 36)</li>
-                        <li>Improved overall stability and performance</li>
-                        <li>Enhanced Koin dependency injection (4.0.2 → 4.x)</li>
+                        <li>Aligned with Android SDK 35/36 for Google Play compliance and configured full native debug symbols for crash diagnostics.</li>
+                        <li>Refactored command dispatching and improved orientation scaling and state synchronization.</li>
                     </ul>
                 </div>
             </div>
@@ -123,7 +184,7 @@
             <!-- Version 1.1 -->
             <div class="changelog-entry reveal">
                 <h2 class="changelog-version gradient-text">Version 1.1</h2>
-                <p class="changelog-date">February 2026</p>
+                <p class="changelog-date">February 1, 2026</p>
 
                 <div class="changelog-category">
                     <h3>✨ Added</h3>
@@ -132,7 +193,7 @@
                             storage.</li>
                         <li><strong>Alert Looping</strong> — Option to loop alert sounds continuously until dismissed.
                         </li>
-                        <li><strong>Alert Duration</strong> — Configurable alert duration from 1 to 120 seconds.</li>
+                        <li><strong>Alert Duration</strong> — Configurable alert duration (1 to 120 seconds in v1.1; expanded to 1 to 300 seconds in later updates).</li>
                         <li><strong>Customizable Motion Zones</strong> — Define targeted detection bounding boxes in your camera's field of view to reduce false alarms.</li>
                         <li><strong>Web Interface</strong> — Access your camera stream from any browser on your local
                             network.</li>
@@ -168,17 +229,16 @@
             <!-- Version 1.0 -->
             <div class="changelog-entry reveal">
                 <h2 class="changelog-version gradient-text">Version 1.0</h2>
-                <p class="changelog-date">December 2025</p>
+                <p class="changelog-date">December 15, 2025</p>
 
                 <div class="changelog-category">
                     <h3>🚀 Initial Release</h3>
                     <ul>
-                        <li>Real-time video streaming over WiFi</li>
+                        <li>Real-time video streaming over Wi-Fi</li>
                         <li>Audio streaming support</li>
                         <li>Motion detection with configurable sensitivity</li>
                         <li>Remote camera controls: zoom, torch/flash, photo capture, video recording</li>
                         <li>Device discovery via NSD (Network Service Discovery)</li>
-                        <li>Material You theming with dynamic colors</li>
                         <li>Portrait and landscape orientation support</li>
                         <li>Settings persistence</li>
                     </ul>
@@ -206,9 +266,8 @@
                     <ul>
                         <li>Local network storage (NAS) export</li>
                         <li>Simultaneous multi-camera split-screen grid view</li>
-                        <li>Push notifications for motion alerts</li>
+                        <li>Two-way audio talkback support</li>
                         <li>Recording schedule configuration</li>
-                        <li>Enhanced web interface with full controls</li>
                         <li>iOS companion app</li>
                     </ul>
                 </div>

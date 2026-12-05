@@ -14,6 +14,8 @@ warnings = []
 
 EXPECTED_PACKAGE_NAME = "com.ddssolutions.remotecamera"
 EXPECTED_SITE_ORIGIN = "https://dds-solutions.github.io"
+EXPECTED_SOFTWARE_VERSION = "1.2.2"
+EXPECTED_OPERATING_SYSTEM = "Android 12+"
 FINGERPRINT_PATTERN = re.compile(r"(?:[0-9A-F]{2}:){31}[0-9A-F]{2}")
 NON_INDEXED_PAGES = {'use-case-template.html', '404.html'}
 MISLEADING_PRICE_PHRASES = (
@@ -57,6 +59,7 @@ class SiteHTMLParser(HTMLParser):
 
         self.assets_to_check = []  # List of (attr, path, line)
         self.links_to_check = []   # List of (href, line)
+        self.json_ld_blocks = []   # List of (parsed_obj, line)
 
     def handle_starttag(self, tag, attrs):
         # Gracefully handle valueless attributes where v is None
@@ -160,7 +163,8 @@ class SiteHTMLParser(HTMLParser):
                 if self.script_type == 'application/ld+json':
                     # Validate JSON-LD syntax
                     try:
-                        json.loads(content_stripped)
+                        parsed = json.loads(content_stripped)
+                        self.json_ld_blocks.append((parsed, self.script_line))
                     except json.JSONDecodeError as e:
                         log_error(self.file_path, self.script_line, f"Invalid JSON-LD syntax: {e}")
                 else:
@@ -262,6 +266,36 @@ def validate_html_file(file_path, root_dir):
     for phrase in MISLEADING_PRICE_PHRASES:
         if phrase in content_lower:
             log_error(rel_path, 1, f"Misleading pricing phrase found: '{phrase}'")
+
+    # 7. SoftwareApplication JSON-LD metadata parity audit
+    for block, line_num in parser.json_ld_blocks:
+        nodes = []
+        if isinstance(block, dict):
+            graph = block.get('@graph')
+            if isinstance(graph, list):
+                nodes.extend(n for n in graph if isinstance(n, dict))
+            else:
+                nodes.append(block)
+        elif isinstance(block, list):
+            nodes.extend(n for n in block if isinstance(n, dict))
+
+        for node in nodes:
+            if node.get('@type') != 'SoftwareApplication':
+                continue
+            version = node.get('softwareVersion')
+            if version != EXPECTED_SOFTWARE_VERSION:
+                log_error(
+                    rel_path,
+                    line_num,
+                    f"SoftwareApplication JSON-LD 'softwareVersion' must be '{EXPECTED_SOFTWARE_VERSION}', found '{version}'",
+                )
+            os_val = node.get('operatingSystem')
+            if os_val != EXPECTED_OPERATING_SYSTEM:
+                log_error(
+                    rel_path,
+                    line_num,
+                    f"SoftwareApplication JSON-LD 'operatingSystem' must be '{EXPECTED_OPERATING_SYSTEM}', found '{os_val}'",
+                )
 
 def validate_assetlinks(root_dir, allow_placeholder_fingerprint=False):
     assetlinks_path = root_dir / '.well-known' / 'assetlinks.json'

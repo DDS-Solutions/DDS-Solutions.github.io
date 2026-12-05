@@ -4,7 +4,7 @@ Official website, privacy policy, terms of service, and Android Digital Asset Li
 
 ## 🌐 Overview
 
-**Pro Wifi Camera Remote** transforms Android devices into a private, local Wi-Fi camera and monitor system without requiring cloud subscriptions or external internet access.
+**Pro Wifi Camera Remote** (**v1.2.2**, Android 12+ / `targetSdk 37`) transforms Android devices into a private, local Wi-Fi camera and monitor system without requiring cloud subscriptions or external internet access—featuring a live **Camera Health HUD**, **Device Health Guard** (thermal FPS throttling, power-loss alerts, and opt-in circular storage pruning), optional **6-digit Pairing PIN with brute-force rate limiting**, interactive 16:9 **Motion Zone Editor**, **Custom SAF Save Folders**, and a **CSWSH-hardened Web Browser PWA**.
 
 This repository hosts the static site deployed to GitHub Pages at [https://dds-solutions.github.io/](https://dds-solutions.github.io/).
 
@@ -52,13 +52,12 @@ This repository hosts the static site deployed to GitHub Pages at [https://dds-s
    - Zero inline JavaScript execution.
    - All CDN dependencies strictly pinned with Subresource Integrity (SRI) hashes.
    - Self-hosted fonts and assets.
-2. **Accessible Modals & Navigation**:
-   - WAI-ARIA dialog attributes (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`).
-   - Focus trapping, Escape key listener, and focus restoration to trigger buttons.
-   - Scoped keyboard arrow controls for the screenshot carousel.
+2. **Accessible Native Dialogs & Navigation**:
+   - Native HTML `<dialog>` modals and screenshot lightbox (`showModal()`, `closedby="any"` light-dismiss with Safari fallback, Escape dismissal, and automatic focus restoration).
+   - Scoped keyboard arrow controls and `aria-current` state for the screenshot carousel.
 3. **SEO & Performance Optimization**:
-   - Schema.org `SoftwareApplication` JSON-LD structured data.
-   - Font preloads for fast First Contentful Paint (FCP) and Largest Contentful Paint (LCP).
+   - Schema.org `SoftwareApplication` JSON-LD structured data verified for version (`1.2.2`) and OS (`Android 12+`) parity across pages.
+   - Font preloads and WebP `<picture>` assets with explicit `width`/`height` dimensions for fast FCP/LCP and zero CLS.
    - Lazy loading on below-the-fold images (`loading="lazy"`).
    - Progressive enhancement fallback for users with JavaScript disabled.
 
@@ -92,7 +91,7 @@ The validator checks:
 - Subresource Integrity (SRI) for external scripts and stylesheets.
 - Existence of all local asset paths (`<img>`, `<script>`, `<link>`), internal links (`<a>`), and in-page `#fragment` anchor targets.
 - Required SEO metadata (`<title>`, `<meta name="description">`, `<link rel="canonical">`) on all public indexed pages.
-- JSON-LD syntax validation in `<script type="application/ld+json">`.
+- JSON-LD syntax validation and `SoftwareApplication` metadata parity (`softwareVersion` & `operatingSystem`) in `<script type="application/ld+json">`.
 - Digital Asset Links (`.well-known/assetlinks.json`) format and certificate fingerprint validity.
 - GitHub Pages publishing configuration for the `.well-known` directory.
 - Exactly one `<main>` landmark per HTML page.

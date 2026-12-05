@@ -265,6 +265,49 @@ class SiteValidatorTests(unittest.TestCase):
 
         self.assertTrue(any("missing.webp" in error for error in validate_site.errors))
 
+    def test_software_application_jsonld_requires_current_version(self):
+        page = self.root / "index.html"
+        page.write_text(
+            '<!doctype html><html><head>'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'">'
+            '<title>Test</title>'
+            '<meta name="description" content="Desc">'
+            '<link rel="canonical" href="https://dds-solutions.github.io/">'
+            '<script type="application/ld+json">'
+            '{"@context":"https://schema.org","@type":"SoftwareApplication",'
+            '"name":"Pro Wifi Camera Remote","operatingSystem":"Android 12+","softwareVersion":"1.2"}'
+            '</script>'
+            '</head><body><main id="main-content"><h1>Title</h1></main></body></html>',
+            encoding="utf-8",
+        )
+
+        validate_site.validate_html_file(page, self.root)
+
+        self.assertTrue(
+            any("softwareVersion" in error for error in validate_site.errors)
+        )
+
+    def test_software_application_jsonld_with_current_version_passes(self):
+        page = self.root / "index.html"
+        page.write_text(
+            '<!doctype html><html><head>'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'">'
+            '<title>Test</title>'
+            '<meta name="description" content="Desc">'
+            '<link rel="canonical" href="https://dds-solutions.github.io/">'
+            '<script type="application/ld+json">'
+            f'{{"@context":"https://schema.org","@graph":[{{"@type":"SoftwareApplication",'
+            f'"name":"Pro Wifi Camera Remote","operatingSystem":"{validate_site.EXPECTED_OPERATING_SYSTEM}",'
+            f'"softwareVersion":"{validate_site.EXPECTED_SOFTWARE_VERSION}"}}]}}'
+            '</script>'
+            '</head><body><main id="main-content"><h1>Title</h1></main></body></html>',
+            encoding="utf-8",
+        )
+
+        validate_site.validate_html_file(page, self.root)
+
+        self.assertEqual([], validate_site.errors)
+
 
 if __name__ == "__main__":
     unittest.main()

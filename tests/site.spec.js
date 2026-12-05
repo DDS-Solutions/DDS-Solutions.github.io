@@ -54,18 +54,18 @@ test('homepage reveals content and exposes accessible carousel state and arrow n
     await expect(carousel).toHaveAttribute('tabindex', '0');
 
     const dots = page.locator('.carousel-dot');
-    await expect(dots).toHaveCount(17);
+    await expect(dots).toHaveCount(16);
     await expect(dots.first()).toHaveAttribute('aria-current', 'true');
 
     await dots.nth(5).click();
     await expect(dots.nth(5)).toHaveAttribute('aria-current', 'true');
     await expect(dots.first()).not.toHaveAttribute('aria-current', 'true');
 
-    // Jump to final landscape slide (slide 17, index 16) and verify Previous button navigates cleanly back to slide 16 (index 15)
-    await dots.nth(16).click();
-    await expect(dots.nth(16)).toHaveAttribute('aria-current', 'true');
-    await page.locator('.carousel-nav.prev').click();
+    // Jump to final landscape slide (slide 16, index 15) and verify Previous button navigates cleanly back to slide 15 (index 14)
+    await dots.nth(15).click();
     await expect(dots.nth(15)).toHaveAttribute('aria-current', 'true');
+    await page.locator('.carousel-nav.prev').click();
+    await expect(dots.nth(14)).toHaveAttribute('aria-current', 'true');
 });
 
 test('native dialog modal opens, light-dismisses, closes via button and Escape, restores focus, and leaves body overflow untouched', async ({ page }) => {
@@ -148,4 +148,33 @@ test('no public page overflows horizontally on a 375px mobile viewport', async (
         }));
         expect(overflow.scrollWidth, `Horizontal overflow on ${path}`).toBeLessThanOrEqual(overflow.innerWidth);
     }
+});
+
+test('v1.2.2 release highlights, changelog entries, and legal metadata stay synchronized', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.version-badge')).toContainText('v1.2.2');
+    await expect(page.locator('.whats-new-section')).toContainText('Camera Health HUD');
+    await expect(page.locator('.whats-new-section')).toContainText('Device Health Guard');
+    await expect(page.locator('.whats-new-section')).toContainText('6-Digit Pairing PIN');
+
+    const showcaseImg = page.locator('.use-case-showcase img');
+    await showcaseImg.scrollIntoViewIfNeeded();
+    await expect(showcaseImg).toBeVisible();
+    await expect(showcaseImg.evaluate((img) => img.naturalWidth > 0)).resolves.toBe(true);
+
+    const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(JSON.parse(jsonLd).softwareVersion).toBe('1.2.2');
+
+    await page.goto('/whats-new.html');
+    await expect(page.locator('main')).toContainText('Version 1.2.2');
+    await expect(page.locator('main')).toContainText('Version 1.2.1');
+    await expect(page.locator('main')).not.toContainText('Enhanced web interface with full controls');
+
+    await page.goto('/privacy.html');
+    await expect(page.locator('main')).toContainText('v1.2.2 Release');
+    await expect(page.locator('main')).toContainText('allowBackup="false"');
+
+    await page.goto('/terms.html');
+    await expect(page.locator('main')).toContainText('v1.2.2 Release');
+    await expect(page.locator('main')).toContainText('Device Health Guard');
 });
