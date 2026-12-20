@@ -215,6 +215,29 @@ test('native dialog modal opens, light-dismisses, closes via button and Escape, 
     await expect(ecoTrigger).toBeFocused();
 });
 
+test('dialog close fallback completes cleanly when Escape is pressed immediately after opening', async ({ page }) => {
+    await page.addInitScript(() => {
+        const origSupports = CSS.supports.bind(CSS);
+        CSS.supports = (prop, value) => (prop === 'overlay' ? false : origSupports(prop, value));
+    });
+    await page.goto('/');
+
+    const trigger = page.locator('#openFeatureModalBtn');
+    const modal = page.locator('dialog#featureModal');
+
+    await trigger.click();
+    await expect(modal).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await expect(modal).toBeVisible();
+    await page.locator('#closeFeatureModalBtn').click();
+    await expect(modal).toBeHidden();
+    await expect(trigger).toBeFocused();
+});
+
 const USE_CASE_PHOTOS = [
     ['/3d-printer-monitor.html', 'workshop-use-case'],
     ['/baby-monitor.html', 'baby-monitor-use-case'],

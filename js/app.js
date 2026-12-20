@@ -33,7 +33,7 @@ function openModal(modalId) {
 }
 
 async function closeTopLayer(dialog) {
-    if (!dialog || !dialog.open) return;
+    if (!dialog || !dialog.open || dialog.hasAttribute('data-closing')) return;
 
     if (!supportsTopLayerExit()) {
         dialog.setAttribute('data-closing', '');
@@ -257,8 +257,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Reset returnValue on close and animate exits in browsers without overlay/discrete display transitions
     dialogs.forEach((dialog) => {
         dialog.addEventListener('toggle', (event) => {
-            if (event.newState === 'open') {
-                dialog.removeAttribute('data-closing');
+            if (event.newState === 'open' && !dialog.hasAttribute('data-closing')) {
                 dialog.scrollTop = 0;
             }
         });
