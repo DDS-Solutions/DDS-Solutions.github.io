@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#100b20">
+    <meta name="theme-color" content="#0c0c14">
     <meta name="color-scheme" content="dark">
     <!-- SEO Meta Tags -->
     <title>RV & Camper Security | Off-Grid Monitoring App | Pro Wifi Camera</title>
@@ -15,7 +15,10 @@
     <meta property="og:title" content="RV & Camper Security | Off-Grid Monitoring App">
     <meta property="og:description"
         content="Monitor your RV, camper trailer, and pets off-grid without internet or cellular service. Turn spare phones into private campsite security cameras.">
-    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/rv-camper-use-case.png">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="A phone on a picnic table streams a view of a lakeside camper and an orange bicycle to a handheld phone.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +26,8 @@
     <meta name="twitter:title" content="RV & Camper Security | Off-Grid Monitoring App">
     <meta name="twitter:description"
         content="Monitor your RV, camper trailer, and pets off-grid without internet or cellular service. Turn spare phones into private campsite security cameras.">
-    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/rv-camper-use-case.png">
+    <meta name="twitter:image:alt" content="A phone on a picnic table streams a view of a lakeside camper and an orange bicycle to a handheld phone.">
     <meta name="description"
         content="Off-grid RV and camper security camera app. Monitor campsite perimeter, hitching, and pets inside your trailer with zero cellular or internet connection needed.">
     <meta name="keywords"
@@ -64,7 +68,7 @@
                         "name": "Does this work when camping with no cell service?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes! Pro Wifi Camera creates a direct peer-to-peer stream across your local Wi-Fi network. As long as both devices connect to the same Wi-Fi router (even a compact 5V travel router with no WAN internet cable), streaming works flawlessly."
+                            "text": "Yes. The video travels over local Wi-Fi. For 2.4 GHz Wi-Fi tethering, start a hotspot on the monitor phone and connect the camera phone to it. If your phone or carrier requires cell service to start the hotspot, connect both phones to a travel router with no internet connection."
                         }
                     },
                     {
@@ -72,7 +76,7 @@
                         "name": "Will this drain my RV house battery?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "No. The app includes Black Screen Mode to turn off the display while streaming, plus a live Camera Health HUD showing battery percentage, temperature (°C/°F), and low-battery or charger-disconnect alerts. A standard 10,000mAh portable USB power bank can easily power the camera phone for a full day of boondocking."
+                            "text": "No. The app includes Black Screen Mode to turn off the screen while keeping the camera sensor streaming, plus a live Camera Health HUD tracking battery %, temperature (°C/°F), and power-loss / low-battery alerts. A standard 10,000mAh portable USB power bank can easily power the camera phone for an entire day of boondocking."
                         }
                     },
                     {
@@ -81,6 +85,14 @@
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Yes! Many solo travelers mount an old phone on their rear bumper or hitch using a magnetic mount, then view the low-latency video feed on their cab phone while backing up into tight campsites."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is there a recurring subscription?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Never. Avoid expensive camper security subscriptions. For a one-time price of $1.99 on Google Play, you can install the app across your compatible Android 12+ devices with zero per-camera fees."
                         }
                     }
                 ]
@@ -152,6 +164,19 @@
     <!-- Problem / Solution Section -->
     <section class="problem-solution-section">
         <div class="container">
+            <figure class="use-case-showcase reveal">
+                <picture>
+                    <source type="image/webp" srcset="images/screenshots/rv-camper-use-case.webp">
+                    <img src="images/screenshots/rv-camper-use-case.png" width="1672" height="941" fetchpriority="high"
+                        alt="A handheld monitor and a phone on a picnic table both show an orange bike parked beside a camper at a lakeside campsite.">
+                </picture>
+                <figcaption>
+                    Use <strong>2.4 GHz Wi-Fi tethering</strong> to connect both phones.
+                    Aim one at your camper and bike in <strong>Camera Mode</strong> and watch the feed on the other in <strong>Monitor Mode</strong>.
+                    <a class="feature-guide-link" href="images/screenshots/rv-camper-use-case.png">View full size</a>
+                </figcaption>
+            </figure>
+
             <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Why Cloud Cams Fail in the Wild</h2>
             <div class="comparison-grid reveal reveal-stagger">
 
@@ -194,7 +219,7 @@
                         </svg>
                     </div>
                     <h3 class="feature-title">Works Off-Grid</h3>
-                    <p class="feature-desc">Connect devices using a pocket travel router (GL.iNet) or a phone's local hotspot. No internet or SIM card required.</p>
+                    <p class="feature-desc">Stream over a phone hotspot or a pocket travel router. The video stays on your local Wi-Fi network while both phones are in range.</p>
                 </div>
 
                 <!-- Feature 2 -->
@@ -232,16 +257,16 @@
             <h2 class="reveal" style="text-align: center; margin-bottom: 40px;">Quick Campsite Setup</h2>
             <div class="features-grid reveal reveal-stagger">
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">1</span> Connect to RV Wi-Fi</h3>
-                    <p class="feature-desc">Connect your camera phone and monitoring device to your camper's travel router or phone hotspot.</p>
+                    <h3 class="feature-title"><span class="step-number">1</span> Connect the Phones</h3>
+                    <p class="feature-desc">Turn on the monitor phone's Wi-Fi hotspot and select the <strong>2.4 GHz</strong> band if available. On the camera phone, join that network using the hotspot password.</p>
                 </div>
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">2</span> Position Camera</h3>
-                    <p class="feature-desc">Mount the camera phone pointing at your pets, thermostat, or campsite entrance with a suction cup or magnetic mount.</p>
+                    <h3 class="feature-title"><span class="step-number">2</span> Position the Camera</h3>
+                    <p class="feature-desc">Open Camera Mode on the spare phone. Secure it in a stand or mount and frame the camper door, your bikes, or a pet bed inside the RV.</p>
                 </div>
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">3</span> Live Monitoring</h3>
-                    <p class="feature-desc">Open the app on your tablet or daily phone to monitor real-time video with zero cellular data consumption.</p>
+                    <h3 class="feature-title"><span class="step-number">3</span> Check the Live View</h3>
+                    <p class="feature-desc">Open Monitor Mode on your handheld phone and select the camera. Check that the feed stays connected from the spot where you'll watch.</p>
                 </div>
             </div>
         </div>
@@ -254,7 +279,7 @@
 
             <div class="faq-item reveal">
                 <h3 class="faq-question">Does this work when camping with no cell service?</h3>
-                <p class="faq-answer">Yes! Pro Wifi Camera creates a direct peer-to-peer stream across your local Wi-Fi network. As long as both devices connect to the same Wi-Fi router (even a compact 5V travel router with no WAN internet cable), streaming works flawlessly.</p>
+                <p class="faq-answer">Yes. The video travels over local Wi-Fi. For 2.4 GHz Wi-Fi tethering, start a hotspot on the monitor phone and connect the camera phone to it. If your phone or carrier requires cell service to start the hotspot, connect both phones to a travel router with no internet connection.</p>
             </div>
 
             <div class="faq-item reveal">
@@ -411,6 +436,19 @@
                     </div>
                     <h3 class="feature-title">Home Lab & Inspection</h3>
                     <p class="feature-desc">Up-close inspection and recording for electronics or experiments.</p>
+                </a>
+
+                <!-- Solo Work & Trades -->
+                <a href="solo-work-monitor.html" class="feature-card">
+                    <div class="icon-glass icon-purple">
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Solo Work &amp; Trades</h3>
+                    <p class="feature-desc">Virtual second set of eyes to check gauges, breakers, or alignment.</p>
                 </a>
 
             </div>

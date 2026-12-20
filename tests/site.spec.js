@@ -68,6 +68,100 @@ test('homepage reveals content and exposes accessible carousel state and arrow n
     await expect(dots.nth(14)).toHaveAttribute('aria-current', 'true');
 });
 
+test('carousel arrows move one screenshot at a time from the first slide at desktop and mobile widths', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [1440, 375]) {
+        await page.setViewportSize({ width, height: 812 });
+        await page.goto('/');
+        const track = page.getByRole('region', { name: 'Application screenshots' });
+        const prev = page.getByRole('button', { name: 'Previous slide' });
+        const next = page.getByRole('button', { name: 'Next slide' });
+        const active = page.locator('.carousel-dot[aria-current="true"]');
+
+        await expect(prev).toBeDisabled();
+        await next.click();
+        await expect(active).toHaveAccessibleName('Go to slide 2');
+        await track.press('ArrowRight');
+        await expect(active).toHaveAccessibleName('Go to slide 3');
+        await prev.click();
+        await expect(active).toHaveAccessibleName('Go to slide 2');
+        await track.press('ArrowLeft');
+        await expect(active).toHaveAccessibleName('Go to slide 1');
+        await expect(prev).toBeDisabled();
+    }
+});
+
+test('mobile navigation closes on Escape, outside clicks, and section navigation', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    const toggle = nav.getByRole('button', { name: 'Menu' });
+    const features = nav.getByRole('link', { name: 'Features' });
+    await expect(features).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    await expect(features).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(features).toBeHidden();
+
+    await toggle.click();
+    await page.locator('h1').click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await features.click();
+    await expect(features).toBeHidden();
+    await expect(page).toHaveURL(/#features$/);
+    await expect(page.getByRole('heading', { name: 'Latest Features' })).toBeInViewport();
+    await page.setViewportSize({ width: 1280, height: 812 });
+    await expect(toggle).toBeHidden();
+    await expect(features).toBeVisible();
+});
+
+test('workshop preview uses the shared lightbox and returns keyboard focus', async ({ page }) => {
+    await page.goto('/');
+    const preview = page.getByRole('link', { name: 'Enlarge workshop preview' });
+    await preview.press('Enter');
+    const lightbox = page.locator('#imageLightbox');
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox.locator('img')).toHaveAttribute('src', /workshop-use-case\.webp$/);
+    await expect(lightbox.locator('figcaption')).toHaveText(await preview.locator('img').getAttribute('alt'));
+    await page.keyboard.press('Escape');
+    await expect(lightbox).toBeHidden();
+    await expect(preview).toBeFocused();
+});
+
+test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+
+    test('mobile links, features and the full workshop photo remain available', async ({ page }) => {
+        await page.goto('/');
+        const nav = page.getByRole('navigation', { name: 'Main navigation' });
+        await expect(nav.getByRole('link', { name: 'Get App ($1.99)' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Enlarge workshop preview' }))
+            .toHaveAttribute('href', 'images/screenshots/workshop-use-case.png');
+        await nav.getByRole('link', { name: 'Features' }).click();
+        await expect(page.getByRole('heading', { name: 'Latest Features' })).toBeInViewport();
+        await expect(page.locator('.new-features-grid')).toHaveCSS('opacity', '1');
+    });
+
+    test('nursery guidance keeps monitor placement and CPSC resources available on mobile', async ({ page }) => {
+        await page.goto('/baby-monitor.html');
+        const safety = page.getByRole('region', { name: 'Nursery Safety' });
+        await expect(safety).toBeVisible();
+        await expect(safety).toContainText('at least 3 feet');
+        await expect(safety).toContainText('out of reach');
+        await expect(safety).toContainText('on their back');
+        await expect(safety).toContainText('only a fitted sheet');
+        await expect(safety.getByRole('link', { name: /monitor cord/i }))
+            .toHaveAttribute('href', 'https://www.cpsc.gov/s3fs-public/5066.pdf');
+        await expect(safety.getByRole('link', { name: /safe sleep/i }))
+            .toHaveAttribute('href', 'https://www.cpsc.gov/SafeSleep');
+    });
+});
+
 test('native dialog modal opens, light-dismisses, closes via button and Escape, restores focus, and leaves body overflow untouched', async ({ page }) => {
     await page.goto('/');
 
@@ -108,6 +202,68 @@ test('native dialog modal opens, light-dismisses, closes via button and Escape, 
     await page.mouse.click(5, 5);
     await expect(modal).toBeHidden();
     await expect(trigger).toBeFocused();
+
+    // Verify Multi-device support modal opens, displays topology + platform cards, closes cleanly, and restores focus
+    const ecoTrigger = page.locator('#openEcosystemModalBtn');
+    const ecoModal = page.locator('dialog#ecosystemModal');
+    await ecoTrigger.click();
+    await expect(ecoModal).toBeVisible();
+    await expect(ecoModal.locator('.eco-diagram')).toBeVisible();
+    await expect(ecoModal.locator('.eco-platform-card')).toHaveCount(2);
+    await page.locator('#closeEcosystemModalBtn').click();
+    await expect(ecoModal).toBeHidden();
+    await expect(ecoTrigger).toBeFocused();
+});
+
+const USE_CASE_PHOTOS = [
+    ['/3d-printer-monitor.html', 'workshop-use-case'],
+    ['/baby-monitor.html', 'baby-monitor-use-case'],
+    ['/front-door-cam.html', 'front-door-use-case'],
+    ['/pet-monitor.html', 'pet-monitor-use-case'],
+    ['/garage-security.html', 'garage-security-use-case'],
+    ['/home-lab-monitor.html', 'home-lab-use-case'],
+    ['/air-gapped-security.html', 'air-gapped-use-case'],
+    ['/wildlife-monitor.html', 'wildlife-use-case'],
+    ['/rv-camper-security.html', 'rv-camper-use-case'],
+    ['/laser-cnc-monitor.html', 'laser-cnc-use-case'],
+    ['/solo-work-monitor.html', 'solo-work-use-case'],
+];
+
+test('homepage use-case cards load each matching WebP photo with PNG fallback and link to its guide', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('#use-cases .use-case-card');
+    await expect(cards).toHaveCount(USE_CASE_PHOTOS.length);
+
+    for (const [path, photo] of USE_CASE_PHOTOS) {
+        const href = path.slice(1);
+        const card = page.locator('#use-cases .use-case-card').filter({
+            has: page.locator(`a.card-link[href="${href}"]`),
+        });
+        await expect(card).toHaveCount(1);
+        const image = card.locator('picture img');
+        const base = `images/screenshots/${photo}`;
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img) => img.decode());
+        await expect(image).toHaveAttribute('src', `${base}.png`);
+        await expect(image).toHaveAttribute('loading', 'lazy');
+        expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
+        expect(await image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+});
+
+test('use-case guides load the matching WebP photo and share its PNG fallback', async ({ page }) => {
+    for (const [path, photo] of USE_CASE_PHOTOS) {
+        await page.goto(path);
+        const image = page.locator('.use-case-showcase img');
+        const base = `images/screenshots/${photo}`;
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img) => img.decode());
+        await expect(image).toHaveAttribute('src', `${base}.png`);
+        expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
+        const socialImage = `https://dds-solutions.github.io/${base}.png`;
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', socialImage);
+        await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', socialImage);
+    }
 });
 
 test('paid product messaging is consistent on the pet monitor page', async ({ page }) => {
@@ -135,6 +291,51 @@ test('native screenshot lightbox opens from carousel button, renders WebP image,
     await page.locator('#closeLightboxBtn').click();
     await expect(lightbox).toBeHidden();
     await expect(firstZoomTrigger).toBeFocused();
+});
+
+test('carousel rapid next clicks, dot arrow navigation, modal scroll reset, and lazy lightbox switch behave cleanly', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 812 });
+    await page.goto('/');
+
+    // 1. Rapid double-click on Next advances two slides instead of stalling on slide 2
+    const next = page.getByRole('button', { name: 'Next slide' });
+    const dots = page.locator('.carousel-dot');
+    await next.click();
+    await next.click();
+    await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
+
+    // 2. Pressing ArrowRight from a focused non-active dot moves to the adjacent dot
+    await dots.nth(7).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(dots.nth(8)).toBeFocused();
+    await expect(dots.nth(8)).toHaveAttribute('aria-current', 'true');
+
+    // 3. Reopening a scrolled dialog resets scrollTop to 0 (including via native command="show-modal")
+    const trigger = page.locator('#openFeatureModalBtn');
+    const modal = page.locator('dialog#featureModal');
+    await trigger.click();
+    await expect(modal).toBeVisible();
+    await modal.evaluate((el) => { el.scrollTop = 200; });
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+    await trigger.click();
+    await expect(modal).toBeVisible();
+    await expect.poll(() => modal.evaluate((el) => el.scrollTop)).toBe(0);
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+
+    // 4. Switching lightbox from landscape Workshop preview to a portrait slide updates src & portrait dimensions
+    await page.getByRole('link', { name: 'Enlarge workshop preview' }).click();
+    const lightboxImg = page.locator('#lightboxImage');
+    await expect(lightboxImg).toHaveAttribute('width', '1200');
+    await expect(lightboxImg).toHaveAttribute('height', '675');
+    await page.keyboard.press('Escape');
+
+    await page.locator('.carousel-zoom-btn').nth(9).click();
+    await expect(lightboxImg).toHaveAttribute('src', /custom-sound-picker\.webp$/);
+    await expect(lightboxImg).toHaveAttribute('width', '720');
+    await expect(lightboxImg).toHaveAttribute('height', '1600');
+    await page.keyboard.press('Escape');
 });
 
 test('no public page overflows horizontally on a 375px mobile viewport', async ({ page }) => {

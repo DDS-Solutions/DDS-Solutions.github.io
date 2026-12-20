@@ -66,7 +66,152 @@ function closeModal(modalId) {
     });
 }
 
+function setupNavigation() {
+    const nav = document.querySelector('.site-nav');
+    const links = nav?.querySelector('.nav-links');
+    if (!links) return;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-label', 'Menu');
+    toggle.setAttribute('aria-expanded', 'false');
+    links.id = 'navLinks';
+    const cta = nav.querySelector('.nav-cta');
+    if (cta) cta.id = 'navCta';
+    toggle.setAttribute('aria-controls', cta ? 'navLinks navCta' : 'navLinks');
+    links.before(toggle);
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(!isOpen()));
+    });
+    nav.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) {
+            close();
+            toggle.focus();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (isOpen() && (!nav.contains(event.target) || event.target.closest('a'))) close();
+    });
+    nav.addEventListener('focusout', (event) => {
+        if (isOpen() && event.relatedTarget && !nav.contains(event.relatedTarget)) close();
+    });
+    window.matchMedia('(max-width: 62rem)').addEventListener('change', close);
+}
+
+function setupCarousel(track, reducedMotion) {
+    const carousel = track.closest('.screenshot-carousel');
+    const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+    if (!slides.length) return;
+
+    const prev = carousel.querySelector('.prev');
+    const next = carousel.querySelector('.next');
+    const dots = slides.map((slide, index) => {
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        dot.addEventListener('click', () => goTo(index));
+        return dot;
+    });
+    carousel.querySelector('.carousel-dots').replaceChildren(...dots);
+
+    let current;
+    let targetIndex = null;
+    let targetTimer = null;
+
+    function select(index) {
+        if (index === current) return;
+        dots[current]?.removeAttribute('aria-current');
+        current = index;
+        dots[current].setAttribute('aria-current', 'true');
+        prev.setAttribute('aria-disabled', String(current === 0));
+        next.setAttribute('aria-disabled', String(current === slides.length - 1));
+    }
+
+    function goTo(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        if (!slides[clamped]) return;
+        targetIndex = clamped;
+        clearTimeout(targetTimer);
+        select(clamped);
+        track.scrollTo({
+            left: slides[clamped].offsetLeft,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        });
+        targetTimer = setTimeout(() => {
+            targetIndex = null;
+            syncSelection();
+        }, reducedMotion.matches ? 50 : 600);
+    }
+
+    // Match scroll-snap-align: start, including the last, wider screenshot
+    // whose leading edge may stop short of the left side of the track.
+    function syncSelection() {
+        const end = track.scrollWidth - track.clientWidth;
+        const left = track.scrollLeft;
+        let nearest = 0;
+        let distance = Infinity;
+        slides.forEach((slide, index) => {
+            const delta = Math.abs(Math.min(slide.offsetLeft, end) - left);
+            if (delta < distance) {
+                nearest = index;
+                distance = delta;
+            }
+        });
+        if (targetIndex !== null) {
+            if (nearest === targetIndex) {
+                clearTimeout(targetTimer);
+                targetIndex = null;
+            } else {
+                return;
+            }
+        }
+        select(nearest);
+    }
+
+    syncSelection();
+    track.addEventListener('scroll', syncSelection, { passive: true });
+    window.addEventListener('resize', () => {
+        targetIndex = null;
+        clearTimeout(targetTimer);
+        syncSelection();
+    });
+    prev.addEventListener('click', () => {
+        if (prev.getAttribute('aria-disabled') === 'true') return;
+        goTo((targetIndex ?? current) - 1);
+    });
+    next.addEventListener('click', () => {
+        if (next.getAttribute('aria-disabled') === 'true') return;
+        goTo((targetIndex ?? current) + 1);
+    });
+    carousel.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        const slide = event.target.closest('.carousel-slide');
+        const dotIndex = dots.indexOf(event.target);
+        const baseIndex = dotIndex !== -1
+            ? dotIndex
+            : (slide ? slides.indexOf(slide) : (targetIndex ?? current));
+        const index = baseIndex + step;
+        if (!slides[index]) return;
+        if (slide) slides[index].querySelector('button').focus({ preventScroll: true });
+        if (dotIndex !== -1) dots[index].focus({ preventScroll: true });
+        goTo(index);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+    setupNavigation();
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const dialogs = Array.from(document.querySelectorAll('dialog.modal'));
 
@@ -96,8 +241,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Ensure native command="show-modal" triggers also reset modal scroll position and closing state
+    document.querySelectorAll('button[command="show-modal"][commandfor]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const targetId = trigger.getAttribute('commandfor');
+            const dialog = targetId ? document.getElementById(targetId) : null;
+            if (!dialog) return;
+            dialog.removeAttribute('data-closing');
+            requestAnimationFrame(() => {
+                dialog.scrollTop = 0;
+            });
+        });
+    });
+
     // Reset returnValue on close and animate exits in browsers without overlay/discrete display transitions
     dialogs.forEach((dialog) => {
+        dialog.addEventListener('toggle', (event) => {
+            if (event.newState === 'open') {
+                dialog.removeAttribute('data-closing');
+                dialog.scrollTop = 0;
+            }
+        });
+
         dialog.addEventListener('close', () => {
             dialog.removeAttribute('data-closing');
             dialog.returnValue = '';
@@ -144,186 +309,53 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Screenshot Carousel Logic
-    const carouselWrapper = document.querySelector('.carousel-wrapper') || document.getElementById('carouselTrack')?.parentElement;
     const track = document.getElementById('carouselTrack');
-    const dotsContainer = document.getElementById('carouselDots');
-    const slides = track ? track.querySelectorAll('.carousel-slide') : [];
-    const prevBtn = document.querySelector('.carousel-nav.prev');
-    const nextBtn = document.querySelector('.carousel-nav.next');
+    if (track) setupCarousel(track, reducedMotionQuery);
 
-    if (track && slides.length > 0) {
-        // Create dot indicators atomically via replaceChildren() (no innerHTML parsing)
-        if (dotsContainer) {
-            const dotButtons = Array.from(slides, (slide, index) => {
-                slide.setAttribute('role', 'group');
-                slide.setAttribute('aria-roledescription', 'slide');
-                slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
-
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-                if (index === 0) dot.setAttribute('aria-current', 'true');
-                dot.addEventListener('click', () => scrollToSlide(index));
-                return dot;
-            });
-            dotsContainer.replaceChildren(...dotButtons);
-        }
-
-        const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
-
-        // Find slide index closest to current viewport center
-        function getClosestSlideIndex() {
-            const trackCenter = track.scrollLeft + track.clientWidth / 2;
-            let closestIndex = 0;
-            let closestDistance = Infinity;
-
-            slides.forEach((slide, index) => {
-                const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-                const distance = Math.abs(trackCenter - slideCenter);
-                if (distance < closestDistance) {
-                    closestDistance = distance;
-                    closestIndex = index;
-                }
-            });
-            return closestIndex;
-        }
-
-        // Scroll to specific slide
-        function scrollToSlide(index) {
-            const boundedIndex = Math.max(0, Math.min(slides.length - 1, index));
-            const slide = slides[boundedIndex];
-            if (slide) {
-                const trackRect = track.getBoundingClientRect();
-                const slideRect = slide.getBoundingClientRect();
-                const scrollPos = track.scrollLeft + slideRect.left - trackRect.left - (trackRect.width - slideRect.width) / 2;
-                track.scrollTo({
-                    left: scrollPos,
-                    behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
-                });
-            }
-        }
-
-        // Update active dot on scroll with rAF throttle
-        function updateActiveDot() {
-            if (dots.length === 0) return;
-            const closestIndex = getClosestSlideIndex();
-
-            dots.forEach((dot, index) => {
-                const isActive = index === closestIndex;
-                dot.classList.toggle('active', isActive);
-                if (isActive) {
-                    dot.setAttribute('aria-current', 'true');
-                } else {
-                    dot.removeAttribute('aria-current');
-                }
-            });
-        }
-
-        let rafId = null;
-        track.addEventListener('scroll', function () {
-            if (rafId === null) {
-                rafId = window.requestAnimationFrame(() => {
-                    updateActiveDot();
-                    rafId = null;
-                });
-            }
-        }, { passive: true });
-
-        // Arrow button navigation (index-based to handle variable-width landscape slides)
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => {
-                scrollToSlide(getClosestSlideIndex() - 1);
-            });
-        }
-
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => {
-                scrollToSlide(getClosestSlideIndex() + 1);
-            });
-        }
-
-        // Keyboard navigation scoped to carousel focus / hover
-        const isCarouselFocusedOrHovered = () => {
-            if (!carouselWrapper && !track) return false;
-            const active = document.activeElement;
-            const hasFocus = (track && track.contains(active)) ||
-                (carouselWrapper && carouselWrapper.contains(active)) ||
-                (dotsContainer && dotsContainer.contains(active));
-            const isHovered = (carouselWrapper && carouselWrapper.matches(':hover')) ||
-                (track && track.matches(':hover'));
-            return hasFocus || isHovered;
-        };
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft' && isCarouselFocusedOrHovered()) {
-                e.preventDefault();
-                scrollToSlide(getClosestSlideIndex() - 1);
-            } else if (e.key === 'ArrowRight' && isCarouselFocusedOrHovered()) {
-                e.preventDefault();
-                scrollToSlide(getClosestSlideIndex() + 1);
-            }
-        });
-    }
-
-    // Scroll Reveal Animation (IntersectionObserver)
     const revealElements = document.querySelectorAll('.reveal');
-
-    if (revealElements.length > 0) {
-        const revealAllImmediately = () => {
-            revealElements.forEach((el) => {
-                el.classList.add('revealed');
-                el.style.opacity = '1';
-                el.style.transform = 'none';
-            });
-        };
-
-        if (reducedMotionQuery.matches) {
-            revealAllImmediately();
-        } else {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.15,
-                rootMargin: '0px 0px -50px 0px'
-            });
-
-            revealElements.forEach((el) => observer.observe(el));
-
-            reducedMotionQuery.addEventListener('change', (event) => {
-                if (event.matches) {
-                    observer.disconnect();
-                    revealAllImmediately();
+    if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
+        revealElements.forEach((element) => element.classList.add('revealed'));
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
                 }
-            });
-        }
+            }
+        }, { rootMargin: '60px' });
+        revealElements.forEach((element) => observer.observe(element));
     }
 
-    // Native <dialog> Screenshot Lightbox (replaces external medium-zoom dependency)
+    // Reuse one lightbox for the workshop preview and app screenshots.
     const lightbox = document.getElementById('imageLightbox');
     const lightboxImage = document.getElementById('lightboxImage');
     const lightboxCaption = document.getElementById('lightboxCaption');
 
     if (lightbox && lightboxImage && typeof lightbox.showModal === 'function') {
-        document.querySelectorAll('.carousel-zoom-btn').forEach((trigger) => {
-            trigger.addEventListener('click', () => {
+        document.querySelectorAll('.carousel-zoom-btn, .workshop-preview').forEach((trigger) => {
+            trigger.setAttribute('aria-haspopup', 'dialog');
+            trigger.addEventListener('click', (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 const img = trigger.querySelector('img');
                 if (!img) return;
+                event.preventDefault();
                 const slide = trigger.closest('.carousel-slide');
                 const heading = slide?.querySelector('.slide-caption h3, .slide-caption h4');
                 const captionText = heading ? heading.textContent.trim() : img.alt;
 
-                lightboxImage.src = img.currentSrc || img.src;
+                const webpSource = img.closest('picture')?.querySelector('source[type="image/webp"]');
+                const webpCandidate = webpSource?.getAttribute('srcset')?.split(',')[0]?.trim().split(/\s+/)[0];
+                lightboxImage.src = img.currentSrc || webpCandidate || img.src;
                 lightboxImage.alt = img.alt || captionText;
-                if (img.naturalWidth && img.naturalHeight) {
-                    lightboxImage.width = img.naturalWidth;
-                    lightboxImage.height = img.naturalHeight;
+                const width = img.naturalWidth || Number(img.getAttribute('width'));
+                const height = img.naturalHeight || Number(img.getAttribute('height'));
+                if (width && height) {
+                    lightboxImage.width = width;
+                    lightboxImage.height = height;
+                } else {
+                    lightboxImage.removeAttribute('width');
+                    lightboxImage.removeAttribute('height');
                 }
                 if (lightboxCaption) {
                     lightboxCaption.textContent = captionText;

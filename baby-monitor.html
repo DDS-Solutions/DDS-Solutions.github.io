@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#100b20">
+    <meta name="theme-color" content="#0c0c14">
     <meta name="color-scheme" content="dark">
     <!-- SEO Meta Tags -->
     <title>Private Baby Monitor App | Secure & Local | Pro Wifi Camera</title>
@@ -14,16 +14,20 @@
     <meta property="og:url" content="https://dds-solutions.github.io/baby-monitor.html">
     <meta property="og:title" content="Private Baby Monitor App | Secure & Local">
     <meta property="og:description"
-        content="Turn your old phone into a secure baby monitor. Works on local Wi-Fi, no internet required. 100% private.">
-    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+        content="Use two Android phones to check on the nursery over local Wi-Fi. Learn where to place the camera and keep charging cords out of reach.">
+    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/baby-monitor-use-case.png">
+    <meta property="og:image:width" content="1671">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="A phone on a dresser streams a view of a baby sleeping in a crib to a handheld phone.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dds-solutions.github.io/baby-monitor.html">
     <meta name="twitter:title" content="Private Baby Monitor App | Secure & Local">
     <meta name="twitter:description"
-        content="Turn your old phone into a secure baby monitor. Works on local Wi-Fi, no internet required. 100% private.">
-    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/monitor-screen.png">
+        content="Use two Android phones to check on the nursery over local Wi-Fi. Learn where to place the camera and keep charging cords out of reach.">
+    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/baby-monitor-use-case.png">
+    <meta name="twitter:image:alt" content="A phone on a dresser streams a view of a baby sleeping in a crib to a handheld phone.">
     <meta name="description"
         content="Turn your old phone into a secure baby monitor. Works on local Wi-Fi with no internet or subscription required.">
     <meta name="keywords"
@@ -69,10 +73,18 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Can I run it all night?",
+                        "name": "What should I check before using the monitor overnight?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes, absolutely. Keep both devices plugged in for overnight monitoring—built-in Camera Health HUD and Device Health Guard alert you immediately if the nursery camera's charger is bumped loose or battery runs low, and auto-throttle FPS if it gets warm."
+                            "text": "Check the live picture, sound and power before bedtime. If you plug in either phone, keep the phone and the full length of its cord at least 3 feet from the crib and out of your child's reach. The feed can stop if power or Wi-Fi fails. Continue checking on your baby in person."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What does the temperature on the monitor mean?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The 34°C reading in the example shows the camera phone's battery temperature. The app does not measure your baby's temperature or the room temperature."
                         }
                     },
                     {
@@ -137,11 +149,11 @@
     <header>
         <div class="container hero-content">
             <h1 class="hero-title">
-                <span class="color-wave">The Safe Baby Monitor You Already Own</span>
+                <span class="color-wave">Use Two Phones as a Baby Monitor</span>
             </h1>
             <p class="hero-subtitle">
-                Don't spend $200 on a camera that hackers can access. Use your old phone for 100% private, local
-                monitoring.
+                See and hear the nursery from another room over your home Wi-Fi.
+                The app can help you check in, but it cannot replace adult supervision.
             </p>
             <div style="margin-top: 30px;">
                 <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
@@ -153,6 +165,38 @@
     <!-- Problem / Solution Section -->
     <section class="problem-solution-section">
         <div class="container">
+            <figure class="use-case-showcase reveal">
+                <picture>
+                    <source type="image/webp" srcset="images/screenshots/baby-monitor-use-case.webp">
+                    <img src="images/screenshots/baby-monitor-use-case.png" width="1671" height="941" fetchpriority="high"
+                        alt="A phone on a dresser and a handheld monitor both show a baby sleeping on their back in a bare white crib.">
+                </picture>
+                <figcaption>
+                    A spare phone in <strong>Camera Mode</strong> frames the crib from across the room.
+                    Use <strong>Monitor Mode</strong> on your other phone to check the live view.
+                    <a class="feature-guide-link" href="images/screenshots/baby-monitor-use-case.png">View full size</a>
+                </figcaption>
+            </figure>
+
+            <section class="nursery-safety" aria-labelledby="nursery-safety-title">
+                <h2 id="nursery-safety-title">Nursery Safety</h2>
+                <div class="safety-grid">
+                    <div class="safety-box">
+                        <h3>Keep cords out of reach</h3>
+                        <p>Monitor cords can strangle a child. Keep both phones and all cords out of reach and
+                            <strong>at least 3 feet</strong> from every part of the crib, bassinet or play yard.
+                            Never put a phone inside the crib or attach it to a rail.</p>
+                        <a class="feature-guide-link" href="https://www.cpsc.gov/s3fs-public/5066.pdf">CPSC monitor cord safety guide (PDF)</a>
+                    </div>
+                    <div class="safety-box">
+                        <h3>Keep the crib bare</h3>
+                        <p>Place your baby on their back for every nap and at bedtime. Use a firm, flat mattress
+                            with only a fitted sheet. Keep pillows, blankets, toys and bumpers out of the crib.</p>
+                        <a class="feature-guide-link" href="https://www.cpsc.gov/SafeSleep">CPSC safe sleep guidance</a>
+                    </div>
+                </div>
+            </section>
+
             <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Why Pay for Hardware?</h2>
             <div class="comparison-grid reveal reveal-stagger">
 
@@ -222,7 +266,7 @@
                         </svg>
                     </div>
                     <h3 class="feature-title">Clear Audio & Custom Alerts</h3>
-                    <p class="feature-desc">Hear every cry clearly. Choose custom alert sounds, loop tones, or listen quietly in the background.</p>
+                    <p class="feature-desc">Listen to nursery audio in the background, choose an alert sound or repeat the alert tone.</p>
                 </div>
 
                 <!-- Feature 4 -->
@@ -248,7 +292,7 @@
                         </svg>
                     </div>
                     <h3 class="feature-title">Front or Back Camera</h3>
-                    <p class="feature-desc">Switch seamlessly between front and rear cameras depending on how your phone is mounted on the crib stand.</p>
+                    <p class="feature-desc">Switch between the front and rear cameras or zoom in to frame the crib from across the room.</p>
                 </div>
             </div>
         </div>
@@ -257,21 +301,22 @@
     <!-- How It Works Steps -->
     <section class="features" style="background: rgba(0,0,0,0.2);">
         <div class="container">
-            <h2 class="reveal" style="text-align: center; margin-bottom: 40px;">Setup in Seconds</h2>
+            <h2 class="reveal" style="text-align: center; margin-bottom: 40px;">Set Up Your Nursery Camera</h2>
             <div class="features-grid reveal reveal-stagger">
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">1</span> Download</h3>
-                    <p class="feature-desc">Install <strong>Pro Wifi Camera Remote</strong> on two Android devices
-                        (Phone/Tablet).</p>
+                    <h3 class="feature-title"><span class="step-number">1</span> Connect Both Phones</h3>
+                    <p class="feature-desc">Connect both Android phones to the same Wi-Fi network.
+                        Install <strong>Pro Wifi Camera Remote</strong> on each one.</p>
                 </div>
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">2</span> Assign Roles</h3>
-                    <p class="feature-desc">Set one device as <strong>Camera</strong> (place it near your Baby) and the
-                        other as <strong>Monitor</strong>.</p>
+                    <h3 class="feature-title"><span class="step-number">2</span> Position the Camera</h3>
+                    <p class="feature-desc">Select <strong>Camera Mode</strong> and use a stable stand across the room.
+                        Keep the phone and its entire cord out of reach and at least 3&nbsp;feet from the crib.</p>
                 </div>
                 <div class="feature-card">
-                    <h3 class="feature-title"><span class="step-number">3</span> Connect</h3>
-                    <p class="feature-desc">They automatically find each other over Wi-Fi. No account needed.</p>
+                    <h3 class="feature-title"><span class="step-number">3</span> Test the Feed</h3>
+                    <p class="feature-desc">Open <strong>Monitor Mode</strong> on your other phone and select the nursery
+                        camera. Check the picture and sound from the room where you plan to use the monitor.</p>
                 </div>
             </div>
         </div>
@@ -289,11 +334,13 @@
             </div>
 
             <div class="faq-item reveal">
-                <h3 class="faq-question">Can I run it all night?</h3>
-                <p class="faq-answer">Yes, absolutely. We recommend keeping both devices plugged into power for
-                    overnight monitoring—built-in <strong>Camera Health HUD &amp; Device Health Guard</strong> even
-                    alert you if the charger disconnects or battery drops low, and automatically throttle FPS if the
-                    camera warms up.</p>
+                <h3 class="faq-question">What should I check before using the monitor overnight?</h3>
+                <p class="faq-answer">Check the live picture, sound and power before bedtime. If you plug in either phone, keep the phone and the full length of its cord at least 3 feet from the crib and out of your child's reach. The feed can stop if power or Wi-Fi fails. Continue checking on your baby in person.</p>
+            </div>
+
+            <div class="faq-item reveal">
+                <h3 class="faq-question">What does the temperature on the monitor mean?</h3>
+                <p class="faq-answer">The 34°C reading in the example shows the camera phone's battery temperature. The app does not measure your baby's temperature or the room temperature.</p>
             </div>
 
             <div class="faq-item reveal">
@@ -304,11 +351,10 @@
             </div>
 
             <div class="faq-item reveal">
-                <h3 class="faq-question">Need longer USB cables or AC Battery Charger?</h3>
-                <p class="faq-answer">To keep your camera running 24/7, you may need a long power cable or a reliable
-                    adapter. Visit our <a href="accessories.html"
-                        style="color: #4cc9f0; text-decoration: none;">Accessories Page</a> for recommendations.
-                </p>
+                <h3 class="faq-question">What if the charging cable won't reach the outlet?</h3>
+                <p class="faq-answer">Choose another spot where you can keep the phone and cable out of reach and
+                    at least 3 feet from the crib. Check the full cable path, including any slack, as your child grows.
+                    See our <a class="feature-guide-link" href="accessories.html">charger and stand options</a>.</p>
             </div>
 
         </div>
@@ -443,6 +489,19 @@
                     </div>
                     <h3 class="feature-title">Laser & CNC Monitor</h3>
                     <p class="feature-desc">Sub-second low-latency oversight for laser cutters and CNC routers.</p>
+                </a>
+
+                <!-- Solo Work & Trades -->
+                <a href="solo-work-monitor.html" class="feature-card">
+                    <div class="icon-glass icon-purple">
+                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Solo Work &amp; Trades</h3>
+                    <p class="feature-desc">Virtual second set of eyes to check gauges, breakers, or alignment.</p>
                 </a>
 
             </div>

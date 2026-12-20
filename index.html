@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#100b20">
+    <meta name="theme-color" content="#0c0c14">
     <meta name="color-scheme" content="dark">
     <meta name="google-site-verification" content="google63801b77e053c16e" />
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -19,13 +19,6 @@
     <link rel="preload" as="font" href="fonts/inter-v13-latin-regular.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="fonts/inter-v13-latin-600.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="fonts/inter-v13-latin-700.woff2" type="font/woff2" crossorigin>
-
-    <!-- Progressive Enhancement Fallback for Animations -->
-    <noscript>
-        <style>
-            .reveal { opacity: 1 !important; transform: none !important; }
-        </style>
-    </noscript>
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -57,6 +50,9 @@
     <meta property="og:description"
         content="Turn your old Android phone into a secure, local Wi-Fi camera with Camera Health HUD, thermal Device Health Guard, 6-digit Pairing PIN, and interactive motion zones. $1.99 one-time, no cloud.">
     <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <meta property="og:image:alt" content="A phone above a 3D printer streams video to a second phone and a laptop over local Wi-Fi.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -65,6 +61,7 @@
     <meta name="twitter:description"
         content="Turn your old Android phone into a secure, local Wi-Fi camera with Camera Health HUD, thermal Device Health Guard, 6-digit Pairing PIN, and interactive motion zones. $1.99 one-time, no cloud.">
     <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
+    <meta name="twitter:image:alt" content="A phone above a 3D printer streams video to a second phone and a laptop over local Wi-Fi.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <!-- Custom CSS -->
@@ -93,44 +90,89 @@
     </nav>
     <main id="main-content">
     <!-- Hero Section -->
-    <header>
-        <div class="container hero-content">
-            <h1 class="hero-title">
-                <span class="color-wave">Turn your older smartphones into a</span> <br>
-                <span class="color-wave">Remote Camera System</span>
-            </h1>
-            <div class="hero-slogan gradient-text">
-                Monitor What Matters To You
+    <header class="home-hero">
+        <div class="container home-layout">
+            <div class="home-intro">
+                <p class="platform-label">
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M1 18a11 11 0 0 1 22 0H1Z"/>
+                        <path d="m7 9-2-4m12 4 2-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        <g fill="var(--bg-color)"><circle cx="7" cy="14" r="1.1"/><circle cx="17" cy="14" r="1.1"/></g>
+                    </svg>
+                    Android 12+ <span class="platform-price">Pay $1.99 once</span>
+                </p>
+                <h1>Turn your old phone into a <span class="gradient-text">Wi-Fi camera.</span></h1>
+                <p class="hero-subtitle">
+                    Stream live video and audio to another phone or a web browser. No cloud, no subscription.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
+                        class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 2.2v19.6l9.8-9.8zM4.5 1.6l9.4 9.3 2.8-2.8L6 1.9a2 2 0 0 0-1.5-.3ZM15 12l3-3 3.1 1.8a1.4 1.4 0 0 1 0 2.4L18 15zm-1.1 1.1-9.4 9.3a2 2 0 0 0 1.5-.3l10.7-6.2z"/>
+                        </svg>
+                        Get it on Google Play
+                    </a>
+                    <button type="button" id="openFeatureModalBtn" class="btn btn-secondary" command="show-modal" commandfor="featureModal">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="10"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-linejoin="round"/>
+                        </svg>
+                        How it works
+                    </button>
+                </div>
             </div>
-            <p class="hero-subtitle">
-                100% private, real-time monitoring on your local Wi-Fi. No internet. No cloud.
-            </p>
-            <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
-                class="btn btn-primary btn-wave" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
-            <ul class="hero-badges" role="list" aria-label="Key product highlights">
-                <li class="hero-badge">🔒 100% Local Network</li>
-                <li class="hero-badge">💎 $1.99 One-Time</li>
-                <li class="hero-badge">🛡️ Health HUD &amp; PIN Lock</li>
-                <li class="hero-badge">🤖 Android 12+</li>
-            </ul>
-            <div class="hero-secondary-link">
-                <button type="button" id="openFeatureModalBtn" class="feature-guide-link" command="show-modal" commandfor="featureModal">
-                    How it works overview →
-                </button>
-                <button type="button" id="openEcosystemModalBtn" class="feature-guide-link" command="show-modal" commandfor="ecosystemModal">
-                    Multi-device support →
-                </button>
-            </div>
+            <figure class="use-case-showcase">
+                <a href="images/screenshots/workshop-use-case.png" class="workshop-preview" aria-label="Enlarge workshop preview">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
+                        <img src="images/screenshots/workshop-use-case.png" width="1200" height="675" fetchpriority="high"
+                            alt="A phone above a 3D printer streams video to a second phone and a laptop over local Wi-Fi.">
+                    </picture>
+                    <span class="preview-status" aria-hidden="true">Preview</span>
+                    <span class="preview-signal" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.01"/></svg>
+                        <svg width="26" height="20" viewBox="0 0 28 20"><rect x="1" y="4" width="22" height="12" rx="3"/><path d="M26 9v2"/><rect x="4" y="7" width="14" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="preview-caption" aria-hidden="true">Workshop</span>
+                    <svg class="preview-expand" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
+                        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>
+                    </svg>
+                </a>
+            </figure>
         </div>
     </header>
 
+    <ul class="container highlights" role="list" aria-label="Key product highlights">
+        <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></svg>
+            <div><strong>Private by design</strong>Video stays local</div>
+        </li>
+        <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.01"/></svg>
+            <div><strong>Works offline</strong>Local Wi-Fi or hotspot</div>
+        </li>
+        <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="15" y="9" width="7" height="13" rx="1.5"/><path d="M11 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2M9 17v4m-3 0h6m6.5-2h.01"/></svg>
+            <div>
+                <button type="button" id="openEcosystemModalBtn" command="show-modal" commandfor="ecosystemModal">
+                    Device support <span aria-hidden="true">↗</span>
+                </button>
+                Android and the web
+            </div>
+        </li>
+        <li>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l9 9a2 2 0 0 1 0 3l-6 6a2 2 0 0 1-3 0l-9-9Z"/><circle cx="8" cy="8" r="1.4"/></svg>
+            <div><strong>One-time purchase</strong>$1.99 for all features</div>
+        </li>
+    </ul>
+
     <!-- What's New in v1.2.2 -->
-    <section class="whats-new-section">
+    <section class="whats-new-section" id="features">
         <div class="container">
             <div class="section-header reveal">
-                <span class="version-badge">✨ New in v1.2.2</span>
                 <h2>Latest Features</h2>
-                <p style="color: var(--text-muted); margin-top: 10px;">Built for reliable 24/7 local monitoring with active device protection and hardened security</p>
+                <span class="version-badge">v1.2.2</span>
+                <a href="whats-new.html" class="feature-guide-link">View changelog <span aria-hidden="true">→</span></a>
             </div>
             <div class="new-features-grid reveal reveal-stagger">
                 <div class="new-feature-item">
@@ -142,7 +184,7 @@
                     </div>
                     <div>
                         <h3>Camera Health HUD</h3>
-                        <p>Monitor live battery %, charging state, temperature (°C/°F), Wi-Fi signal (dBm), free storage, and stream FPS/bitrate on Android or Web — with a 30-minute temperature chart and Smart Auto-Hide.</p>
+                        <p>Check battery, temperature, Wi-Fi signal, storage and frame rate while you watch.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -154,7 +196,7 @@
                     </div>
                     <div>
                         <h3>Device Health Guard</h3>
-                        <p>Protects unattended 24/7 phones with automatic thermal FPS throttling (10 FPS / 2 FPS + torch shutoff), charger-unplugged &amp; low-battery alerts, and opt-in circular storage pruning.</p>
+                        <p>Get power alerts and let the camera lower its frame rate when the phone heats up.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -166,8 +208,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>6-Digit Pairing PIN &amp; Lockout</h3>
-                        <p>Optional 6-digit PIN with per-client brute-force rate limiting protects Monitor streams, Web Browser sessions, and opt-in Remote Start across your local network.</p>
+                        <h3>6-Digit Pairing PIN</h3>
+                        <p>Add a PIN for monitors, browsers and remote starts. Repeated failed attempts trigger a lockout.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -179,8 +221,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Interactive Motion Zone Editor</h3>
-                        <p>Drag and resize a live 16:9 visual detection zone with quick presets (Full, Center, Top, Bottom), edge sliders, rotation-aware accuracy, and instant remote sync.</p>
+                        <h3>Motion Zone Editor</h3>
+                        <p>Drag or resize the detection zone to get alerts for movement in the area you choose.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -191,8 +233,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Custom Save Folders (SAF)</h3>
-                        <p>Pick any custom storage folder via Android's Storage Access Framework for photos, recordings, and circular pruning — on either the camera or monitor device.</p>
+                        <h3>Custom Save Folders</h3>
+                        <p>Choose where to save photos and recordings on either phone. Set older files to clear automatically.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -207,8 +249,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Full-Control Web Browser PWA</h3>
-                        <p>Watch and control zoom, flashlight, front/back lens, black screen, alerts, capture, and recording from any browser — now with live Health HUD, PIN unlock, and CSWSH protection.</p>
+                        <h3>Browser Controls</h3>
+                        <p>Switch lenses, adjust zoom, turn on the flashlight or start recording from your browser.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -221,8 +263,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Material You &amp; Native Orientation</h3>
-                        <p>Android 12+ dynamic wallpaper colors alongside Cyber, Ocean, OLED, and 3 custom accent themes, polished Light &amp; Dark surfaces, and native auto-rotate / foldable support.</p>
+                        <h3>Themes and Rotation</h3>
+                        <p>Match your Android wallpaper, pick a custom theme or rotate the view on phones and foldables.</p>
                     </div>
                 </div>
                 <div class="new-feature-item">
@@ -234,14 +276,11 @@
                         </svg>
                     </div>
                     <div>
-                        <h3>Zero-Permission Monitor Mode</h3>
-                        <p>Monitor-only devices require zero runtime permissions to view and control cameras, while Camera Mode degrades gracefully without microphone or notification access.</p>
+                        <h3>Monitor Mode</h3>
+                        <p>Watch and control a camera without granting camera or microphone access on the viewing device.</p>
                     </div>
                 </div>
             </div>
-            <p style="text-align: center; margin-top: 30px;">
-                <a href="whats-new.html" class="feature-guide-link">See full v1.2.2 changelog →</a>
-            </p>
         </div>
     </section>
 
@@ -249,15 +288,7 @@
     <section class="screenshot-carousel">
         <div class="container">
             <h2 class="reveal">See the App in Action</h2>
-            <p class="section-subtitle reveal">A spare Android phone streams over local Wi-Fi to your monitor phone and desktop browser—swipe below to inspect every v1.2.2 screen</p>
-
-            <figure class="use-case-showcase reveal">
-                <picture>
-                    <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
-                    <img src="images/screenshots/workshop-use-case.png" alt="Repurposed Android smartphone mounted on a gooseneck clamp monitoring a 3D printer in Black Screen Mode while streaming live over local Wi-Fi to a foreground Android monitor phone and a laptop browser" width="1200" height="675" loading="lazy">
-                </picture>
-                <figcaption><strong>Multi-Device Local Monitoring:</strong> Camera phone in Black Screen Mode streaming live over local Wi-Fi to both an Android Monitor and a desktop Web Browser PWA—zero cloud, zero monthly fees.</figcaption>
-            </figure>
+            <p class="section-subtitle reveal">Explore camera controls, motion alerts and device health. Select a screenshot to enlarge it.</p>
 
             <div class="carousel-wrapper">
                 <button type="button" class="carousel-nav prev" aria-label="Previous slide">&#10094;</button>
@@ -268,7 +299,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Start Up Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/app-startup.webp">
-                                <img src="images/screenshots/app-startup.png" alt="App Start Up Screen showing Version 1.2.2" width="280" height="622" loading="lazy">
+                                <img src="images/screenshots/app-startup.png" alt="App Start Up Screen showing Version 1.2.2" width="720" height="1600" loading="lazy">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -282,7 +313,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Home Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/home-screen.webp">
-                                <img src="images/screenshots/home-screen.png" alt="Home Screen in Dark Ocean Theme" width="280" height="622" loading="lazy">
+                                <img src="images/screenshots/home-screen.png" alt="Home Screen in Dark Ocean Theme" width="720" height="1600" loading="lazy">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -296,7 +327,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Monitor Screen with Camera Health HUD screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/monitor-screen.webp">
-                                <img src="images/screenshots/monitor-screen.png" alt="Monitor Screen showing live 3D printer stream and Camera Health HUD pill" width="280" height="622" loading="lazy">
+                                <img src="images/screenshots/monitor-screen.png" alt="Monitor Screen showing live 3D printer stream and Camera Health HUD pill" width="720" height="1600" loading="lazy">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -310,12 +341,12 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Camera Mode screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/camera-mode.webp">
-                                <img src="images/screenshots/camera-mode.png" alt="Camera Mode showing local web URL, App Stream Port 8889, and active 6-digit PIN" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/camera-mode.png" alt="Camera Mode showing local web URL, App Stream Port 8889, and active 6-digit PIN" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
                             <h3>Camera Mode <span class="feature-badge-new">v1.2.2</span></h3>
-                            <p>Displays web URL, port 8889 &amp; Pairing PIN</p>
+                            <p>Displays web URL (:8080), App Stream port 8889 &amp; PIN</p>
                         </div>
                     </div>
 
@@ -324,7 +355,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Interactive Motion Zone Editor screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/motion-detection.webp">
-                                <img src="images/screenshots/motion-detection.png" alt="Interactive 16:9 Motion Zone Editor" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/motion-detection.png" alt="Interactive 16:9 Motion Zone Editor" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -338,7 +369,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Device Health Guard screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/device-health-guard.webp">
-                                <img src="images/screenshots/device-health-guard.png" alt="Device Health Guard Thermal and Power Protection Settings" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/device-health-guard.png" alt="Device Health Guard Thermal and Power Protection Settings" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -352,7 +383,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Security and 6-Digit Pairing PIN Settings screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/security-pin-settings.webp">
-                                <img src="images/screenshots/security-pin-settings.png" alt="Security and Remote Access with 6-Digit Pairing PIN" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/security-pin-settings.png" alt="Security and Remote Access with 6-Digit Pairing PIN" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -366,7 +397,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Settings and Themes screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/app-settings.webp">
-                                <img src="images/screenshots/app-settings.png" alt="App Settings with Custom Save Folder and Material You Themes" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/app-settings.png" alt="App Settings with Custom Save Folder and Material You Themes" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -380,7 +411,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Light Mode Home Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/light-mode-home.webp">
-                                <img src="images/screenshots/light-mode-home.png" alt="Light Mode Home Screen with Glass Surfaces" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/light-mode-home.png" alt="Light Mode Home Screen with Glass Surfaces" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -394,7 +425,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Local Alert Settings screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/custom-sound-picker.webp">
-                                <img src="images/screenshots/custom-sound-picker.png" alt="Local Alert Settings with Loop Sound and 5s to 300s duration presets" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/custom-sound-picker.png" alt="Local Alert Settings with Loop Sound and 5s to 300s duration presets" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -408,7 +439,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge App Menu screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/app-menu.webp">
-                                <img src="images/screenshots/app-menu.png" alt="App Navigation Drawer Menu" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/app-menu.png" alt="App Navigation Drawer Menu" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -422,7 +453,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Instructions Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/instructions-screen.webp">
-                                <img src="images/screenshots/instructions-screen.png" alt="App Setup and Usage Guide Screen" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/instructions-screen.png" alt="App Setup and Usage Guide Screen" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -436,7 +467,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Feature Definitions Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/feature-definitions.webp">
-                                <img src="images/screenshots/feature-definitions.png" alt="Feature Definitions including Camera Health HUD and Device Health Guard" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/feature-definitions.png" alt="Feature Definitions including Camera Health HUD and Device Health Guard" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -450,7 +481,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge About Screen screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/about-screen.webp">
-                                <img src="images/screenshots/about-screen.png" alt="About Screen showing Version 1.2.2" width="280" height="622" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/about-screen.png" alt="About Screen showing Version 1.2.2" width="720" height="1600" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -464,7 +495,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Desktop Web Browser PWA and Camera Health HUD screenshot">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/pc-browser.webp">
-                                <img src="images/screenshots/pc-browser.png" alt="Desktop Web Browser PWA showing live 3D printer stream and Camera Health HUD" width="600" height="355" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/pc-browser.png" alt="Desktop Web Browser PWA showing live 3D printer stream and Camera Health HUD" width="1200" height="710" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -478,7 +509,7 @@
                         <button type="button" class="carousel-zoom-btn" aria-label="Enlarge Real-World Workshop Setup showcase">
                             <picture>
                                 <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
-                                <img src="images/screenshots/workshop-use-case.png" alt="Multi-device workshop monitoring setup with camera phone, Android monitor phone, and laptop browser" width="600" height="338" loading="lazy" fetchpriority="low">
+                                <img src="images/screenshots/workshop-use-case.png" alt="Multi-device workshop monitoring setup with camera phone, Android monitor phone, and laptop browser" width="1200" height="675" loading="lazy" fetchpriority="low">
                             </picture>
                         </button>
                         <div class="slide-caption">
@@ -496,230 +527,154 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Why Choose Us?</h2>
-            <div class="features-grid reveal reveal-stagger">
-                <!-- Feature 1 -->
-                <div class="feature-card">
-                    <div class="icon-glass icon-cyan">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">100% Private</h3>
-                    <p class="feature-desc">
-                        No cloud servers. No account creation. Your video feed never leaves your local network.
-                    </p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="feature-card">
-                    <div class="icon-glass icon-pink">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Real-Time Streaming</h3>
-                    <p class="feature-desc">
-                        Low latency video and audio streaming between your devices for instant monitoring.
-                    </p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="feature-card">
-                    <div class="icon-glass icon-purple">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Wi-Fi & Hotspot Support</h3>
-                    <p class="feature-desc">
-                        Works on Wi-Fi or <strong>Mobile Hotspot</strong>. Perfect for travel or areas without internet.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
     <!-- Use Cases -->
 
     <section class="features" id="use-cases">
         <div class="container">
-            <h2 class="reveal" style="text-align: center; margin-bottom: 40px;">Community Use Cases</h2>
-            <div class="features-grid reveal reveal-stagger"
-                style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <h2 class="reveal">Community Use Cases</h2>
+            <div class="features-grid reveal reveal-stagger">
 
-                <a href="baby-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-pink">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Baby Monitoring</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/baby-monitor-use-case.webp">
+                        <img src="images/screenshots/baby-monitor-use-case.png" width="1671" height="941" loading="lazy" decoding="async"
+                            alt="A phone on a dresser and a handheld monitor both show a baby sleeping on their back in a bare white crib.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="baby-monitor.html" class="card-link">Baby Monitoring <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Secure, offline monitoring for your nursery.</p>
-                </a>
+                </article>
 
-                <a href="front-door-cam.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-purple">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Front Door Cam</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/front-door-use-case.webp">
+                        <img src="images/screenshots/front-door-use-case.png" width="1672" height="941" loading="lazy" decoding="async"
+                            alt="A phone on the windowsill and a handheld monitor both show a package on the front doormat.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="front-door-cam.html" class="card-link">Front Door Cam <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">See who is at the door without expensive subscriptions.</p>
-                </a>
+                </article>
 
-                <a href="pet-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-cyan">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Pet Watcher</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/pet-monitor-use-case.webp">
+                        <img src="images/screenshots/pet-monitor-use-case.png" width="1672" height="941" loading="lazy" decoding="async"
+                            alt="A phone on a stand and a handheld monitor both show a golden retriever resting on a teal dog bed beside an orange ball.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="pet-monitor.html" class="card-link">Pet Watcher <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Check on your pets while in another room.</p>
-                </a>
+                </article>
 
-                <a href="garage-security.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-pink">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="1" y="3" width="15" height="13"></rect>
-                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Garage Security</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/garage-security-use-case.webp">
+                        <img src="images/screenshots/garage-security-use-case.png" width="1671" height="941" loading="lazy" decoding="async"
+                            alt="A phone on a workbench and a handheld monitor both show a partly open garage door between an orange bike and a red tool chest.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="garage-security.html" class="card-link">Garage Security <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Monitor your garage or driveway using an old phone.</p>
-                </a>
+                </article>
 
-                <a href="3d-printer-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-purple">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                            <rect x="6" y="14" width="12" height="8"></rect>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">3D Print Monitoring</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
+                        <img src="images/screenshots/workshop-use-case.png" width="1200" height="675" loading="lazy" decoding="async"
+                            alt="Repurposed Android smartphone on a gooseneck clamp monitoring a 3D printer while streaming live over local Wi-Fi to a foreground phone and laptop.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="3d-printer-monitor.html" class="card-link">3D Print Monitoring <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Watch your prints remotely to catch failures early.</p>
-                </a>
+                </article>
 
-                <a href="home-lab-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-cyan">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Home Lab & Inspection</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/home-lab-use-case.webp">
+                        <img src="images/screenshots/home-lab-use-case.png" width="1672" height="941" loading="lazy" decoding="async"
+                            alt="Two phones show close-ups of the chip, silver pins and green LED on a circuit board held in a bench vise.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="home-lab-monitor.html" class="card-link">Home Lab &amp; Inspection <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Up-close inspection and recording for electronics or experiments.</p>
-                </a>
+                </article>
 
-                <a href="air-gapped-security.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-pink">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Air-Gapped Security</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/air-gapped-use-case.webp">
+                        <img src="images/screenshots/air-gapped-use-case.png" width="1671" height="941" loading="lazy" decoding="async"
+                            alt="A handheld monitor and a phone in a stand both show a closed safe. The Wi-Fi router beside them has an empty internet port.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="air-gapped-security.html" class="card-link">Air-Gapped Security <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Perfect for high-security areas where no internet connection is allowed.</p>
-                </a>
+                </article>
 
-                <a href="wildlife-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-purple">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
-                            <line x1="16" y1="8" x2="2" y2="22"></line>
-                            <line x1="17.5" y1="15" x2="9" y2="15"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Birds & Wildlife</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/wildlife-use-case.webp">
+                        <img src="images/screenshots/wildlife-use-case.png" width="1672" height="941" loading="lazy" decoding="async"
+                            alt="A handheld monitor and a phone on the windowsill both show a red cardinal perched on a wooden feeder outside.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="wildlife-monitor.html" class="card-link">Birds &amp; Wildlife <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Watch birds at the feeder or wildlife in action from a safe distance.</p>
-                </a>
+                </article>
 
-                <a href="rv-camper-security.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-cyan">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">RV & Camper Security</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/rv-camper-use-case.webp">
+                        <img src="images/screenshots/rv-camper-use-case.png" width="1672" height="941" loading="lazy" decoding="async"
+                            alt="A handheld monitor and a phone on a picnic table both show an orange bike parked beside a camper at a lakeside campsite.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="rv-camper-security.html" class="card-link">RV &amp; Camper Security <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Off-grid security and pet monitoring for trailers and campers.</p>
-                </a>
+                </article>
 
-                <a href="laser-cnc-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-pink">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="22" y1="12" x2="18" y2="12"></line>
-                            <line x1="6" y1="12" x2="2" y2="12"></line>
-                            <line x1="12" y1="6" x2="12" y2="2"></line>
-                            <line x1="12" y1="22" x2="12" y2="18"></line>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Laser & CNC Monitor</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/laser-cnc-use-case.webp">
+                        <img src="images/screenshots/laser-cnc-use-case.png" width="1671" height="941" loading="lazy" decoding="async"
+                            alt="A handheld monitor and a phone on a workbench both show a laser engraving mountains and pine trees on wood.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="laser-cnc-monitor.html" class="card-link">Laser &amp; CNC Monitor <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Sub-second low-latency oversight for laser cutters and CNC routers.</p>
-                </a>
+                </article>
 
-                <a href="solo-work-monitor.html" class="feature-card"
-                    style="border-color: rgba(255,255,255,0.05); text-decoration: none; display: block; transition: transform 0.3s ease, border-color 0.3s ease;">
-                    <div class="icon-glass icon-purple">
-                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Solo Work & Trades</h3>
+                <article class="feature-card use-case-card">
+                    <picture>
+                        <source type="image/webp" srcset="images/screenshots/solo-work-use-case.webp">
+                        <img src="images/screenshots/solo-work-use-case.png" width="1671" height="941" loading="lazy" decoding="async"
+                            alt="A pressure gauge on a copper pipe reads 2 bar. A phone in a stand and a handheld monitor show the same reading.">
+                    </picture>
+                    <h3 class="feature-title">
+                        <a href="solo-work-monitor.html" class="card-link">Solo Work &amp; Trades <span class="card-arrow" aria-hidden="true">→</span></a>
+                    </h3>
                     <p class="feature-desc">Virtual second set of eyes to check gauges, breakers, or alignment.</p>
-                </a>
+                </article>
 
             </div>
-            <p style="text-align: center; margin-top: 30px; color: var(--text-muted);">
+            <p class="use-cases-note">
                 <em>Have a unique use case? Let us know in your review!</em>
             </p>
         </div>
     </section>
 
     <!-- Technical Deep Dive -->
-    <section class="features" style="background: rgba(0,0,0,0.2);">
+    <section class="features technical-features">
         <div class="container">
             <h2 class="reveal" style="text-align: center; margin-bottom: 40px;">Under the Hood</h2>
             <div class="features-grid reveal reveal-stagger">
@@ -733,11 +688,11 @@
                             </path>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #4cc9f0;">Dual Zero-Config Discovery</h3>
+                    <h3 class="feature-title">Dual Zero-Config Discovery</h3>
                     <p class="feature-desc">
                         Powered by Android <strong>Network Service Discovery (NSD)</strong> plus an automatic
                         <strong>UDP Broadcast Fallback</strong> so devices discover each other reliably even on complex
-                        Wi-Fi routers — with manual IP &amp; port (<code>8889</code>) connection whenever you need it.
+                        Wi-Fi routers — with manual IP &amp; port (<code>8889</code>) connection in Monitor Mode whenever you need it.
                     </p>
                 </div>
                 <div class="feature-card">
@@ -747,7 +702,7 @@
                             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #f72585;">Hardened Local Server &amp; PWA</h3>
+                    <h3 class="feature-title">Hardened Local Server &amp; PWA</h3>
                     <p class="feature-desc">
                         Direct <strong>TCP Socket Streaming</strong> paired with an embedded <strong>Ktor WebSocket PWA</strong>.
                         Protected with optional 6-digit Pairing PIN + rate limiting, CSWSH <code>Origin</code> checks,
@@ -770,7 +725,7 @@
                             <line x1="1" y1="15" x2="4" y2="15"></line>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: var(--accent-purple-text);">Foreground Service &amp; Health Guard</h3>
+                    <h3 class="feature-title">Foreground Service &amp; Health Guard</h3>
                     <p class="feature-desc">
                         Android's <strong>Foreground Service</strong> keeps streaming while the screen is off or in Black
                         Screen Mode, while <strong>Device Health Guard</strong> actively throttles FPS on heat, alerts on
@@ -784,7 +739,7 @@
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #f72585;">Modern Android &amp; Backup Hygiene</h3>
+                    <h3 class="feature-title">Modern Android &amp; Backup Hygiene</h3>
                     <p class="feature-desc">
                         Built on <strong>CameraX &amp; Jetpack Compose</strong> targeting <strong>Android 17 (API 37)</strong>
                         with full <strong>16 KB page-size alignment</strong>, cloud backup opt-out (<code>allowBackup="false"</code>)
@@ -797,14 +752,13 @@
 
 
     <!-- Important Information / Specs -->
-    <section style="padding: 50px 0; border-bottom: 1px solid var(--glass-border);">
+    <section class="features setup-notes">
         <div class="container">
-            <div class="features-grid"
-                style="margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="features-grid">
 
                 <!-- Card 1: Technical Expectations -->
-                <div class="feature-card" style="background: rgba(16, 11, 32, 0.6);">
-                    <div class="icon-glass icon-pink" style="width: 40px; height: 40px; margin-bottom: 15px;">
+                <div class="feature-card">
+                    <div class="icon-glass icon-pink">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -814,17 +768,17 @@
                             <polyline points="10 9 9 9 8 9"></polyline>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #f72585; font-size: 1.25rem;">Technical Expectations</h3>
-                    <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted);">
-                        <li style="margin-bottom: 5px;"><strong>Android 12 (API 31)+</strong> required (targets API 37 with 16 KB page alignment).</li>
-                        <li style="margin-bottom: 5px;"><strong>USB Power</strong> recommended for 24/7 monitoring, backed by built-in <strong>Device Health Guard</strong> thermal &amp; power alerts.</li>
+                    <h3 class="feature-title">Technical Expectations</h3>
+                    <ul class="feature-list">
+                        <li><strong>Android 12 (API 31)+</strong> required (targets API 37 with 16 KB page alignment).</li>
+                        <li><strong>USB Power</strong> recommended for 24/7 monitoring, backed by built-in <strong>Device Health Guard</strong> thermal &amp; power alerts.</li>
                         <li><strong>Zero Permissions</strong> needed on Monitor-only devices.</li>
                     </ul>
                 </div>
 
                 <!-- Card 2: Use Considerations -->
-                <div class="feature-card" style="background: rgba(16, 11, 32, 0.6);">
-                    <div class="icon-glass icon-cyan" style="width: 40px; height: 40px; margin-bottom: 15px;">
+                <div class="feature-card">
+                    <div class="icon-glass icon-cyan">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
@@ -832,17 +786,17 @@
                             <line x1="12" y1="8" x2="12.01" y2="8"></line>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: #4cc9f0; font-size: 1.25rem;">Use Considerations</h3>
-                    <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted);">
-                        <li style="margin-bottom: 5px;">Performance depends on the number of connected devices/browsers.
+                    <h3 class="feature-title">Use Considerations</h3>
+                    <ul class="feature-list">
+                        <li>Performance depends on the number of connected devices/browsers.
                         </li>
                         <li>Wi-Fi/Hotspot bandwidth limitations may affect stream quality.</li>
                     </ul>
                 </div>
 
                 <!-- Card 3: Accessories -->
-                <div class="feature-card" style="background: rgba(16, 11, 32, 0.6);">
-                    <div class="icon-glass icon-purple" style="width: 40px; height: 40px; margin-bottom: 15px;">
+                <div class="feature-card">
+                    <div class="icon-glass icon-purple">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path
@@ -852,10 +806,10 @@
                             <line x1="12" y1="22.08" x2="12" y2="12"></line>
                         </svg>
                     </div>
-                    <h3 class="feature-title" style="color: var(--accent-purple-text); font-size: 1.25rem;">Accessories</h3>
-                    <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted);">
-                        <li style="margin-bottom: 5px;">3D Printed Mounting Accessories</li>
-                        <li style="margin-bottom: 5px;">USB Cables</li>
+                    <h3 class="feature-title">Accessories</h3>
+                    <ul class="feature-list">
+                        <li>3D Printed Mounting Accessories</li>
+                        <li>USB Cables</li>
                         <li>AC Adapters</li>
                     </ul>
                     <div style="margin-top: 20px; text-align: center;">
@@ -888,60 +842,86 @@
     </footer>
 
     <!-- Modal for Remote Camera System Overview -->
-    <dialog id="featureModal" class="modal" closedby="any" aria-labelledby="featureModalTitle">
-        <div class="modal-content">
-            <form method="dialog">
-                <button type="submit" class="close-btn" id="closeFeatureModalBtn" aria-label="Close feature overview modal" autofocus>&times;</button>
+    <dialog id="featureModal" class="modal modal-showcase" closedby="any" aria-labelledby="featureModalTitle">
+        <div class="modal-header-bar">
+            <div class="modal-heading-group">
+                <p class="modal-eyebrow"><span class="modal-eyebrow-dot" aria-hidden="true"></span>Local Wi-Fi Workflow</p>
+                <h2 class="modal-main-title" id="featureModalTitle">How it works</h2>
+                <p class="modal-subtitle">Connect both devices to the same Wi-Fi network or mobile hotspot — no cloud, no account, no internet required.</p>
+            </div>
+            <form method="dialog" class="modal-close-form">
+                <button type="submit" class="close-btn" id="closeFeatureModalBtn" aria-label="Close feature overview modal" autofocus>
+                    <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </form>
+        </div>
 
-            <!-- Modal Header -->
-            <div class="modal-header">
-                <div class="modal-header-text">
-                    <h2 class="modal-main-title" id="featureModalTitle">Remote Camera System</h2>
-                    <p class="modal-subtitle">Turn any Android device into a secure security camera.</p>
-                </div>
-            </div>
-
-            <!-- Visual Workflow Area -->
+        <div class="modal-body">
             <div class="workflow-container">
-                <div class="workflow-device" id="device-a">
-                    <div class="device-label">Device A: Camera Mode</div>
-                    <div class="device-tagline">Place your old phone where you need to see.</div>
-                    <div class="device-frame">
-                        <div class="camera-preview-label">Camera Preview</div>
-                        <img src="images/3d-printer-icon.svg" width="120" height="120"
-                            style="width: 50%; height: auto; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
-                        <!-- Placeholder for visual representation of printer -->
+                <article class="workflow-step-card">
+                    <div class="workflow-media">
+                        <picture>
+                            <source type="image/webp" srcset="images/screenshots/workshop-use-case.webp">
+                            <img src="images/screenshots/workshop-use-case.png" width="1200" height="675" loading="lazy" decoding="async"
+                                alt="A spare Android phone mounted above a 3D printer streaming over local Wi-Fi to a handheld phone and laptop.">
+                        </picture>
                     </div>
+                    <div class="workflow-step-body">
+                        <span class="eco-badge eco-badge-purple workflow-step-tag">Step 01 · Camera</span>
+                        <h3>Set up the camera phone</h3>
+                        <p>Open <strong>Camera Mode</strong> on your spare Android 12+ phone and aim it at what you want to watch. Enable <strong>Black Screen Mode</strong> and an optional <strong>6-digit Pairing PIN</strong> for 24/7 operation.</p>
+                        <ul class="modal-chip-row" aria-label="Camera setup details">
+                            <li>Auto-discovery (NSD + UDP)</li>
+                            <li>TCP <code>8889</code> · Web <code>:8080</code></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="workflow-bridge" aria-hidden="true">
+                    <span class="workflow-bridge-line"></span>
+                    <span class="workflow-bridge-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                        <span>LAN</span>
+                    </span>
+                    <span class="workflow-bridge-line"></span>
                 </div>
 
-                <div class="workflow-connector">
-                    <img src="images/wifi-custom-icon.svg" width="60" height="60" alt="Secure Network" class="wifi-icon">
-                    <div class="connector-text">
-                        <strong>Secure Local Network</strong><br>
-                        <small>Direct connection. No internet required.</small>
+                <article class="workflow-step-card">
+                    <div class="workflow-media workflow-media-browser">
+                        <picture>
+                            <source type="image/webp" srcset="images/screenshots/pc-browser.webp">
+                            <img src="images/screenshots/pc-browser.png" width="1200" height="710" loading="lazy" decoding="async"
+                                alt="Live 3D printer video stream with remote capture, recording, zoom controls, and Camera Health HUD showing battery, temperature, storage, and frame rate.">
+                        </picture>
                     </div>
-                </div>
-
-                <div class="workflow-device" id="device-b">
-                    <div class="device-label">Device B: Monitor Mode</div>
-                    <div class="device-tagline">Watch live from anywhere in your home.</div>
-                    <div class="device-frame">
-                        <img src="images/3d-printer-icon.svg" width="120" height="120"
-                            style="width: 50%; height: auto; opacity: 0.2; position: absolute; top: 25%; left: 25%;" alt="">
-                        <div class="monitor-controls">
-                            <span class="control-dot"></span>
-                            <span class="control-dot red"></span>
-                            <span class="control-dot"></span>
-                        </div>
+                    <div class="workflow-step-body">
+                        <span class="eco-badge eco-badge-cyan workflow-step-tag">Step 02 · Monitor or Web</span>
+                        <h3>Watch &amp; control live</h3>
+                        <p>Open <strong>Monitor Mode</strong> on another Android phone (zero permissions needed) or visit the local <code>:8080</code> address in any laptop, tablet, or mobile browser. Enter your Pairing PIN if enabled.</p>
+                        <ul class="modal-chip-row" aria-label="Viewer capabilities">
+                            <li>Sub-second LAN feed</li>
+                            <li>Live Camera Health HUD</li>
+                        </ul>
                     </div>
-                </div>
+                </article>
             </div>
 
-            <!-- Features Icons Grid -->
+            <!-- Key Capabilities Grid -->
+            <div class="modal-section-divider">
+                <h3 class="modal-section-label">Built-in remote controls &amp; safeguards</h3>
+            </div>
             <div class="modal-features-grid">
                 <div class="m-feature">
-                    <span class="m-feature-icon">
+                    <span class="m-feature-icon icon-bg-purple">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"></circle>
@@ -951,12 +931,12 @@
                         </svg>
                     </span>
                     <div>
-                        <strong>Remote Zoom</strong><br>
-                        <small>Use the synchronized zoom slider from Monitor or Web PWA for a closer look.</small>
+                        <h4>Remote Camera Controls</h4>
+                        <p>Zoom smoothly, switch front/back lenses, toggle the flashlight, or trigger custom alerts from either viewer.</p>
                     </div>
                 </div>
                 <div class="m-feature">
-                    <span class="m-feature-icon">
+                    <span class="m-feature-icon icon-bg-cyan">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
@@ -970,115 +950,203 @@
                         </svg>
                     </span>
                     <div>
-                        <strong>Video Recording &amp; Custom Folders</strong><br>
-                        <small>Record to Camera or Monitor in any custom SAF folder, with optional circular storage pruning.</small>
+                        <h4>Local Recording &amp; Motion Zones</h4>
+                        <p>Draw custom 16:9 detection zones and save clips straight to custom SAF folders with optional auto-pruning.</p>
                     </div>
                 </div>
                 <div class="m-feature">
-                    <span class="m-feature-icon">
+                    <span class="m-feature-icon icon-bg-pink">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                     </span>
                     <div>
-                        <strong>Health HUD &amp; Pairing PIN</strong><br>
-                        <small>Live battery, temp, signal &amp; FPS HUD plus optional 6-digit PIN security.</small>
+                        <h4>Camera Health HUD &amp; Guard</h4>
+                        <p>Track battery, temperature, Wi-Fi signal, and FPS live — with automatic thermal throttling and power-loss alerts.</p>
                     </div>
                 </div>
                 <div class="m-feature">
-                    <span class="m-feature-icon">
+                    <span class="m-feature-icon icon-bg-cyan">
                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="2" y1="12" x2="22" y2="12"></line>
-                            <path
-                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                            </path>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                         </svg>
                     </span>
                     <div>
-                        <strong>Full-Control Browser PWA</strong><br>
-                        <small>Watch &amp; control the feed from any laptop or tablet on your local network.</small>
+                        <h4>Zero-Install Web PWA</h4>
+                        <p>Open the camera’s local <code>:8080</code> URL on any desktop, tablet, or iOS browser with no app required.</p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Modal Footer -->
-            <div class="modal-footer">
-                <h2 class="footer-slogan">Monitor What Matters.</h2>
-                <p class="footer-tags">Simple, Private, and Multi Device Friendly</p>
-                <div class="steps-guide">
-                    <strong>Step 1:</strong> Select 'Camera Mode' on your first device.
-                    <strong>Step 2:</strong> Select 'Monitor Mode' on your second device.
-                    <strong>Step 3:</strong> Connect and view live HD video instantly.
-                </div>
+        <div class="modal-footer-bar">
+            <p class="modal-footer-note">100% Local Wi-Fi · Android 12+ · $1.99 one-time purchase</p>
+            <div class="modal-footer-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
+                    class="btn btn-primary modal-cta-btn" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+                <form method="dialog">
+                    <button type="submit" class="btn btn-secondary modal-cta-btn">Done</button>
+                </form>
             </div>
         </div>
     </dialog>
 
     <!-- Modal for Multi-Device Ecosystem -->
-    <dialog id="ecosystemModal" class="modal" closedby="any" aria-labelledby="ecosystemModalTitle">
-        <div class="modal-content">
-            <form method="dialog">
-                <button type="submit" class="close-btn" id="closeEcosystemModalBtn" aria-label="Close multi-device ecosystem modal" autofocus>&times;</button>
+    <dialog id="ecosystemModal" class="modal modal-showcase" closedby="any" aria-labelledby="ecosystemModalTitle">
+        <div class="modal-header-bar">
+            <div class="modal-heading-group">
+                <p class="modal-eyebrow"><span class="modal-eyebrow-dot modal-eyebrow-dot-cyan" aria-hidden="true"></span>Multi-Device Ecosystem</p>
+                <h2 class="modal-main-title" id="ecosystemModalTitle">Multi-device support</h2>
+                <p class="modal-subtitle">Stream one camera phone simultaneously to Android monitors and web browsers over the same local Wi-Fi or hotspot.</p>
+            </div>
+            <form method="dialog" class="modal-close-form">
+                <button type="submit" class="close-btn" id="closeEcosystemModalBtn" aria-label="Close multi-device ecosystem modal" autofocus>
+                    <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </form>
-            <div class="modal-header">
-                <h2 class="modal-main-title" id="ecosystemModalTitle">Multi-Device Ecosystem</h2>
-                <p class="modal-subtitle">Flexible monitoring solutions for every screen.</p>
-            </div>
+        </div>
 
-            <div class="modal-features-grid" style="grid-template-columns: 1fr; gap: 30px;">
-                <!-- System Architecture Image -->
-                <div style="width: 100%; margin-bottom: 10px;">
-                    <picture>
-                        <source type="image/webp" srcset="images/system_architecture.webp">
-                        <img src="images/system_architecture.jpg" alt="Multi-Device Ecosystem Architecture" width="1024" height="1024" loading="lazy"
-                            style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                    </picture>
+        <div class="modal-body">
+            <!-- Vector-Crisp Local Network Topology Diagram -->
+            <div class="eco-diagram" aria-label="Local network streaming architecture">
+                <div class="eco-node eco-node-source">
+                    <div class="eco-node-top">
+                        <span class="eco-node-icon icon-bg-purple" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <circle cx="12" cy="9" r="2.5"></circle>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </span>
+                        <span class="eco-badge eco-badge-purple">Camera Mode</span>
+                    </div>
+                    <h3>1 Spare Android Phone</h3>
+                    <p>Android 12+ device running the embedded local video server.</p>
+                    <ul class="modal-chip-row" aria-label="Camera server endpoints">
+                        <li>App TCP <code>8889</code></li>
+                        <li>Web PWA <code>:8080</code></li>
+                        <li>6-Digit PIN</li>
+                    </ul>
                 </div>
 
-                <!-- Share App Section -->
-                <div class="m-feature"
-                    style="background: rgba(123, 44, 191, 0.05); padding: 20px; border-radius: 15px; border: 1px dashed rgba(123, 44, 191, 0.3);">
-                    <span class="m-feature-icon" style="font-size: 2.5rem;" aria-hidden="true">📱</span>
-                    <div>
-                        <h3 style="margin-bottom: 10px; color: var(--accent-purple-text);">Share Application (Multi-Device)</h3>
-                        <p style="color: var(--text-muted); margin-bottom: 15px;">
-                            Transform as many devices as you need. Use the standalone <strong>"Share Application"</strong> screen
-                            to share via your local network or share the Google Play link (recommended when Google Play delivers
-                            App Bundle split APKs). <strong>(Share Application appears only on Google Play installs.)</strong>
-                        </p>
-                        <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted); font-size: 0.9rem;">
-                            <li><strong>Multi-Device Ready:</strong> Install on your compatible Android 12+ phones and tablets.</li>
-                            <li><strong>Full Control:</strong> Every installed device can act as a Camera or zero-permission Monitor.</li>
-                            <li><strong>No Extra Device Fees:</strong> One-time Play Store purchase with zero per-camera subscriptions.</li>
-                        </ul>
+                <div class="eco-bus" aria-hidden="true">
+                    <span class="eco-bus-line"></span>
+                    <div class="eco-bus-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                        <strong>Local Wi-Fi / Hotspot</strong>
+                        <span>Direct LAN · Zero Cloud</span>
+                    </div>
+                    <svg class="eco-bus-fork" width="28" height="148" viewBox="0 0 28 148" fill="none">
+                        <path d="M0 74 H14 V32 H28 M14 74 V116 H28" stroke="url(#ecoForkGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="ecoForkGrad" x1="0" y1="32" x2="28" y2="116" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#ff7ab7" stop-opacity="0.7"/>
+                                <stop offset="0.5" stop-color="#bb9bff" stop-opacity="0.7"/>
+                                <stop offset="1" stop-color="#4cc9f0" stop-opacity="0.75"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="eco-bus-line eco-bus-line-mobile"></span>
+                </div>
+
+                <div class="eco-viewers">
+                    <div class="eco-node eco-node-viewer">
+                        <div class="eco-node-top">
+                            <span class="eco-node-icon icon-bg-pink" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </span>
+                            <span class="eco-badge eco-badge-pink">Android Monitors</span>
+                        </div>
+                        <h3>Phones &amp; Tablets</h3>
+                        <p>Multiple Android 12+ viewers connect simultaneously via NSD auto-discovery or IP.</p>
+                    </div>
+
+                    <div class="eco-node eco-node-viewer">
+                        <div class="eco-node-top">
+                            <span class="eco-node-icon icon-bg-cyan" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </span>
+                            <span class="eco-badge eco-badge-cyan">Web Browsers</span>
+                        </div>
+                        <h3>Laptops, Desktops &amp; iOS</h3>
+                        <p>Open <code>&lt;camera-ip&gt;:8080</code> on Windows, macOS, Linux, iPhone, or iPad — nothing to install.</p>
                     </div>
                 </div>
-
-                <!-- Web Browser Section -->
-                <div class="m-feature"
-                    style="background: rgba(76, 201, 240, 0.05); padding: 20px; border-radius: 15px; border: 1px dashed rgba(76, 201, 240, 0.3);">
-                    <span class="m-feature-icon" style="font-size: 2.5rem;" aria-hidden="true">🌐</span>
-                    <div>
-                        <h3 style="margin-bottom: 10px; color: #4cc9f0;">View on Web Browser (PWA)</h3>
-                        <p style="color: var(--text-muted); margin-bottom: 15px;">
-                            Quick, full-control access without installing an app. Ideal for laptops, desktops, or tablets
-                            on the same Wi-Fi network.
-                        </p>
-                        <ul style="list-style: disc; margin-left: 20px; color: var(--text-muted); font-size: 0.9rem;">
-                            <li><strong>Zero Install:</strong> Open the local <code>:8080</code> address in any modern browser.</li>
-                            <li><strong>Full Controls &amp; Health HUD:</strong> Zoom, flashlight, front/back lens, black screen, alerts, capture/record, and live Camera Health HUD.</li>
-                            <li><strong>Hardened Security:</strong> Supports 6-digit Pairing PIN unlock, brute-force lockout, and CSWSH protection.</li>
-                        </ul>
-                    </div>
-                </div>
             </div>
 
-            <div class="modal-footer">
-                <p style="font-size: 0.9rem; color: #f72585; font-weight: bold;">Note: All features require devices to
-                    be on the same local Wi-Fi or Hotspot network.</p>
+            <!-- Structured Platform Cards -->
+            <div class="device-options">
+                <article class="eco-platform-card">
+                    <div class="eco-platform-head">
+                        <span class="m-feature-icon icon-bg-purple" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Android phones and tablets</h3>
+                            <p class="eco-platform-meta">Android 12+ · Camera or Monitor role</p>
+                        </div>
+                    </div>
+                    <ul class="eco-checklist">
+                        <li><strong>One-time purchase ($1.99)</strong> covers your compatible Android 12+ devices on your Google Play account — no per-camera subscriptions.</li>
+                        <li><strong>Zero-permission Monitor Mode</strong> lets viewing devices watch and control feeds without camera or microphone access.</li>
+                        <li><strong>Share Application included:</strong> share locally or send a Google Play link (use the Play link for split-APK installs).</li>
+                    </ul>
+                </article>
+
+                <article class="eco-platform-card">
+                    <div class="eco-platform-head">
+                        <span class="m-feature-icon icon-bg-cyan" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Web browsers (Local PWA)</h3>
+                            <p class="eco-platform-meta">Zero install · Port <code>:8080</code></p>
+                        </div>
+                    </div>
+                    <ul class="eco-checklist">
+                        <li><strong>Open from any browser:</strong> enter the local address shown in Camera Mode, including port <code>:8080</code>, and unlock with your <strong>6-digit Pairing PIN</strong> if enabled.</li>
+                        <li><strong>Full remote control deck:</strong> switch lenses, zoom, toggle flashlight or black screen, capture photos, record clips, and trigger alerts.</li>
+                        <li><strong>Live Camera Health HUD:</strong> monitor battery percentage, device temperature, Wi-Fi signal, storage, and FPS right in your tab.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+
+        <div class="modal-footer-bar">
+            <p class="modal-footer-note">Devices share one Wi-Fi router or hotspot · Viewer count scales with LAN bandwidth</p>
+            <div class="modal-footer-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
+                    class="btn btn-primary modal-cta-btn" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+                <form method="dialog">
+                    <button type="submit" class="btn btn-secondary modal-cta-btn">Done</button>
+                </form>
             </div>
         </div>
     </dialog>
@@ -1090,7 +1158,7 @@
                 <button type="submit" class="close-btn" id="closeLightboxBtn" aria-label="Close screenshot preview" autofocus>&times;</button>
             </form>
             <figure class="lightbox-figure">
-                <img id="lightboxImage" alt="Enlarged application screenshot" width="720" height="1600">
+                <img id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged application screenshot" width="720" height="1600">
                 <figcaption id="lightboxCaption"></figcaption>
             </figure>
         </div>

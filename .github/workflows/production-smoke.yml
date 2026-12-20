@@ -1,7 +1,10 @@
 name: Production Site Smoke Test
 
 on:
-  page_build:
+  workflow_run:
+    workflows: ["Site Security & Audit Suite"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +17,7 @@ concurrency:
 jobs:
   verify-production:
     name: Verify Deployed GitHub Pages Site
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
     runs-on: ubuntu-latest
 
     steps:
