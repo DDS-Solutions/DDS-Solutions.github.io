@@ -304,7 +304,7 @@ header:not(.home-hero):not(.mount-hero) {
 }
 
 .hero-title {
-    font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+    font-size: clamp(2.25rem, 1.25rem + 4vw, 4.5rem);
     margin-bottom: 20px;
     letter-spacing: -0.045em;
     line-height: 1.08;
@@ -402,7 +402,7 @@ header:not(.home-hero):not(.mount-hero) {
 }
 
 .home-intro h1 {
-    font-size: clamp(3.3rem, 5.35vw, 4.65rem);
+    font-size: clamp(3.3rem, 2.2rem + 3.2vw, 4.65rem);
     letter-spacing: -0.045em;
     line-height: 1.07;
 }
@@ -655,7 +655,7 @@ header:not(.home-hero):not(.mount-hero) {
     }
 
     .home-intro h1 {
-        font-size: clamp(2.6rem, 8vw, 4rem);
+        font-size: clamp(2.6rem, 1.5rem + 5vw, 4rem);
     }
 
     .home-intro .hero-subtitle {
@@ -763,18 +763,180 @@ header:not(.home-hero):not(.mount-hero) {
 
 #use-cases h2 {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 12px;
 }
 
-#use-cases .features-grid {
+.use-cases-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 36px;
+}
+
+#use-cases .features-grid,
+.use-cases-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 24px;
 }
 
+/* Balanced 2x2 layout for 4-card directory categories on tablet/desktop (prevents 3+1 orphan row) */
+@media (min-width: 48rem) {
+    .use-cases-grid--4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Slim homepage showcase: 3 top sales-probability cards stacked 1-column on mobile (<768px), 6 on tablet/desktop */
+@media (width < 48rem) {
+    #use-cases .home-use-cases-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #use-cases .home-use-cases-grid .use-case-card:nth-child(n + 4) {
+        display: none;
+    }
+}
+
+.use-cases-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+    text-align: center;
+}
+
+.use-cases-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-color: rgba(76, 184, 255, 0.55);
+    color: var(--text-color);
+}
+
+.use-cases-explore-btn:hover,
+.use-cases-explore-btn:focus-visible {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.12);
+}
+
+.use-cases-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #031322;
+    background: var(--accent-cyan);
+}
+
 .use-cases-note {
     text-align: center;
-    margin-top: 30px;
+    margin: 0;
+    max-width: 680px;
     color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+/* Dedicated Use Cases Directory (use-cases.html) */
+.use-case-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.use-case-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(76, 184, 255, 0.55);
+    background: rgba(14, 23, 38, 0.78);
+    color: var(--text-color);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.use-case-jump-pill span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: rgba(0, 229, 255, 0.16);
+    color: var(--accent-cyan);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.use-case-jump-pill:hover,
+.use-case-jump-pill:focus-visible {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.12);
+    color: var(--accent-cyan);
+}
+
+.use-case-directory-section {
+    padding: clamp(44px, 5vw, 72px) 0;
+    scroll-margin-top: 84px;
+}
+
+.use-case-directory-section--alt {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.use-case-category-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+}
+
+.use-case-category-header h2 {
+    margin-bottom: 8px;
+}
+
+.use-case-category-header p {
+    color: var(--text-muted);
+    max-width: 680px;
+}
+
+.use-case-category-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(76, 184, 255, 0.3);
+    background: rgba(76, 184, 255, 0.1);
+    color: var(--accent-blue-text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.use-cases-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
 }
 
 .technical-features {
@@ -824,6 +986,12 @@ a.feature-card:is(:hover, :focus-visible) {
 }
 
 .icon-lock,
+.icon-glass--sm {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+}
+
 .icon-cyan {
     color: var(--accent-cyan);
 }
@@ -839,7 +1007,7 @@ a.feature-card:is(:hover, :focus-visible) {
 }
 
 .feature-title {
-    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
     margin-bottom: 15px;
     letter-spacing: -0.01em;
 }
@@ -872,7 +1040,7 @@ a.feature-card:is(:hover, :focus-visible) {
 }
 
 .use-case-card .feature-title {
-    font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+    font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.3rem);
     line-height: 1.25;
     margin: 0;
     padding: 18px 20px 8px;
@@ -1017,6 +1185,11 @@ body > footer {
     color: var(--text-muted);
     border-top: 1px solid var(--glass-border);
     margin-top: 50px;
+}
+
+body > footer .footer-inner {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .footer-links {
@@ -2004,12 +2177,65 @@ dialog.lightbox-modal {
 }
 
 .comparison-card.bad {
-    border-left: 4px solid #ef233c;
+    border-left: 4px solid #ff4a62;
+}
+
+.comparison-card.bad h3 {
+    color: #ff4a62;
+    margin-bottom: 15px;
 }
 
 .comparison-card.good {
     border-left: 4px solid #4cc9f0;
     background: rgba(76, 201, 240, 0.05);
+}
+
+.comparison-card.good h3 {
+    color: #4cc9f0;
+    margin-bottom: 15px;
+}
+
+.comparison-card ul {
+    list-style: none;
+    color: var(--text-muted);
+}
+
+.comparison-card li + li {
+    margin-top: 10px;
+}
+
+.hero-cta {
+    margin-top: 30px;
+}
+
+.section-heading-centered {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading-compact {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.steps-section {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.faq-section {
+    padding: 60px 0;
+}
+
+.faq-container {
+    max-width: 800px;
+}
+
+.faq-heading {
+    margin-bottom: 30px;
+}
+
+.sibling-use-cases-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 
 .step-number {
@@ -2202,35 +2428,63 @@ dialog.lightbox-modal {
     border-radius: 0 10px 10px 0;
 }
 
+.safety-box--cyan {
+    border-left-color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.05);
+}
+
+.safety-box--cyber {
+    border-left-color: var(--accent-cyber-blue);
+    background: rgba(76, 184, 255, 0.05);
+}
+
+:where(p, li) code {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.88em;
+    background: rgba(56, 214, 255, 0.12);
+    border: 1px solid rgba(56, 214, 255, 0.22);
+    color: #ccf4ff;
+}
+
 .nursery-safety,
-.health-guidance {
+.health-guidance,
+.use-case-guidance {
     max-width: 960px;
     margin: 0 auto 64px;
 }
 
 .nursery-safety h2,
-.health-guidance h2 {
+.health-guidance h2,
+.use-case-guidance h2 {
     text-align: center;
 }
 
 .nursery-safety .safety-grid,
-.health-guidance .safety-grid {
+.health-guidance .safety-grid,
+.use-case-guidance .safety-grid {
     margin-top: 24px;
     gap: 20px;
 }
 
 .nursery-safety .safety-box,
-.health-guidance .safety-box {
+.health-guidance .safety-box,
+.use-case-guidance .safety-box {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .nursery-safety .feature-guide-link,
-.health-guidance .feature-guide-link {
+.health-guidance .feature-guide-link,
+.use-case-guidance .feature-guide-link {
     align-self: flex-start;
     margin-top: auto;
-    padding-block: 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 8px;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -2254,7 +2508,7 @@ dialog.lightbox-modal {
 .whats-new-section h2,
 .screenshot-carousel h2,
 .features h2 {
-    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
     letter-spacing: -0.035em;
 }
 
@@ -2564,7 +2818,7 @@ dialog.lightbox-modal {
 }
 
 .mounts-teaser-header h2 {
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    font-size: clamp(1.45rem, 1.15rem + 0.95vw, 2rem);
     letter-spacing: -0.03em;
     margin: 0;
 }
@@ -2689,7 +2943,7 @@ header.mount-hero {
 }
 
 .mount-section-header h2 {
-    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
     letter-spacing: -0.03em;
 }
 
@@ -3052,7 +3306,9 @@ header.mount-hero {
     .mount-select,
     .mount-clear-btn,
     .mount-reset-btn,
-    .mount-cat-chip {
+    .mount-cat-chip,
+    .use-case-jump-pill,
+    .use-cases-explore-btn {
         min-height: 52px;
     }
 }
@@ -3344,8 +3600,13 @@ header.mount-hero {
 
     .btn,
     .nav-cta,
+    .use-case-jump-pill,
+    .use-case-jump-pill span,
+    .use-case-category-count,
+    .use-cases-count-badge,
     .feature-card,
     .comparison-card,
+    .safety-box,
     .faq-item,
     .product-card,
     .cta-card,

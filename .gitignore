@@ -24,6 +24,9 @@ test-results/
 .fallow/
 _site/
 
+# Local 3D print & CAD workspaces (never publish to GitHub)
+/Anti-Glare Glass Shroud Tilt Mount/
+
 # OS generated files
 .DS_Store
 Thumbs.db

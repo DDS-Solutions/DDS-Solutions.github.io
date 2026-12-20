@@ -14,17 +14,25 @@ const PUBLIC_PAGES = [
     '/accessories.html',
     '/air-gapped-security.html',
     '/alfred-camera-alternative.html',
+    '/aquarium-terrarium-monitor.html',
     '/baby-monitor.html',
+    '/bbq-smoker-monitor.html',
+    '/elder-care-monitor.html',
+    '/form-check-monitor.html',
     '/front-door-cam.html',
     '/garage-security.html',
     '/home-lab-monitor.html',
     '/laser-cnc-monitor.html',
     '/personal-health.html',
     '/pet-monitor.html',
+    '/pole-inspection-camera.html',
     '/privacy.html',
     '/rv-camper-security.html',
+    '/self-haircut-viewfinder.html',
     '/solo-work-monitor.html',
     '/terms.html',
+    '/trailer-hitch-camera.html',
+    '/use-cases.html',
     '/whats-new.html',
     '/wildlife-monitor.html',
 ];
@@ -272,16 +280,109 @@ const USE_CASE_PHOTOS = [
     ['/laser-cnc-monitor.html', 'laser-cnc-use-case'],
     ['/solo-work-monitor.html', 'solo-work-use-case'],
     ['/personal-health.html', 'personal-health-use-case'],
+    ['/trailer-hitch-camera.html', 'trailer-hitch-use-case'],
+    ['/pole-inspection-camera.html', 'pole-inspection-use-case'],
+    ['/self-haircut-viewfinder.html', 'self-haircut-use-case'],
+    ['/elder-care-monitor.html', 'elder-care-use-case'],
+    ['/bbq-smoker-monitor.html', 'bbq-smoker-use-case'],
+    ['/form-check-monitor.html', 'form-check-use-case'],
+    ['/aquarium-terrarium-monitor.html', 'aquarium-terrarium-use-case'],
 ];
 
-test('homepage use-case cards load each matching WebP photo with PNG fallback and link to its guide', async ({ page }) => {
+const HOMEPAGE_TOP_USE_CASES = [
+    ['/baby-monitor.html', 'baby-monitor-use-case'],
+    ['/pet-monitor.html', 'pet-monitor-use-case'],
+    ['/front-door-cam.html', 'front-door-use-case'],
+    ['/trailer-hitch-camera.html', 'trailer-hitch-use-case'],
+    ['/3d-printer-monitor.html', 'workshop-use-case'],
+    ['/garage-security.html', 'garage-security-use-case'],
+];
+
+test('homepage shows top 6 use cases on desktop, top 3 on mobile, and Explore More opens the full 19-guide directory', async ({ page }) => {
+    // Desktop: 6 highest-conversion cards visible + Explore More CTA
+    await page.setViewportSize({ width: 1280, height: 812 });
     await page.goto('/');
     const cards = page.locator('#use-cases .use-case-card');
+    await expect(cards).toHaveCount(6);
+    await expect(page.locator('#use-cases .use-case-card:visible')).toHaveCount(6);
+
+    for (const [path, photo] of HOMEPAGE_TOP_USE_CASES) {
+        const href = path.slice(1);
+        const card = page.locator('#use-cases .use-case-card').filter({
+            has: page.locator(`a.card-link[href="${href}"]`),
+        });
+        await expect(card).toHaveCount(1);
+        await expect(card).toBeVisible();
+        const image = card.locator('picture img');
+        const base = `images/screenshots/${photo}`;
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+        await expect(image).toHaveAttribute('src', `${base}.png`);
+        await expect(image).toHaveAttribute('loading', 'lazy');
+        expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
+    }
+
+    // Mobile boundary (767px and 375px): slimmed to 3 stacked single-column cards; cards 4–6 hidden
+    for (const width of [767, 375]) {
+        await page.setViewportSize({ width, height: 812 });
+        await expect(page.locator('#use-cases .use-case-card:visible')).toHaveCount(3);
+        const cols = await page.locator('#use-cases .home-use-cases-grid').evaluate(
+            (el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length
+        );
+        expect(cols).toBe(1);
+        for (let i = 0; i < 3; i += 1) {
+            await expect(cards.nth(i)).toBeVisible();
+        }
+        for (let i = 3; i < 6; i += 1) {
+            await expect(cards.nth(i)).toBeHidden();
+        }
+    }
+
+    // Breakpoint 768px transitions cleanly to 6 visible cards
+    await page.setViewportSize({ width: 768, height: 812 });
+    await expect(page.locator('#use-cases .use-case-card:visible')).toHaveCount(6);
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    // Explore More Use Cases navigates cleanly to the full directory page
+    const exploreMore = page.locator('#use-cases a.use-cases-explore-btn');
+    await expect(exploreMore).toBeVisible();
+    await exploreMore.click();
+    await expect(page).toHaveURL(/\/use-cases\.html$/);
+    await expect(page.locator('.use-case-card')).toHaveCount(USE_CASE_PHOTOS.length);
+});
+
+test('use-cases directory loads all 19 WebP use-case photos and jump pills land cleanly below sticky nav', async ({ page }) => {
+    const jumpTargets = [
+        ['#home-security', '#cat-home-security'],
+        ['#vehicles-outdoor', '#cat-vehicles-outdoor'],
+        ['#workshop-trades', '#cat-workshop-trades'],
+        ['#personal-hobby', '#cat-personal-hobby'],
+    ];
+
+    for (const width of [375, 1280]) {
+        await page.setViewportSize({ width, height: 812 });
+        await page.goto('/use-cases.html');
+        await expect(page.locator('.use-case-directory-section h2')).toHaveCount(4);
+
+        for (const [href, headingSelector] of jumpTargets) {
+            await page.evaluate(() => window.scrollTo(0, 0));
+            const navHeight = await page.locator('nav.site-nav').evaluate((el) => el.getBoundingClientRect().height);
+            await page.locator(`.use-case-jump-nav a[href="${href}"]`).click();
+            await expect.poll(async () => {
+                const top = await page.locator(headingSelector).evaluate((el) => el.getBoundingClientRect().top);
+                return top >= navHeight - 2 && top < 400;
+            }).toBe(true);
+        }
+    }
+
+    await page.setViewportSize({ width: 1280, height: 812 });
+    await page.goto('/use-cases.html');
+    const cards = page.locator('.use-case-card');
     await expect(cards).toHaveCount(USE_CASE_PHOTOS.length);
 
     for (const [path, photo] of USE_CASE_PHOTOS) {
         const href = path.slice(1);
-        const card = page.locator('#use-cases .use-case-card').filter({
+        const card = page.locator('.use-case-card').filter({
             has: page.locator(`a.card-link[href="${href}"]`),
         });
         await expect(card).toHaveCount(1);
@@ -290,7 +391,6 @@ test('homepage use-case cards load each matching WebP photo with PNG fallback an
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
         await expect(image).toHaveAttribute('src', `${base}.png`);
-        await expect(image).toHaveAttribute('loading', 'lazy');
         expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
     }
 });
@@ -326,6 +426,26 @@ test('personal health guide exposes non-medical self-documentation notice and lo
     await expect(guidance).toContainText('6-digit Pairing PIN');
     await expect(guidance.getByRole('link', { name: /skin self-exam/i }))
         .toHaveAttribute('href', 'https://www.aad.org/public/diseases/skin-cancer/find/check-skin');
+});
+
+test('new use-case guides expose tailored safety, privacy, and 3D-mount cross-link guidance', async ({ page }) => {
+    const checks = [
+        ['/trailer-hitch-camera.html', 'Safe Hitching & Mounting Guidance', 'remove and stow the spare phone', '3d-mounts-tripod-magnetic.html'],
+        ['/pole-inspection-camera.html', 'Electrical Safety & 3/4"-5 ACME Pole Hardware', '10 feet', '3d-mounts-broom-pole.html'],
+        ['/self-haircut-viewfinder.html', 'Hands-Free Framing & Bathroom Privacy', '6-digit Pairing PIN', 'personal-health.html'],
+        ['/elder-care-monitor.html', 'Caregiver Safety, Dignity & Privacy Notice', 'not a certified medical device', 'privacy.html'],
+        ['/bbq-smoker-monitor.html', 'Heat Protection & Safe Grilling Guidance', 'Device Health Guard', '3d-mounts-clamp-pole.html'],
+        ['/form-check-monitor.html', 'Live Coaching Angles & Range Safety Tips', 'safely offset behind cover', '3d-mounts-tripod-magnetic.html'],
+        ['/aquarium-terrarium-monitor.html', 'Glare-Free Glass Viewing & Moisture Protection', 'Black Screen Mode', '3d-mounts-window.html'],
+    ];
+
+    for (const [path, regionName, expectedText, expectedHref] of checks) {
+        await page.goto(path);
+        const guidance = page.getByRole('region', { name: regionName });
+        await expect(guidance).toBeVisible();
+        await expect(guidance).toContainText(expectedText);
+        await expect(guidance.locator(`a[href="${expectedHref}"]`)).toHaveCount(1);
+    }
 });
 
 test('native screenshot lightbox opens from carousel button, renders WebP image, and restores focus', async ({ page }) => {
