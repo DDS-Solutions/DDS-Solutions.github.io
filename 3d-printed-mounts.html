@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080e18">
+    <meta name="color-scheme" content="dark">
+    <title>3D Printed Mounting Accessories (WIP) | Pro Wifi Camera Remote</title>
+    <meta name="description"
+        content="Work-in-progress directory of 3D-printable Android phone mounts for Pro Wifi Camera Remote: window, shelf, wall, broom extension pole (3/4&quot;-5 ACME thread), 3D printer rail, clamp, and tripod mounts filterable by Android phone size range.">
+    <link rel="canonical" href="https://dds-solutions.github.io/3d-printed-mounts.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dds-solutions.github.io/3d-printed-mounts.html">
+    <meta property="og:title" content="3D Printed Mounting Accessories (WIP) | Pro Wifi Camera Remote">
+    <meta property="og:description"
+        content="Adjustable 3D-printable Android phone mounts for windows, shelves, walls, broom extension poles (3/4&quot;-5 ACME thread), rails, pipes, and tripods — filtered by Android phone size range.">
+    <meta property="og:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <meta property="og:image:alt" content="A spare Android phone mounted above a 3D printer streaming over local Wi-Fi to a monitor phone and laptop.">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dds-solutions.github.io/3d-printed-mounts.html">
+    <meta name="twitter:title" content="3D Printed Mounting Accessories (WIP) | Pro Wifi Camera Remote">
+    <meta name="twitter:description"
+        content="Adjustable 3D-printable Android phone mounts for windows, shelves, walls, broom extension poles, rails, pipes, and tripods — filtered by Android phone size range.">
+    <meta name="twitter:image" content="https://dds-solutions.github.io/images/screenshots/workshop-use-case.png">
+    <meta name="twitter:image:alt" content="A spare Android phone mounted above a 3D printer streaming over local Wi-Fi to a monitor phone and laptop.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!-- Font Preloads for Performance / LCP -->
+    <link rel="preload" as="font" href="fonts/inter-v13-latin-regular.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/inter-v13-latin-600.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/inter-v13-latin-700.woff2" type="font/woff2" crossorigin>
+
+    <!-- Progressive Enhancement Fallback for Animations -->
+    <noscript>
+        <style>
+            .reveal { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-dot" aria-hidden="true"></span>
+                <span>Pro Wifi Camera Remote</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#use-cases">Use Cases</a>
+                <a href="whats-new.html">What's New</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="alfred-camera-alternative.html">Compare</a>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.ddssolutions.remotecamera"
+                class="nav-cta" target="_blank" rel="noopener noreferrer">Get App ($1.99)</a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="index.html">Home</a> &gt;
+                <a href="accessories.html">Accessories</a> &gt;
+                <span aria-current="page">3D Printed Mounts</span>
+            </nav>
+
+            <div class="wip-callout" role="note" aria-label="Work in progress notice">
+                <span class="wip-pill"><span class="wip-dot" aria-hidden="true"></span>Work in Progress</span>
+                <div class="wip-callout-body">
+                    <p><strong>Printable STL &amp; 3MF files are actively in development.</strong> We are finalizing the mounting categories and adjustable cradle tolerances first. Every mount we design will adjust cleanly across standardized <strong>Android phone size ranges</strong> (66–95 mm width, bare or cased) instead of locking you into a single phone model.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <header class="mount-hero">
+            <div class="container">
+                <div class="mount-hero-inner">
+                    <div class="mount-hero-eyebrow">
+                        <span class="wip-pill"><span class="wip-dot" aria-hidden="true"></span>WIP Blueprint Catalog</span>
+                        <span class="mount-hero-meta">7 Mounting Categories • Adjustable Android Cradles</span>
+                    </div>
+                    <h1 class="gradient-text">3D Printed Mounting Accessories</h1>
+                    <p class="mount-hero-lead">
+                        Mount any spare Android phone on a window, shelf, wall, standard broom extension pole, 3D printer frame, pipe, or tripod. Filter every mounting category by Android phone width range so your spare device fits securely with open USB-C cable clearance and 24/7 cooling airflow.
+                    </p>
+                    <div class="mount-hero-highlights">
+                        <span class="mount-highlight-pill">Adjustable Width: 66–95 mm</span>
+                        <span class="mount-highlight-pill">3/4&quot;-5 ACME Broom Thread Ready</span>
+                        <span class="mount-highlight-pill">Open USB-C &amp; Vented Back</span>
+                        <span class="mount-highlight-pill">FDM Printable (PLA+ / PETG / ASA)</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Category Directory -->
+        <section class="mount-section" id="mounting-categories">
+            <div class="container">
+                <div class="mount-section-header">
+                    <h2>Browse by Mounting Use Case</h2>
+                    <p>Each dedicated WIP category page below includes its own interactive Android phone size range filter and planned adjustable cradle specs. Selecting a phone size range in the filter below also carries your choice into any category page you open.</p>
+                </div>
+
+                <div class="mount-category-grid">
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-cyan" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                    <line x1="12" y1="3" x2="12" y2="21"></line>
+                                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-window.html" class="card-link" data-preserve-mount-filter>Window Mounts</a></h3>
+                        <p>Anti-glare glass shrouds, suction-cup tilt cradles, windowsill lip clamps, and downward-angled upper-story brackets for driveways, front doors, and wildlife.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">Glass / Sill / Sash</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-cyber" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="3" y1="7" x2="21" y2="7"></line>
+                                    <path d="M6 7v10"></path>
+                                    <path d="M18 7v10"></path>
+                                    <rect x="9" y="10" width="6" height="9" rx="1"></rect>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-shelf.html" class="card-link" data-preserve-mount-filter>Shelf &amp; Edge Mounts</a></h3>
+                        <p>Under-shelf screw clamps, shelf-lip overhang hangers, bookcase clips, and weighted freestanding tilt stands for nurseries, pets, and living areas.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">10–40 mm Shelf Lip</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-pink" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <rect x="9" y="11" width="6" height="8" rx="1"></rect>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-wall.html" class="card-link" data-preserve-mount-filter>Wall &amp; Corner Mounts</a></h3>
+                        <p>90° room-corner swivel mounts, no-drill adhesive strip brackets, screw-in ball-joint arms, and AC outlet-adjacent docks for wide room coverage.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">Flat / 90° Corner / Outlet</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-cyan" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="19" x2="15" y2="9"></line>
+                                    <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                                    <path d="M3 21l2-2"></path>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-broom-pole.html" class="card-link" data-preserve-mount-filter>Broom &amp; Extension Pole Mounts</a></h3>
+                        <p>Standard 3/4&quot;-5 ACME broom &amp; painter's pole threaded sockets with locking tilt heads for gutters, roofs, attics, crawlspaces, and elevated inspection.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">3/4&quot;-5 ACME Broom Thread</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-cyber" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-workshop-rail.html" class="card-link" data-preserve-mount-filter>3D Printer, Rail &amp; Enclosure Mounts</a></h3>
+                        <p>2020/2040 aluminum extrusion T-slot arms, gantry-tracking bed clips, acrylic enclosure brackets, and overhead inspection arms for workshops.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">2020 / 2040 T-Slot &amp; Frame</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-pink" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <line x1="12" y1="3" x2="12" y2="8"></line>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-clamp-pole.html" class="card-link" data-preserve-mount-filter>Clamp, Pipe &amp; Outdoor Post Mounts</a></h3>
+                        <p>Workbench C-clamps, 20–45 mm round pipe and conduit straps, bird-feeder pole wildlife mounts, and RV awning-pole brackets built for PETG/ASA.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">C-Clamp &amp; 20–45 mm Pipe</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+
+                    <article class="mount-category-card">
+                        <div class="mount-category-card-top">
+                            <div class="icon-glass icon-cyan" style="width: 42px; height: 42px; margin-bottom: 0;">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12"></path>
+                                    <path d="M5 21l7-6 7 6"></path>
+                                    <rect x="8" y="3" width="8" height="5" rx="1"></rect>
+                                </svg>
+                            </div>
+                            <span class="wip-pill">WIP</span>
+                        </div>
+                        <h3><a href="3d-mounts-tripod-magnetic.html" class="card-link" data-preserve-mount-filter>Tripod, Magnetic &amp; Quick-Release Mounts</a></h3>
+                        <p>1/4&quot;-20 captive-nut tripod cradles, neodymium steel-beam magnetic bases, GoPro 3-prong adapters, and a shared quick-release dovetail system.</p>
+                        <div class="mount-category-card-meta">
+                            <span class="mount-interface-tag">1/4&quot;-20 / Magnet / Dovetail</span>
+                            <span class="mount-card-cta-label">5 planned <span aria-hidden="true">→</span></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Master Interactive Catalog Preview -->
+        <section class="mount-section mount-section-alt" id="mount-finder" data-mount-catalog data-mount-noun="featured mount blueprints">
+            <div class="container">
+                <div class="mount-section-header">
+                    <h2 id="mountFilterHeading">Filter All Planned Mounts by Android Phone Size Range</h2>
+                    <p>Preview adjustable mount blueprints across all 7 categories. Pick your Android phone's width range (or enter its measured width in millimeters) to see which adjustable cradles will fit.</p>
+                </div>
+
+                <search class="mount-filter-panel" aria-labelledby="mountFilterHeading">
+                    <form class="mount-filter-form" action="3d-printed-mounts.html" method="get" data-mount-filter-form>
+                        <fieldset class="mount-filter-fieldset">
+                            <legend class="mount-filter-legend">1. Android Phone Size Range (Width)</legend>
+                            <div class="size-choice-grid">
+                                <label class="size-choice-option" for="sizeAll">
+                                    <input type="radio" id="sizeAll" name="size" value="all" checked>
+                                    <span class="size-choice-title">All Sizes</span>
+                                    <span class="size-choice-range">66–95 mm full catalog</span>
+                                </label>
+                                <label class="size-choice-option" for="sizeCompact">
+                                    <input type="radio" id="sizeCompact" name="size" value="compact">
+                                    <span class="size-choice-title">Compact</span>
+                                    <span class="size-choice-range">66–72 mm (e.g., Pixel 8, S24)</span>
+                                </label>
+                                <label class="size-choice-option" for="sizeStandard">
+                                    <input type="radio" id="sizeStandard" name="size" value="standard">
+                                    <span class="size-choice-title">Standard</span>
+                                    <span class="size-choice-range">72–77 mm (e.g., Pixel Pro, A55)</span>
+                                </label>
+                                <label class="size-choice-option" for="sizeLarge">
+                                    <input type="radio" id="sizeLarge" name="size" value="large">
+                                    <span class="size-choice-title">Large / Ultra</span>
+                                    <span class="size-choice-range">77–84 mm (e.g., S24 Ultra, cased)</span>
+                                </label>
+                                <label class="size-choice-option" for="sizeRugged">
+                                    <input type="radio" id="sizeRugged" name="size" value="rugged">
+                                    <span class="size-choice-title">Rugged / Heavy Case</span>
+                                    <span class="size-choice-range">84–95 mm (e.g., OtterBox, XCover)</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="mount-filter-secondary">
+                            <div class="mount-field">
+                                <label for="mountCategorySelect">2. Mounting Use Case</label>
+                                <select id="mountCategorySelect" name="category" class="mount-select">
+                                    <option value="all">All Mounting Categories (7)</option>
+                                    <option value="window">Window Mounts</option>
+                                    <option value="shelf">Shelf &amp; Edge Mounts</option>
+                                    <option value="wall">Wall &amp; Corner Mounts</option>
+                                    <option value="broom-pole">Broom &amp; Extension Pole (3/4&quot;-5 ACME)</option>
+                                    <option value="workshop-rail">3D Printer, Rail &amp; Enclosure</option>
+                                    <option value="clamp-pole">Clamp, Pipe &amp; Outdoor Post</option>
+                                    <option value="tripod-magnetic">Tripod, Magnetic &amp; Quick-Release</option>
+                                </select>
+                            </div>
+
+                            <div class="mount-field">
+                                <label for="phoneWidthInput">3. Or Check Exact Phone Width (mm)</label>
+                                <span id="phoneWidthHint" class="mount-field-hint">Measure width with case on (or remove case for cooler 24/7 use).</span>
+                                <div class="mount-input-row">
+                                    <input id="phoneWidthInput" name="width" type="text" inputmode="decimal"
+                                        class="mount-text-input" autocomplete="off" autocorrect="off"
+                                        autocapitalize="none" spellcheck="false" enterkeyhint="search"
+                                        placeholder="e.g. 76" aria-describedby="phoneWidthHint phoneWidthFeedback">
+                                    <button type="button" class="mount-clear-btn" data-width-clear hidden>Clear</button>
+                                </div>
+                                <span id="phoneWidthFeedback" class="mount-width-feedback" data-width-feedback aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="mount-filter-status-bar">
+                            <p class="mount-filter-status" role="status" aria-live="polite" data-mount-status>
+                                Showing all 14 planned featured mount blueprints across all Android phone size ranges
+                            </p>
+                            <button type="button" class="mount-reset-btn" data-mount-reset hidden>Reset filters</button>
+                        </div>
+                    </form>
+                                    <noscript>
+                        <p class="mount-noscript-note">Interactive phone-size filtering requires JavaScript. All planned adjustable mount designs are listed below.</p>
+                    </noscript>
+                </search>
+
+                <div class="mount-cards-grid">
+                    <!-- Window 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="window" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Window</span>
+                        </div>
+                        <h3>Anti-Glare Glass Shroud Tilt Mount</h3>
+                        <p class="mount-card-summary">Flush silicone-gasket or PETG shroud blocks interior room reflections on window panes while an adjustable screw-jaw cradle centers the rear lens.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 14 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Captive M4 lead-screw jaw</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA (UV &amp; heat)</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-window.html" data-preserve-mount-filter>All Window Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Window 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="window" data-size-ranges="large rugged" data-width-min="77" data-width-max="95">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Window</span>
+                        </div>
+                        <h3>Heavy-Duty Dual-Suction Rugged Window Frame</h3>
+                        <p class="mount-card-summary">Twin 60 mm suction-cup spine paired with wide ratcheting jaws built to hold thick rugged Android phones or heavy cases securely against glass.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                            <li class="mount-size-tag" data-size="rugged">Rugged 84–95 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>77–95 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 22 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Dual M5 wing-nut clamp</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>ASA / PETG</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-window.html" data-preserve-mount-filter>All Window Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Shelf 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="shelf" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Shelf &amp; Edge</span>
+                        </div>
+                        <h3>Under-Shelf Screw-Clamp Tilt Cradle</h3>
+                        <p class="mount-card-summary">Clamps onto 10–38 mm shelves without drilling and suspends your phone cleanly with 0–35° downward tilt and integrated USB-C cable strain relief.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Shelf Fit</dt><dd>10–38 mm board thickness</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Sliding dovetail + thumbscrew</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PLA+ / PETG</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-shelf.html" data-preserve-mount-filter>All Shelf Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Shelf 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="shelf" data-size-ranges="compact standard" data-width-min="66" data-width-max="77">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Shelf &amp; Edge</span>
+                        </div>
+                        <h3>Low-Profile Shelf-Lip Overhang Hanger</h3>
+                        <p class="mount-card-summary">Slim drop-over lip mount engineered for bare compact and standard Android phones on bookshelves, nursery ledges, and kitchen cabinets.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–77 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 12 mm (bare / slim)</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Spring-flex TPU/PETG jaw</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-shelf.html" data-preserve-mount-filter>All Shelf Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Wall 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="wall" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Wall &amp; Corner</span>
+                        </div>
+                        <h3>90° Interior Room-Corner Swivel Bracket</h3>
+                        <p class="mount-card-summary">Tucks into a room corner for maximum wall-to-wall field of view with screw or removable adhesive-strip mounting and 40° pan/tilt adjustment.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 14 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Printable lead-screw cradle</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PLA+ / PETG</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-wall.html" data-preserve-mount-filter>All Wall Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Wall 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="wall" data-size-ranges="standard large rugged" data-width-min="72" data-width-max="95">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Wall &amp; Corner</span>
+                        </div>
+                        <h3>Heavy-Duty Stud &amp; Garage Ball-Joint Wall Arm</h3>
+                        <p class="mount-card-summary">Reinforced two-screw wall plate with lockable collar ball-joint designed to support heavier flagship and rugged Android devices in workshops or garages.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                            <li class="mount-size-tag" data-size="rugged">Rugged 84–95 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>72–95 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 22 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Slotted M5 clamp rail</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-wall.html" data-preserve-mount-filter>All Wall Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Broom Pole 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="broom-pole" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Broom Extension Pole</span>
+                        </div>
+                        <h3>3/4&quot;-5 ACME Locking Tilt-Head Pole Cradle</h3>
+                        <p class="mount-card-summary">Screws directly onto standard US broom and painter's extension poles with a 180° serrated locking tilt head and safety retention lip for high-reach viewing.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Pole Thread</dt><dd>3/4&quot;-5 ACME (std broom)</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Positive-lock M5 jaw screw</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA (45° print)</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-broom-pole.html" data-preserve-mount-filter>All Broom Pole Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Broom Pole 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="broom-pole" data-size-ranges="standard large rugged" data-width-min="72" data-width-max="95">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Broom Extension Pole</span>
+                        </div>
+                        <h3>Heavy-Duty Rugged Pole Inspection Rig</h3>
+                        <p class="mount-card-summary">Reinforced bumper-guard cradle with 3/4&quot;-5 ACME collar, dual M5 clamping bolts, and deep corner bumpers built for armored job-site phones and thick cases.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                            <li class="mount-size-tag" data-size="rugged">Rugged 84–95 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>72–95 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Pole Thread</dt><dd>3/4&quot;-5 ACME + M22 adapter</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 22 mm (rugged)</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA + TPU pads</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-broom-pole.html" data-preserve-mount-filter>All Broom Pole Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Workshop Rail 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="workshop-rail" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">3D Printer &amp; Rail</span>
+                        </div>
+                        <h3>2020 / 2040 Extrusion T-Slot Articulated Arm</h3>
+                        <p class="mount-card-summary">Locks onto standard aluminum 3D printer and CNC frames with vibration-damped link joints and an open-vent adjustable phone cradle.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Rail Fit</dt><dd>2020 / 2040 / 3030 T-slot</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Captive M4 jaw screw</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ABS (warm enclosures)</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-workshop-rail.html" data-preserve-mount-filter>All Rail Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Workshop Rail 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="workshop-rail" data-size-ranges="compact standard" data-width-min="66" data-width-max="77">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">3D Printer &amp; Rail</span>
+                        </div>
+                        <h3>Lightweight Z-Gantry Bed-Tracking Clip</h3>
+                        <p class="mount-card-summary">Minimal-mass gantry mount designed specifically for lighter bare compact and standard Android phones to follow print layers cleanly.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–77 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 12 mm (bare phone)</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Ratchet slider rail</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ABS</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-workshop-rail.html" data-preserve-mount-filter>All Rail Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Clamp & Pipe 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="clamp-pole" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Clamp &amp; Pipe</span>
+                        </div>
+                        <h3>Round Pipe, Conduit &amp; Awning Pole Strap Mount</h3>
+                        <p class="mount-card-summary">V-block curved saddle grips 20–45 mm round poles, bird-feeder posts, garage conduit, or RV awning legs with non-slip TPU liners.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Pipe Diameter</dt><dd>20–45 mm round / square</dd></div>
+                            <div class="mount-spec-item"><dt>Adjustment</dt><dd>Captive M4 jaw screw</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>ASA / PETG (outdoor UV)</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-clamp-pole.html" data-preserve-mount-filter>All Clamp &amp; Pipe Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Clamp & Pipe 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="clamp-pole" data-size-ranges="standard large rugged" data-width-min="72" data-width-max="95">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Clamp &amp; Pipe</span>
+                        </div>
+                        <h3>Heavy-Duty Workbench &amp; Sawhorse C-Clamp Mount</h3>
+                        <p class="mount-card-summary">Thick-spine printable C-clamp (up to 65 mm jaw opening) paired with an oversized adjustable phone cradle for rugged job-site and outdoor phones.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                            <li class="mount-size-tag" data-size="rugged">Rugged 84–95 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>72–95 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Clamp Span</dt><dd>10–65 mm edge / post</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 22 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-clamp-pole.html" data-preserve-mount-filter>All Clamp &amp; Pipe Mounts →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Tripod & Magnetic 1 -->
+                    <article class="mount-card" data-mount-card data-mount-category="tripod-magnetic" data-size-ranges="compact standard large" data-width-min="66" data-width-max="84">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Tripod &amp; Magnetic</span>
+                        </div>
+                        <h3>1/4&quot;-20 Tripod &amp; Quick-Release Dovetail Cradle</h3>
+                        <p class="mount-card-summary">Universal core phone cradle featuring both a captive 1/4&quot;-20 tripod nut pocket and our shared quick-release dovetail shoe to swap between bases.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–84 mm adjustable</dd></div>
+                            <div class="mount-spec-item"><dt>Interface</dt><dd>1/4&quot;-20 nut + dovetail</dd></div>
+                            <div class="mount-spec-item"><dt>Orientation</dt><dd>Portrait &amp; landscape ports</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / PLA+</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-tripod-magnetic.html" data-preserve-mount-filter>All Tripod &amp; Magnetic →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+
+                    <!-- Tripod & Magnetic 2 -->
+                    <article class="mount-card" data-mount-card data-mount-category="tripod-magnetic" data-size-ranges="compact standard large rugged" data-width-min="66" data-width-max="95">
+                        <div class="mount-card-badges">
+                            <span class="wip-pill">WIP • Spec Defined</span>
+                            <span class="mount-cat-badge">Tripod &amp; Magnetic</span>
+                        </div>
+                        <h3>Neodymium Steel-Surface Trade &amp; Breaker Mount</h3>
+                        <p class="mount-card-summary">Recessed 20×3 mm neodymium magnet base with rubberized face for breaker panels, garage beams, tool chests, and RV frames — full-range adjustable clamp.</p>
+                        <ul class="mount-size-tags" role="list">
+                            <li class="mount-size-tag" data-size="compact">Compact 66–72 mm</li>
+                            <li class="mount-size-tag" data-size="standard">Standard 72–77 mm</li>
+                            <li class="mount-size-tag" data-size="large">Large 77–84 mm</li>
+                            <li class="mount-size-tag" data-size="rugged">Rugged 84–95 mm</li>
+                        </ul>
+                        <dl class="mount-spec-list">
+                            <div class="mount-spec-item"><dt>Jaw Width</dt><dd>66–95 mm full range</dd></div>
+                            <div class="mount-spec-item"><dt>Base Hold</dt><dd>4× 20 mm N52 magnets</dd></div>
+                            <div class="mount-spec-item"><dt>Max Thickness</dt><dd>Up to 22 mm</dd></div>
+                            <div class="mount-spec-item"><dt>Filament</dt><dd>PETG / ASA</dd></div>
+                        </dl>
+                        <footer class="mount-card-footer">
+                            <span class="mount-card-usecases"><a href="3d-mounts-tripod-magnetic.html" data-preserve-mount-filter>All Tripod &amp; Magnetic →</a></span>
+                            <span class="mount-cad-status">STL / 3MF Coming Soon</span>
+                        </footer>
+                    </article>
+                </div>
+
+                <div class="mount-empty-state" data-mount-empty hidden>
+                    <h3>No planned mounts match that exact combination</h3>
+                    <p>Most adjustable Android phone mounts span 66–95 mm width. Clear the width filter or reset filters to browse all planned designs.</p>
+                    <button type="button" class="mount-reset-btn" data-mount-reset>Reset filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Android Phone Size Ranges Reference Table -->
+        <section class="mount-section" id="android-size-ranges">
+            <div class="container">
+                <div class="mount-section-header">
+                    <h2>Standardized Android Phone Size Ranges</h2>
+                    <p>Every 3D-printed mount we release will be engineered to adjust smoothly across one or more of these standardized width bands — never hardcoded to a single handset.</p>
+                </div>
+
+                <div class="size-table-wrap" tabindex="0" role="region" aria-label="Android phone size ranges reference table">
+                    <table class="size-reference-table">
+                        <caption>Android phone width &amp; thickness brackets used for all adjustable 3D mount CAD designs</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Size Range</th>
+                                <th scope="col">Width (mm / in)</th>
+                                <th scope="col">Max Thickness</th>
+                                <th scope="col">Example Android Devices</th>
+                                <th scope="col">Target Cradle Mechanism</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Compact</th>
+                                <td>66–72 mm (2.60&quot;–2.83&quot;)</td>
+                                <td>Up to 12 mm</td>
+                                <td>Pixel 4a / 5 / 8 / 9, Galaxy S23 / S24 / S25, Asus Zenfone 9 / 10</td>
+                                <td>Low-profile sliding jaw or spring-flex PETG clamp</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Standard</th>
+                                <td>72–77 mm (2.83&quot;–3.03&quot;)</td>
+                                <td>Up to 13 mm</td>
+                                <td>Pixel 7 / 8 Pro / 9 Pro, Galaxy S24+ / A15 / A35 / A55, Moto G, OnePlus 12 / 13</td>
+                                <td>Universal 66–84 mm captive lead-screw or ratchet jaw</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Large / Ultra</th>
+                                <td>77–84 mm (3.03&quot;–3.31&quot;)</td>
+                                <td>Up to 14 mm</td>
+                                <td>Galaxy S23 / S24 / S25 Ultra, large budget Androids in protective bumper cases</td>
+                                <td>Universal 66–84 mm or heavy-duty 72–95 mm clamp</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Rugged / Heavy Case</th>
+                                <td>84–95 mm (3.31&quot;–3.74&quot;)</td>
+                                <td>Up to 22 mm</td>
+                                <td>Galaxy XCover, Ulefone / Doogee / CAT rugged phones, OtterBox Defender cases</td>
+                                <td>Deep-jaw dual-bolt / M5 wing-nut clamp with safety lip</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Standards for Future Designs -->
+        <section class="mount-section mount-section-alt" id="design-standards">
+            <div class="container">
+                <div class="mount-section-header">
+                    <h2>Design Standards for Every Future Mount</h2>
+                    <p>Before any STL or 3MF file goes live, every mount design must satisfy these four real-world monitoring requirements.</p>
+                </div>
+
+                <div class="mount-standards-grid">
+                    <div class="mount-standard-card">
+                        <h3>1. Adjustable Range First</h3>
+                        <p>No fixed single-phone trays. Cradles adjust mechanically across a defined Android width bracket (e.g., 66–84 mm or 72–95 mm) so swapping spare phones never requires reprinting the mount.</p>
+                    </div>
+                    <div class="mount-standard-card">
+                        <h3>2. Open Thermal Airflow &amp; USB-C Access</h3>
+                        <p>Rear cutout vents help dissipate heat during 24/7 streaming alongside the app's <strong>Device Health Guard</strong>, while a centered bottom slot accepts straight or right-angle USB-C power cables without kinking.</p>
+                    </div>
+                    <div class="mount-standard-card">
+                        <h3>3. Unobstructed Cameras &amp; Side Buttons</h3>
+                        <p>Clamping pads sit offset from typical Android volume/power button zones and leave upper rear multi-lens camera bars and LED flashlights 100% clear.</p>
+                    </div>
+                    <div class="mount-standard-card">
+                        <h3>4. Practical FDM Printability</h3>
+                        <p>Sized for standard 220×220 mm print beds with minimal supports, common metric hardware (M4/M5) or 100% printable versions, and PETG/ASA material guidance for sun-baked windows and outdoor broom poles.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+                    <a href="accessories.html" class="btn btn-secondary">← Back to All Accessories</a>
+                    <a href="index.html" class="btn btn-secondary">Return to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <p>&copy; 2026 DDS Solutions. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="whats-new.html">What's New</a>
+                    <a href="accessories.html">Accessories</a>
+                    <a href="alfred-camera-alternative.html">Alfred Camera Alternative</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">User Agreement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Scripts -->
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

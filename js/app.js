@@ -210,6 +210,335 @@ function setupCarousel(track, reducedMotion) {
     });
 }
 
+const ANDROID_PHONE_SIZE_RANGES = {
+    compact: { label: 'Compact (66–72 mm)', min: 66, max: 72 },
+    standard: { label: 'Standard (72–77 mm)', min: 72, max: 77 },
+    large: { label: 'Large / Ultra (77–84 mm)', min: 77, max: 84 },
+    rugged: { label: 'Rugged / Heavy Case (84–95 mm)', min: 84, max: 95 },
+};
+
+function parsePhoneWidthMm(raw, { allowIncomplete = false } = {}) {
+    const trimmed = String(raw ?? '').trim().replace(/\s*mm$/i, '');
+    if (!trimmed) return { state: 'empty', value: null };
+    if (allowIncomplete) {
+        if (/^\d{1,3}\.$/.test(trimmed)) {
+            return { state: 'incomplete', value: null };
+        }
+        if (/^\d{1,2}$/.test(trimmed)) {
+            const prefixNum = Number.parseInt(trimmed, 10);
+            if (prefixNum >= 1 && prefixNum < 40) {
+                return { state: 'incomplete', value: null };
+            }
+        }
+    }
+    if (!/^\d+(?:\.\d+)?$/.test(trimmed)) return { state: 'invalid', value: null };
+    const value = Number.parseFloat(trimmed);
+    if (!Number.isFinite(value) || value < 40 || value > 150) {
+        return { state: 'invalid', value: null };
+    }
+    return { state: 'valid', value };
+}
+
+function detectAndroidSizeRanges(widthMm) {
+    if (widthMm < 66) return { keys: [], label: 'Below Compact (< 66 mm)' };
+    if (widthMm > 95) return { keys: [], label: 'Above Rugged (> 95 mm — tablet / oversized)' };
+    const keys = Object.keys(ANDROID_PHONE_SIZE_RANGES).filter((key) => {
+        const range = ANDROID_PHONE_SIZE_RANGES[key];
+        return widthMm >= range.min && widthMm <= range.max;
+    });
+    const label = keys.map((key) => ANDROID_PHONE_SIZE_RANGES[key].label).join(' / ');
+    return { keys, label };
+}
+
+function setupMountFilters(catalog) {
+    const form = catalog.querySelector('[data-mount-filter-form]');
+    const cards = Array.from(catalog.querySelectorAll('[data-mount-card]'));
+    if (!form || !cards.length) return;
+
+    const sizeRadios = Array.from(form.querySelectorAll('input[name="size"]'));
+    const categorySelect = form.querySelector('select[name="category"]');
+    const widthInput = form.querySelector('input[name="width"]');
+    const widthClearBtn = form.querySelector('[data-width-clear]');
+    const widthFeedback = form.querySelector('[data-width-feedback]');
+    const statusEl = catalog.querySelector('[data-mount-status]');
+    const emptyState = catalog.querySelector('[data-mount-empty]');
+    const resetButtons = Array.from(catalog.querySelectorAll('[data-mount-reset]'));
+    const preservedLinks = Array.from(document.querySelectorAll('a[data-preserve-mount-filter]'));
+    const itemNoun = catalog.getAttribute('data-mount-noun') || 'mount designs';
+
+    const validCategories = categorySelect
+        ? new Set(Array.from(categorySelect.options).map((opt) => opt.value))
+        : new Set();
+
+    let liveTimer = null;
+
+    function getSelectedSize() {
+        const checked = sizeRadios.find((radio) => radio.checked);
+        return checked ? checked.value : 'all';
+    }
+
+    function setSelectedSize(value) {
+        if (value === null) {
+            sizeRadios.forEach((radio) => {
+                radio.checked = false;
+            });
+            return;
+        }
+        const target = sizeRadios.find((radio) => radio.value === value)
+            || sizeRadios.find((radio) => radio.value === 'all');
+        if (target) target.checked = true;
+    }
+
+    function syncPreservedLinks(size, widthRaw) {
+        preservedLinks.forEach((link) => {
+            const rawHref = link.getAttribute('data-base-href') || link.getAttribute('href') || '';
+            if (!link.hasAttribute('data-base-href')) {
+                link.setAttribute('data-base-href', rawHref);
+            }
+            const hashIndex = rawHref.indexOf('#');
+            const withoutHash = hashIndex === -1 ? rawHref : rawHref.slice(0, hashIndex);
+            const hashPart = hashIndex === -1 ? '' : rawHref.slice(hashIndex);
+            const basePath = withoutHash.split('?')[0];
+            const params = new URLSearchParams();
+            if (widthRaw) {
+                params.set('width', widthRaw);
+            } else if (size && size !== 'all') {
+                params.set('size', size);
+            }
+            const qs = params.toString();
+            link.setAttribute('href', `${basePath}${qs ? `?${qs}` : ''}${hashPart}`);
+        });
+    }
+
+    function syncUrl(category, size, widthRaw) {
+        if (!window.history || typeof window.history.replaceState !== 'function') return;
+        const url = new URL(window.location.href);
+        if (category && category !== 'all') {
+            url.searchParams.set('category', category);
+        } else {
+            url.searchParams.delete('category');
+        }
+        if (widthRaw) {
+            url.searchParams.set('width', widthRaw);
+            url.searchParams.delete('size');
+        } else {
+            url.searchParams.delete('width');
+            if (size && size !== 'all') {
+                url.searchParams.set('size', size);
+            } else {
+                url.searchParams.delete('size');
+            }
+        }
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    function applyFilters({ announceNow = true, syncHistory = true, validateWidth = false } = {}) {
+        const category = categorySelect ? categorySelect.value : 'all';
+        const widthParsed = widthInput
+            ? parsePhoneWidthMm(widthInput.value, { allowIncomplete: !validateWidth })
+            : { state: 'empty', value: null };
+
+        if (widthClearBtn && widthInput) {
+            widthClearBtn.hidden = widthInput.value.trim().length === 0;
+        }
+
+        // While user is mid-typing a partial number (e.g., "7" or "76."), clear prior errors without resetting cards
+        if (widthParsed.state === 'incomplete') {
+            if (widthInput) widthInput.removeAttribute('aria-invalid');
+            if (widthFeedback) {
+                widthFeedback.removeAttribute('data-state');
+                widthFeedback.textContent = '';
+            }
+            return;
+        }
+
+        const hasValidWidth = widthParsed.state === 'valid';
+        if (hasValidWidth) {
+            setSelectedSize(null);
+        } else if (!sizeRadios.some((radio) => radio.checked)) {
+            setSelectedSize('all');
+        }
+
+        const size = hasValidWidth ? 'all' : getSelectedSize();
+        const detected = hasValidWidth ? detectAndroidSizeRanges(widthParsed.value) : null;
+        const matchedRangeKeys = hasValidWidth
+            ? new Set(detected.keys)
+            : new Set(size !== 'all' ? [size] : []);
+
+        let feedbackText = '';
+        let feedbackWarn = false;
+        if (widthInput) {
+            if (widthParsed.state === 'valid') {
+                widthInput.removeAttribute('aria-invalid');
+                feedbackText = `${widthParsed.value} mm → ${detected.label}`;
+            } else if (widthParsed.state === 'invalid' && validateWidth) {
+                widthInput.setAttribute('aria-invalid', 'true');
+                feedbackWarn = true;
+                feedbackText = 'Enter a phone width between 40 and 150 mm (e.g., 76).';
+            } else {
+                widthInput.removeAttribute('aria-invalid');
+            }
+        }
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+            const cardCategory = card.getAttribute('data-mount-category') || '';
+            const cardRanges = (card.getAttribute('data-size-ranges') || '').trim().split(/\s+/).filter(Boolean);
+            const cardMin = Number.parseFloat(card.getAttribute('data-width-min') || '0');
+            const cardMax = Number.parseFloat(card.getAttribute('data-width-max') || '999');
+
+            const matchesCategory = category === 'all' || cardCategory === category;
+            const matchesPhoneSize = hasValidWidth
+                ? (widthParsed.value >= cardMin && widthParsed.value <= cardMax)
+                : (size === 'all' || cardRanges.includes(size));
+
+            const isVisible = matchesCategory && matchesPhoneSize;
+            card.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
+
+            card.querySelectorAll('.mount-size-tag[data-size]').forEach((tag) => {
+                if (matchedRangeKeys.has(tag.getAttribute('data-size'))) {
+                    tag.setAttribute('data-matched', 'true');
+                } else {
+                    tag.removeAttribute('data-matched');
+                }
+            });
+        });
+
+        const hasActiveFilter = (category !== 'all') || (size !== 'all') || hasValidWidth;
+        resetButtons.forEach((btn) => {
+            if (btn.closest('[data-mount-empty]')) return;
+            btn.hidden = !hasActiveFilter;
+        });
+
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+
+        const filterDetails = [];
+        if (category !== 'all' && categorySelect) {
+            const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+            if (selectedOption) filterDetails.push(selectedOption.textContent.trim());
+        }
+        if (hasValidWidth) {
+            filterDetails.push(`${widthParsed.value} mm width`);
+        } else if (size !== 'all' && ANDROID_PHONE_SIZE_RANGES[size]) {
+            filterDetails.push(ANDROID_PHONE_SIZE_RANGES[size].label);
+        }
+
+        const statusMessage = filterDetails.length > 0
+            ? `Showing ${visibleCount} of ${cards.length} planned ${itemNoun} for ${filterDetails.join(' • ')}`
+            : `Showing all ${cards.length} planned ${itemNoun} across all Android phone size ranges`;
+
+        const writeLiveRegions = () => {
+            if (statusEl) statusEl.textContent = statusMessage;
+            if (widthFeedback) {
+                if (feedbackWarn) {
+                    widthFeedback.setAttribute('data-state', 'warn');
+                } else {
+                    widthFeedback.removeAttribute('data-state');
+                }
+                widthFeedback.textContent = feedbackText;
+            }
+        };
+
+        clearTimeout(liveTimer);
+        if (announceNow) {
+            writeLiveRegions();
+        } else {
+            liveTimer = setTimeout(writeLiveRegions, 250);
+        }
+
+        const cleanWidthStr = hasValidWidth ? String(widthParsed.value) : '';
+        syncPreservedLinks(size, cleanWidthStr);
+        if (syncHistory) {
+            syncUrl(category, size, cleanWidthStr);
+        }
+    }
+
+    // Hydrate initial filter state from URL query parameters
+    const initialParams = new URLSearchParams(window.location.search);
+    const paramCategory = initialParams.get('category');
+    if (categorySelect && paramCategory && validCategories.has(paramCategory)) {
+        categorySelect.value = paramCategory;
+    }
+
+    const paramWidth = initialParams.get('width');
+    const paramSize = initialParams.get('size');
+    if (widthInput && paramWidth && parsePhoneWidthMm(paramWidth).state === 'valid') {
+        widthInput.value = paramWidth;
+        setSelectedSize(null);
+    } else if (paramSize && Object.prototype.hasOwnProperty.call(ANDROID_PHONE_SIZE_RANGES, paramSize)) {
+        setSelectedSize(paramSize);
+    }
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        applyFilters({ announceNow: true, syncHistory: true, validateWidth: true });
+    });
+
+    sizeRadios.forEach((radio) => {
+        const handleRadioSelect = () => {
+            if (widthInput && widthInput.value.trim() !== '') {
+                widthInput.value = '';
+            }
+            radio.checked = true;
+            applyFilters({ announceNow: true, syncHistory: true });
+        };
+        radio.addEventListener('change', handleRadioSelect);
+        radio.addEventListener('click', () => {
+            if (widthInput && widthInput.value.trim() !== '') {
+                handleRadioSelect();
+            }
+        });
+    });
+
+    if (categorySelect) {
+        categorySelect.addEventListener('change', () => {
+            applyFilters({ announceNow: true, syncHistory: true });
+        });
+    }
+
+    if (widthInput) {
+        widthInput.addEventListener('input', () => {
+            applyFilters({ announceNow: false, syncHistory: true, validateWidth: false });
+        });
+
+        widthInput.addEventListener('blur', () => {
+            if (widthInput.value.trim() !== '') {
+                applyFilters({ announceNow: true, syncHistory: true, validateWidth: true });
+            }
+        });
+    }
+
+    if (widthClearBtn && widthInput) {
+        widthClearBtn.addEventListener('click', () => {
+            widthInput.value = '';
+            if (!sizeRadios.some((radio) => radio.checked)) {
+                setSelectedSize('all');
+            }
+            applyFilters({ announceNow: true, syncHistory: true });
+            widthInput.focus();
+        });
+    }
+
+    resetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const fromEmpty = Boolean(btn.closest('[data-mount-empty]'));
+            if (categorySelect) categorySelect.value = 'all';
+            setSelectedSize('all');
+            if (widthInput) widthInput.value = '';
+            applyFilters({ announceNow: true, syncHistory: true });
+            if (fromEmpty || btn.hidden) {
+                const firstRadio = sizeRadios[0];
+                if (firstRadio) firstRadio.focus();
+            }
+        });
+    });
+
+    applyFilters({ announceNow: true, syncHistory: false });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     setupNavigation();
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -310,6 +639,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const track = document.getElementById('carouselTrack');
     if (track) setupCarousel(track, reducedMotionQuery);
+
+    document.querySelectorAll('[data-mount-catalog]').forEach((catalog) => {
+        setupMountFilters(catalog);
+    });
 
     const revealElements = document.querySelectorAll('.reveal');
     if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {

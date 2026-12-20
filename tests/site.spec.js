@@ -2,6 +2,14 @@ const { test, expect } = require('@playwright/test');
 
 const PUBLIC_PAGES = [
     '/',
+    '/3d-mounts-broom-pole.html',
+    '/3d-mounts-clamp-pole.html',
+    '/3d-mounts-shelf.html',
+    '/3d-mounts-tripod-magnetic.html',
+    '/3d-mounts-wall.html',
+    '/3d-mounts-window.html',
+    '/3d-mounts-workshop-rail.html',
+    '/3d-printed-mounts.html',
     '/3d-printer-monitor.html',
     '/accessories.html',
     '/air-gapped-security.html',
@@ -11,6 +19,7 @@ const PUBLIC_PAGES = [
     '/garage-security.html',
     '/home-lab-monitor.html',
     '/laser-cnc-monitor.html',
+    '/personal-health.html',
     '/pet-monitor.html',
     '/privacy.html',
     '/rv-camper-security.html',
@@ -160,6 +169,18 @@ test.describe('without JavaScript', () => {
         await expect(safety.getByRole('link', { name: /safe sleep/i }))
             .toHaveAttribute('href', 'https://www.cpsc.gov/SafeSleep');
     });
+
+    test('3D printed mounts hub and broom pole page remain readable and navigable without JavaScript', async ({ page }) => {
+        await page.goto('/3d-printed-mounts.html');
+        await expect(page.locator('.mount-filter-form')).toBeHidden();
+        await expect(page.locator('.mount-noscript-note')).toBeVisible();
+        await expect(page.locator('.mount-category-card')).toHaveCount(7);
+        await expect(page.locator('[data-mount-card]')).toHaveCount(14);
+        await page.getByRole('link', { name: 'Broom & Extension Pole Mounts' }).click();
+        await expect(page).toHaveURL(/3d-mounts-broom-pole\.html$/);
+        await expect(page.locator('[data-mount-card]')).toHaveCount(5);
+        await expect(page.locator('main')).toContainText('3/4"-5 ACME');
+    });
 });
 
 test('native dialog modal opens, light-dismisses, closes via button and Escape, restores focus, and leaves body overflow untouched', async ({ page }) => {
@@ -250,6 +271,7 @@ const USE_CASE_PHOTOS = [
     ['/rv-camper-security.html', 'rv-camper-use-case'],
     ['/laser-cnc-monitor.html', 'laser-cnc-use-case'],
     ['/solo-work-monitor.html', 'solo-work-use-case'],
+    ['/personal-health.html', 'personal-health-use-case'],
 ];
 
 test('homepage use-case cards load each matching WebP photo with PNG fallback and link to its guide', async ({ page }) => {
@@ -266,11 +288,10 @@ test('homepage use-case cards load each matching WebP photo with PNG fallback an
         const image = card.locator('picture img');
         const base = `images/screenshots/${photo}`;
         await image.scrollIntoViewIfNeeded();
-        await image.evaluate((img) => img.decode());
+        await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
         await expect(image).toHaveAttribute('src', `${base}.png`);
         await expect(image).toHaveAttribute('loading', 'lazy');
         expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
-        expect(await image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     }
 });
 
@@ -280,7 +301,7 @@ test('use-case guides load the matching WebP photo and share its PNG fallback', 
         const image = page.locator('.use-case-showcase img');
         const base = `images/screenshots/${photo}`;
         await image.scrollIntoViewIfNeeded();
-        await image.evaluate((img) => img.decode());
+        await expect.poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
         await expect(image).toHaveAttribute('src', `${base}.png`);
         expect(await image.evaluate((img) => img.currentSrc)).toContain(`${base}.webp`);
         const socialImage = `https://dds-solutions.github.io/${base}.png`;
@@ -294,6 +315,17 @@ test('paid product messaging is consistent on the pet monitor page', async ({ pa
 
     await expect(page.locator('body')).not.toContainText('Free pet monitor app');
     await expect(page.getByRole('link', { name: 'Get the App — One-Time Purchase' })).toBeVisible();
+});
+
+test('personal health guide exposes non-medical self-documentation notice and local privacy guidance', async ({ page }) => {
+    await page.goto('/personal-health.html');
+    const guidance = page.getByRole('region', { name: 'Health & Privacy Guidance' });
+    await expect(guidance).toBeVisible();
+    await expect(guidance).toContainText('not a medical device');
+    await expect(guidance).toContainText('dermatologist or healthcare provider');
+    await expect(guidance).toContainText('6-digit Pairing PIN');
+    await expect(guidance.getByRole('link', { name: /skin self-exam/i }))
+        .toHaveAttribute('href', 'https://www.aad.org/public/diseases/skin-cancer/find/check-skin');
 });
 
 test('native screenshot lightbox opens from carousel button, renders WebP image, and restores focus', async ({ page }) => {
@@ -401,4 +433,124 @@ test('v1.2.2 release highlights, changelog entries, and legal metadata stay sync
     await page.goto('/terms.html');
     await expect(page.locator('main')).toContainText('v1.2.2 Release');
     await expect(page.locator('main')).toContainText('Device Health Guard');
+});
+
+test('3D printed mounting hub and category pages filter by Android phone size range, exact width, and preserve filters across links', async ({ page }) => {
+    // 1. Entry points on Home and Accessories pages
+    await page.goto('/');
+    const homeMountLink = page.getByRole('link', { name: '3D Printed Mounting Accessories' });
+    await expect(homeMountLink).toHaveAttribute('href', '3d-printed-mounts.html');
+
+    await page.goto('/accessories.html');
+    await expect(page.locator('#printed-mounts')).toContainText('3/4"-5 ACME');
+    await page.getByRole('link', { name: /Explore 3D Printed Mounts/i }).click();
+    await expect(page).toHaveURL(/3d-printed-mounts\.html$/);
+
+    // 2. Hub size range + category filtering + card footer CSS isolation + focusable table region
+    const hubCards = page.locator('[data-mount-card]');
+    await expect(hubCards).toHaveCount(14);
+    await expect(page.locator('.size-table-wrap')).toHaveAttribute('tabindex', '0');
+
+    const cardFooterStyle = await page.locator('.mount-card-footer').first().evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { paddingBottom: s.paddingBottom, textAlign: s.textAlign };
+    });
+    expect(cardFooterStyle).toEqual({ paddingBottom: '0px', textAlign: 'left' });
+
+    await page.locator('label[for="sizeRugged"]').click();
+    await expect(page).toHaveURL(/\?size=rugged$/);
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(5);
+    await expect(page.locator('[data-mount-status]')).toContainText('Showing 5 of 14');
+
+    // Toolbar Reset filters restores focus to #sizeAll rather than dropping to BODY
+    await page.locator('.mount-filter-status-bar [data-mount-reset]').click();
+    await expect(page.locator('#sizeAll')).toBeFocused();
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(14);
+
+    await page.locator('label[for="sizeRugged"]').click();
+    await page.locator('#mountCategorySelect').selectOption('broom-pole');
+    await expect(page).toHaveURL(/category=broom-pole/);
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(1);
+
+    // Clicking a category link carries the active Android size range into the category page
+    await page.getByRole('link', { name: 'Broom & Extension Pole Mounts' }).click();
+    await expect(page).toHaveURL(/3d-mounts-broom-pole\.html\?size=rugged$/);
+    await expect(page.locator('#sizeRugged')).toBeChecked();
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(2);
+    await expect(page.locator('.mount-size-tag[data-matched="true"]').first()).toContainText('Rugged');
+
+    // 3. Exact width (mm): partial typing stays calm, unchecks radios, clicking "All Sizes" clears width
+    const widthInput = page.locator('#phoneWidthInput');
+    await widthInput.fill('7');
+    await expect(widthInput).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('[data-width-feedback]')).not.toHaveAttribute('data-state', 'warn');
+
+    await widthInput.fill('70');
+    await expect(page.locator('[data-width-feedback]')).toContainText('70 mm → Compact (66–72 mm)');
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(4);
+    await expect(page.locator('input[name="size"]:checked')).toHaveCount(0);
+
+    // Clicking "All Sizes" while exact width is active clears exact width and restores all cards
+    await page.locator('label[for="sizeAll"]').click();
+    await expect(widthInput).toHaveValue('');
+    await expect(page.locator('#sizeAll')).toBeChecked();
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(5);
+
+    // Clear button restores focus to widthInput and re-checks All Sizes
+    await widthInput.fill('88');
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(2);
+    await page.locator('[data-width-clear]').click();
+    await expect(widthInput).toHaveValue('');
+    await expect(widthInput).toBeFocused();
+    await expect(page.locator('#sizeAll')).toBeChecked();
+
+    // Empty state + reset
+    await widthInput.fill('120');
+    await expect(page.locator('[data-mount-empty]')).toBeVisible();
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(0);
+
+    await page.locator('[data-mount-empty] [data-mount-reset]').click();
+    await expect(page.locator('[data-mount-empty]')).toBeHidden();
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(5);
+    await expect(page.locator('#sizeAll')).toBeFocused();
+
+    // 4. Invalid width validation on Enter submit and blur (including 39.9 and 150.1)
+    for (const invalidVal of ['abc', '39.9', '150.1']) {
+        await widthInput.fill(invalidVal);
+        await widthInput.press('Enter');
+        await expect(widthInput).toHaveAttribute('aria-invalid', 'true');
+        await expect(page.locator('[data-width-feedback]')).toHaveAttribute('data-state', 'warn');
+    }
+
+    // 5. Boundary width (77 mm) highlights matching pills on EVERY visible card (including 66-77 mm and 77-95 mm)
+    await page.goto('/3d-mounts-window.html?width=77');
+    await expect(page.locator('input[name="size"]:checked')).toHaveCount(0);
+    await expect(page.locator('[data-width-feedback]')).toContainText('77 mm → Standard (72–77 mm) / Large / Ultra (77–84 mm)');
+    await expect(page.locator('[data-mount-card]:not([hidden])')).toHaveCount(5);
+    const cardsMissingMatch = await page.locator('[data-mount-card]:not([hidden])').evaluateAll((els) =>
+        els.filter((el) => el.querySelectorAll('.mount-size-tag[data-matched="true"]').length === 0).length
+    );
+    expect(cardsMissingMatch).toBe(0);
+
+    // Preserved ?width=77 carries into sibling category link
+    await page.locator('.mount-category-nav a[href^="3d-mounts-shelf.html"]').click();
+    await expect(page).toHaveURL(/3d-mounts-shelf\.html\?width=77$/);
+    await expect(page.locator('#phoneWidthInput')).toHaveValue('77');
+
+    // 6. All 7 category pages expose 5 planned adjustable mount cards and deep-link ?size=compact cleanly
+    const categoryPages = [
+        '/3d-mounts-window.html',
+        '/3d-mounts-shelf.html',
+        '/3d-mounts-wall.html',
+        '/3d-mounts-broom-pole.html',
+        '/3d-mounts-workshop-rail.html',
+        '/3d-mounts-clamp-pole.html',
+        '/3d-mounts-tripod-magnetic.html',
+    ];
+    for (const catPath of categoryPages) {
+        await page.goto(`${catPath}?size=compact`);
+        await expect(page.locator('#sizeCompact')).toBeChecked();
+        await expect(page.locator('[data-mount-card]')).toHaveCount(5);
+        await expect(page.locator('[data-mount-card]:not([hidden])').first()).toBeVisible();
+    }
 });
