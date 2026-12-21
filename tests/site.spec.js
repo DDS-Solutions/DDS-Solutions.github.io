@@ -555,6 +555,79 @@ test('v1.2.2 release highlights, changelog entries, and legal metadata stay sync
     await expect(page.locator('main')).toContainText('Device Health Guard');
 });
 
+test('shroud print models orbit and explode independently on both mount pages', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'View Print Models' });
+    const dialog = page.getByRole('dialog', { name: 'Anti-Glare Glass Shroud Tilt Mount' });
+    const portrait = dialog.getByRole('region', { name: 'Portrait' });
+    const landscape = dialog.getByRole('region', { name: 'Landscape' });
+    const canvas = portrait.locator('canvas');
+    // Count opaque pixels so a blank canvas or an unchanged render fails the test.
+    const coverage = (view) => view.locator('canvas').evaluate(el => {
+        const { data } = el.getContext('2d').getImageData(0, 0, el.width, el.height);
+        let count = 0;
+        for (let i = 3; i < data.length; i += 4) {
+            if (data[i]) count++;
+        }
+        return count;
+    });
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/3d-printed-mounts.html');
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Start orbit' })).toHaveCount(2);
+    await expect.poll(() => coverage(portrait)).toBeGreaterThan(1000);
+    await expect.poll(() => coverage(landscape)).toBeGreaterThan(1000);
+    const assembled = await coverage(portrait);
+    const landscapeBefore = await coverage(landscape);
+    await portrait.getByRole('button', { name: 'Exploded view' }).click();
+    await expect(portrait.getByRole('button', { name: 'Exploded view' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(landscape.getByRole('button', { name: 'Exploded view' })).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(() => coverage(portrait)).not.toBe(assembled);
+    expect(await coverage(landscape)).toBe(landscapeBefore);
+    const exploded = await coverage(portrait);
+    await landscape.getByRole('button', { name: 'Exploded view' }).click();
+    await expect.poll(() => coverage(landscape)).not.toBe(landscapeBefore);
+    await canvas.press('ArrowLeft');
+    await expect.poll(() => coverage(portrait)).not.toBe(exploded);
+    await portrait.getByRole('button', { name: 'Reset view' }).click();
+    await expect.poll(() => coverage(portrait)).toBe(assembled);
+    await portrait.getByRole('button', { name: 'Zoom in' }).click();
+    await expect.poll(() => coverage(portrait)).toBeGreaterThan(assembled);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/3d-mounts-window.html');
+    await trigger.click();
+    await expect(dialog.getByRole('button', { name: 'Pause orbit' })).toHaveCount(2);
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expect.poll(() => coverage(portrait)).toBeGreaterThan(1000);
+    const initial = await coverage(portrait);
+    await expect.poll(() => coverage(portrait)).not.toBe(initial);
+    const box = await canvas.boundingBox();
+    await page.mouse.move(box.x + 60, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 150, box.y + 90, { steps: 5 });
+    await page.mouse.up();
+    await expect(portrait.getByRole('button', { name: 'Start orbit' })).toBeVisible();
+    await landscape.getByRole('button', { name: 'Pause orbit' }).click();
+    await expect.poll(() => coverage(landscape)).toBeGreaterThan(1000);
+    const before = await coverage(landscape);
+    await landscape.getByRole('button', { name: 'Exploded view' }).click();
+    await expect(landscape.getByRole('button', { name: 'Exploded view' })).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => coverage(landscape)).not.toBe(before);
+    const during = await coverage(landscape);
+    await expect.poll(() => coverage(landscape)).not.toBe(during);
+    await landscape.getByRole('button', { name: 'Exploded view' }).click();
+    await expect.poll(() => coverage(landscape)).toBe(before);
+    await dialog.getByRole('button', { name: 'Close print models' }).click();
+    await expect(dialog).toBeHidden();
+});
+
 test('3D printed mounting hub and category pages filter by Android phone size range, exact width, and preserve filters across links', async ({ page }) => {
     // 1. Entry points on Home and Accessories pages
     await page.goto('/');

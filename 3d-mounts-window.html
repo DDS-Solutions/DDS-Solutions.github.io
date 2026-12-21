@@ -186,6 +186,12 @@
                             <div class="mount-spec-item"><dt>Attachment</dt><dd>3M VHB / Command strips</dd></div>
                             <div class="mount-spec-item"><dt>Filament</dt><dd>Matte black PETG / ASA</dd></div>
                         </dl>
+                        <button type="button" class="btn btn-primary print-models-trigger" aria-haspopup="dialog" aria-controls="printModels" hidden>
+                            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                                <path d="M12 2 22 7.5v9L12 22 2 16.5v-9L12 2ZM2 7.5 12 13l10-5.5M12 13v9"/>
+                            </svg>
+                            View Print Models
+                        </button>
                         <footer class="mount-card-footer">
                             <span class="mount-card-usecases">Pairs with <a href="front-door-cam.html">Front Door Cam</a></span>
                             <span class="mount-cad-status">STL / 3MF Coming Soon</span>
@@ -351,6 +357,24 @@
             </div>
         </div>
     </footer>
+
+    <dialog class="modal print-models" id="printModels" closedby="any" aria-labelledby="printTitle">
+        <div class="modal-header-bar">
+            <div class="modal-heading-group">
+                <span class="modal-eyebrow">A02 · 30° downward tilt</span>
+                <h2 class="modal-main-title" id="printTitle">Anti-Glare Glass Shroud Tilt Mount</h2>
+            </div>
+            <form method="dialog" class="modal-close-form">
+                <button class="close-btn" aria-label="Close print models" autofocus>×</button>
+            </form>
+        </div>
+        <div class="modal-body">
+            <p id="orbitHelp">Drag or use the arrow keys to orbit. Use + and − to zoom.</p>
+            <div class="print-views">
+                <p role="status">Loading print models…</p>
+            </div>
+        </div>
+    </dialog>
 
     <script src="js/app.js" defer></script>
 </body>

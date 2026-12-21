@@ -633,6 +633,25 @@
         });
     }
 
+    function setupPrintModels() {
+        const trigger = document.querySelector('.print-models-trigger');
+        const dialog = document.getElementById('printModels');
+        if (!trigger || !dialog?.showModal) return;
+
+        trigger.hidden = false;
+        let loading;
+        trigger.addEventListener('click', () => {
+            openModal(dialog.id);
+            loading ??= import('./print-models.js')
+                .then(({ setupViewer }) => setupViewer(dialog))
+                .catch(() => {
+                    dialog.querySelector('[role="status"]').textContent =
+                        'Unable to load the models. Close and reopen the viewer to try again.';
+                    loading = null;
+                });
+        });
+    }
+
     function setupLightDismissFallback() {
         if ('closedBy' in HTMLDialogElement.prototype) return;
 
@@ -727,6 +746,7 @@
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
         setupNavigation();
         setupModals();
+        setupPrintModels();
         setupLightDismissFallback();
 
         const track = document.getElementById('carouselTrack');
