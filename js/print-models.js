@@ -14,8 +14,13 @@ const offsets = {
     Lock_L: [-14, 48, -78], Lock_R: [14, 48, -78],
 };
 
-function makeParts(model) {
+const defaultTilt = 30;
+
+function makeParts(model, angle) {
     const landscape = 'Pad_T' in model;
+    // A02 is exported at 30°. Its X-axis hinge passes through Y=32 mm, Z=0.
+    const radians = (angle - defaultTilt) * Math.PI / 180;
+    const cos = Math.cos(radians), sin = Math.sin(radians);
     return Object.entries(model).map(([name, mesh]) => {
         let offset = offsets[name];
         if (name === 'Jaw') offset = landscape ? [0, 100, -42] : [65, 82, 0];
@@ -23,9 +28,18 @@ function makeParts(model) {
             : /^(Carrier|Jaw)/.test(name) ? [112, 181, 235]
             : name === 'Frame' ? [155, 199, 228]
             : name === 'Hood' ? [62, 99, 135] : [68, 144, 181];
+        const vertices = Float32Array.from(mesh.vertices, value => value / 10);
+        if (angle !== defaultTilt && !['Frame', 'GlassSeal', 'Hood'].includes(name)) {
+            for (let i = 0; i < vertices.length; i += 3) {
+                const y = vertices[i + 1] - 32;
+                const z = vertices[i + 2];
+                vertices[i + 1] = 32 + y * cos - z * sin;
+                vertices[i + 2] = y * sin + z * cos;
+            }
+        }
         return {
             offset, color,
-            vertices: Float32Array.from(mesh.vertices, value => value / 10),
+            vertices,
             projected: new Float32Array(mesh.vertices.length),
             indices: new Uint16Array(mesh.indices),
         };
@@ -112,11 +126,10 @@ function triangle(frame, points, a, b, c, color) {
     }
 }
 
-function createRenderer(canvas, model) {
+function createRenderer(canvas) {
     const context = canvas.getContext('2d');
-    const parts = makeParts(model);
     let frame;
-    return (yaw, pitch, spread, zoom) => {
+    return (parts, yaw, pitch, spread, zoom) => {
         const ratio = Math.min(2, 780 / Math.max(canvas.clientWidth, canvas.clientHeight));
         const width = Math.round(canvas.clientWidth * ratio);
         const height = Math.round(canvas.clientHeight * ratio);
@@ -164,7 +177,7 @@ function icon(name) {
         <path d="${icons[name]}"/></svg>`;
 }
 
-function createView(orientation, model) {
+function createView(orientation, model, hoods) {
     const view = document.createElement('section');
     view.className = 'print-view';
     view.setAttribute('aria-labelledby', orientation);
@@ -174,6 +187,16 @@ function createView(orientation, model) {
             <button type="button" data-orbit></button>
             <button type="button" data-reset title="Reset view" aria-label="Reset view">${icon('reset')}</button>
         </div>
+        <fieldset class="print-tilt">
+            <legend><span class="visually-hidden">${orientation} downward </span>Tilt</legend>
+            <div class="print-angles">
+                ${[0, 10, 20, 30].map(angle => `
+                    <label class="size-choice-option">
+                        <input type="radio" name="${orientation}-tilt" value="${angle}" ${angle === defaultTilt ? 'checked' : ''}>
+                        ${angle}°
+                    </label>`).join('')}
+            </div>
+        </fieldset>
         <canvas tabindex="0" aria-label="${orientation} mount in 3D" aria-describedby="orbitHelp"></canvas>
         <div class="print-controls">
             <button type="button" data-out title="Zoom out" aria-label="Zoom out">${icon('minus')}</button>
@@ -182,7 +205,8 @@ function createView(orientation, model) {
         </div>`;
 
     const canvas = view.querySelector('canvas');
-    const render = createRenderer(canvas, model);
+    const render = createRenderer(canvas);
+    let parts = makeParts(model, defaultTilt);
     const orbit = view.querySelector('[data-orbit]');
     const explode = view.querySelector('[data-explode]');
     const zoomIn = view.querySelector('[data-in]');
@@ -210,7 +234,7 @@ function createView(orientation, model) {
         if (rotating) yaw += dt * 0.21;
         const step = reducedMotion.matches ? 1 : dt / 0.9;
         spread += Math.sign(target - spread) * Math.min(step, Math.abs(target - spread));
-        render(yaw, pitch, spread * spread * (3 - 2 * spread), zoom);
+        render(parts, yaw, pitch, spread * spread * (3 - 2 * spread), zoom);
         if (rotating || spread !== target) schedule();
     }
 
@@ -243,6 +267,12 @@ function createView(orientation, model) {
         setZoom(1);
     }
 
+    view.querySelector('.print-tilt').addEventListener('change', event => {
+        const angle = Number(event.target.value);
+        const Hood = angle === defaultTilt ? model.Hood : hoods[angle];
+        parts = makeParts({ ...model, Hood }, angle);
+        schedule();
+    });
     orbit.addEventListener('click', () => setOrbit(!rotating));
     explode.addEventListener('click', () => setExploded(!target));
     zoomIn.addEventListener('click', () => setZoom(zoom * 1.2));
@@ -294,10 +324,13 @@ function createView(orientation, model) {
 export async function setupViewer(dialog) {
     const views = dialog.querySelector('.print-views');
     views.querySelector('[role="status"]').textContent = 'Loading print models…';
-    const models = await Promise.all(['portrait', 'landscape'].map(async orientation => {
-        const response = await fetch(`images/models/shroud-${orientation}.json`);
+    const [portrait, landscape, hoods] = await Promise.all(['portrait', 'landscape', 'hoods'].map(async asset => {
+        const response = await fetch(`images/models/shroud-${asset}.json`);
         if (!response.ok) throw new Error('Model unavailable');
         return response.json();
     }));
-    views.replaceChildren(createView('Portrait', models[0]), createView('Landscape', models[1]));
+    views.replaceChildren(
+        createView('Portrait', portrait, hoods.portrait),
+        createView('Landscape', landscape, hoods.landscape),
+    );
 }

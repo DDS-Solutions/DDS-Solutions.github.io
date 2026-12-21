@@ -3476,10 +3476,53 @@ header.mount-hero {
     letter-spacing: -0.02em;
 }
 
+.print-tilt {
+    min-width: 0;
+    border: 0;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.print-tilt legend {
+    float: left;
+    margin: 0 10px 0 6px;
+    line-height: 48px;
+    color: var(--text-muted);
+}
+
+.print-angles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.print-angles .size-choice-option {
+    min-height: 48px;
+    padding: 0 3px 0 24px;
+    border-radius: 10px;
+    text-align: center;
+    background-color: var(--bg-surface);
+}
+
+.print-angles .size-choice-option > input[type="radio"],
+.print-angles .size-choice-option::before {
+    left: 6px;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+}
+
+@container modal-body (inline-size < 300px) {
+    .print-angles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .print-view canvas {
     display: block;
     width: 100%;
-    height: clamp(220px, 44dvh, 420px);
+    height: clamp(220px, 90dvh - 390px, 420px);
     margin-block: 6px 12px;
     touch-action: none;
     cursor: grab;
@@ -3537,9 +3580,14 @@ header.mount-hero {
 
 @media (pointer: coarse) {
     .print-models .close-btn,
-    .print-view button {
+    .print-view button,
+    .print-angles .size-choice-option {
         min-width: 52px;
         min-height: 52px;
+    }
+
+    .print-tilt legend {
+        line-height: 52px;
     }
 }
 

@@ -555,14 +555,9 @@ test('v1.2.2 release highlights, changelog entries, and legal metadata stay sync
     await expect(page.locator('main')).toContainText('Device Health Guard');
 });
 
-test('shroud print models orbit and explode independently on both mount pages', async ({ page }) => {
-    const trigger = page.getByRole('button', { name: 'View Print Models' });
-    const dialog = page.getByRole('dialog', { name: 'Anti-Glare Glass Shroud Tilt Mount' });
-    const portrait = dialog.getByRole('region', { name: 'Portrait' });
-    const landscape = dialog.getByRole('region', { name: 'Landscape' });
-    const canvas = portrait.locator('canvas');
-    // Count opaque pixels so a blank canvas or an unchanged render fails the test.
-    const coverage = (view) => view.locator('canvas').evaluate(el => {
+// Count opaque pixels so a blank canvas or an unchanged render fails the test.
+function coverage(view) {
+    return view.locator('canvas').evaluate(el => {
         const { data } = el.getContext('2d').getImageData(0, 0, el.width, el.height);
         let count = 0;
         for (let i = 3; i < data.length; i += 4) {
@@ -570,6 +565,63 @@ test('shroud print models orbit and explode independently on both mount pages', 
         }
         return count;
     });
+}
+
+test('each shroud tilt changes the geometry and preserves the exploded view', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/3d-printed-mounts.html');
+    await page.getByRole('button', { name: 'View Print Models' }).click();
+    const dialog = page.getByRole('dialog');
+    const portrait = dialog.getByRole('region', { name: 'Portrait' });
+    const landscape = dialog.getByRole('region', { name: 'Landscape' });
+    for (const [view, other] of [[portrait, landscape], [landscape, portrait]]) {
+        await expect(view.getByRole('radio')).toHaveCount(4);
+        await expect(view.getByRole('radio', { name: '30°' })).toBeChecked();
+        await expect.poll(() => coverage(view)).toBeGreaterThan(1000);
+        await expect.poll(() => coverage(other)).toBeGreaterThan(1000);
+        const original = await coverage(view);
+        const unchanged = await coverage(other);
+        const explode = view.getByRole('button', { name: 'Exploded view' });
+        const exploded = new Set();
+        await explode.click();
+        await expect.poll(() => coverage(view)).not.toBe(original);
+        for (const angle of ['0°', '10°', '20°', '30°']) {
+            const before = await coverage(view);
+            await view.getByText(angle, { exact: true }).click();
+            await expect(view.getByRole('radio', { name: angle, exact: true })).toBeChecked();
+            await expect.poll(() => coverage(view)).not.toBe(before);
+            await expect(explode).toHaveAttribute('aria-pressed', 'true');
+            const pixels = await coverage(view);
+            expect(pixels).toBeGreaterThan(1000);
+            exploded.add(pixels);
+            expect(await coverage(other)).toBe(unchanged);
+            await expect(other.getByRole('radio', { name: '30°' })).toBeChecked();
+        }
+        expect(exploded.size).toBe(4);
+        await explode.click();
+        await expect.poll(() => coverage(view)).toBe(original);
+    }
+    // A tilt round trip should retain the user's camera position and zoom.
+    const initial = await coverage(portrait);
+    await portrait.locator('canvas').press('ArrowLeft');
+    await expect.poll(() => coverage(portrait)).not.toBe(initial);
+    const rotated = await coverage(portrait);
+    await portrait.getByRole('button', { name: 'Zoom in' }).click();
+    await expect.poll(() => coverage(portrait)).toBeGreaterThan(rotated);
+    const zoomed = await coverage(portrait);
+    await portrait.getByRole('radio', { name: '30°' }).press('ArrowLeft');
+    await expect(portrait.getByRole('radio', { name: '20°' })).toBeChecked();
+    await expect.poll(() => coverage(portrait)).not.toBe(zoomed);
+    await portrait.getByRole('radio', { name: '20°' }).press('ArrowRight');
+    await expect.poll(() => coverage(portrait)).toBe(zoomed);
+});
+
+test('shroud print models orbit and explode independently on both mount pages', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'View Print Models' });
+    const dialog = page.getByRole('dialog', { name: 'Anti-Glare Glass Shroud Tilt Mount' });
+    const portrait = dialog.getByRole('region', { name: 'Portrait' });
+    const landscape = dialog.getByRole('region', { name: 'Landscape' });
+    const canvas = portrait.locator('canvas');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/3d-printed-mounts.html');
@@ -614,8 +666,16 @@ test('shroud print models orbit and explode independently on both mount pages', 
     await page.mouse.move(box.x + 150, box.y + 90, { steps: 5 });
     await page.mouse.up();
     await expect(portrait.getByRole('button', { name: 'Start orbit' })).toBeVisible();
-    await landscape.getByRole('button', { name: 'Pause orbit' }).click();
+    await portrait.getByText('0°', { exact: true }).click();
+    await expect(portrait.getByRole('radio', { name: '0°', exact: true })).toBeChecked();
+    // The second canvas is rendered only when it scrolls into view on mobile.
+    await landscape.scrollIntoViewIfNeeded();
     await expect.poll(() => coverage(landscape)).toBeGreaterThan(1000);
+    await landscape.getByRole('button', { name: 'Pause orbit' }).click();
+    const atThirty = await coverage(landscape);
+    await landscape.getByText('10°', { exact: true }).click();
+    await expect(landscape.getByRole('radio', { name: '10°' })).toBeChecked();
+    await expect.poll(() => coverage(landscape)).not.toBe(atThirty);
     const before = await coverage(landscape);
     await landscape.getByRole('button', { name: 'Exploded view' }).click();
     await expect(landscape.getByRole('button', { name: 'Exploded view' })).toHaveAttribute('aria-pressed', 'true');
