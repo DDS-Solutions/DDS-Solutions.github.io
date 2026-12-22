@@ -634,13 +634,13 @@
     }
 
     function setupPrintModels() {
-        const trigger = document.querySelector('.print-models-trigger');
         const dialog = document.getElementById('printModels');
-        if (!trigger || !dialog?.showModal) return;
+        if (!dialog?.showModal) return;
 
-        trigger.hidden = false;
+        const title = dialog.querySelector('#printTitle');
         let loading;
-        trigger.addEventListener('click', () => {
+        function showModels(event) {
+            title.textContent = event.currentTarget.closest('[data-mount-card]').querySelector('h3').textContent;
             openModal(dialog.id);
             loading ??= import('./print-models.js')
                 .then(({ setupViewer }) => setupViewer(dialog))
@@ -649,6 +649,11 @@
                         'Unable to load the models. Close and reopen the viewer to try again.';
                     loading = null;
                 });
+        }
+
+        document.querySelectorAll('.print-models-trigger').forEach((trigger) => {
+            trigger.hidden = false;
+            trigger.addEventListener('click', showModels);
         });
     }
 

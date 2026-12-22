@@ -616,8 +616,36 @@ test('each shroud tilt changes the geometry and preserves the exploded view', as
     await expect.poll(() => coverage(portrait)).toBe(zoomed);
 });
 
+test('the upper-story wedge lists all four tilts and shares the window model viewer', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/3d-mounts-window.html');
+    const title = 'Upper-Story Window Wedge (0°–30° Tilt)';
+    const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title }) });
+    await expect(card.locator('.mount-spec-item').filter({ hasText: 'Downward Tilt' }).locator('dd'))
+        .toHaveText('0°, 10°, 20°, 30°');
+    const trigger = card.getByRole('button', { name: 'View Print Models' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: title });
+    for (const name of ['Portrait', 'Landscape']) {
+        const view = dialog.getByRole('region', { name });
+        await expect(view.getByRole('radio')).toHaveCount(4);
+        await view.getByText('20°', { exact: true }).click();
+        await expect(view.getByRole('radio', { name: '20°' })).toBeChecked();
+        await expect.poll(() => coverage(view)).toBeGreaterThan(1000);
+        await view.getByRole('button', { name: 'Exploded view' }).click();
+        await expect(view.getByRole('button', { name: 'Exploded view' })).toHaveAttribute('aria-pressed', 'true');
+    }
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    const shroud = 'Anti-Glare Glass Shroud Tilt Mount';
+    await page.getByRole('article').filter({ hasText: shroud }).getByRole('button', { name: 'View Print Models' }).click();
+    await expect(page.getByRole('dialog', { name: shroud })).toBeVisible();
+    await expect(page.locator('#printModels canvas')).toHaveCount(2);
+});
+
 test('shroud print models orbit and explode independently on both mount pages', async ({ page }) => {
-    const trigger = page.getByRole('button', { name: 'View Print Models' });
+    const trigger = page.getByRole('article').filter({ hasText: 'Anti-Glare Glass Shroud Tilt Mount' })
+        .getByRole('button', { name: 'View Print Models' });
     const dialog = page.getByRole('dialog', { name: 'Anti-Glare Glass Shroud Tilt Mount' });
     const portrait = dialog.getByRole('region', { name: 'Portrait' });
     const landscape = dialog.getByRole('region', { name: 'Landscape' });
